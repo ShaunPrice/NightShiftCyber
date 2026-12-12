@@ -446,3 +446,27 @@ details{margin:16px 0}summary{color:var(--gold);cursor:pointer}
  .playing .stat{gap:3px}
  .playing .hud{gap:4px}
 }
+
+/* Let the city or the saved room frame the opening sound choice. */
+body:has(.sound-start) :is(#main,#foot,.tools){visibility:hidden}
+#dialog:has(.sound-start){
+ width:min(460px,90vw);margin:auto auto auto clamp(5vw,7.6vw,170px);
+ max-height:90svh;background:linear-gradient(125deg,#122438f7,#09121bf5);
+ border:1px solid #9fc3dc66;border-radius:14px;box-shadow:0 22px 70px #01081770
+}
+#dialog:has(.sound-start)::backdrop{background:#02081426;backdrop-filter:none}
+#dialog:has(.sound-start) .primary{margin-top:24px;min-height:55px}
+.sound-start{padding:clamp(22px,3vw,34px) clamp(20px,3.1vw,36px) 20px}
+.sound-start h2{font:700 clamp(2.1rem,4vw,3rem)/1 var(--title);text-transform:uppercase}
+.sound-start p{color:#d2e1ec;margin-top:14px;font-size:1.08rem;line-height:1.48}
+.sound-start .textbtn{color:#c0cedb;min-height:44px;margin-top:10px}
+.sound-start .textbtn:hover{color:white}
+@media(max-width:760px){
+ #dialog:has(.sound-start){margin:auto auto 9svh}
+ .sound-start p{font-size:1rem}
+}
+@media(max-height:520px){
+ #dialog:has(.sound-start){margin:auto}
+ .sound-start{padding-block:16px 8px}
+ .sound-start .kicker{display:none}
+}
