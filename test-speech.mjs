@@ -10,19 +10,19 @@ async function exercise(autoplay){
   headless:true,args:['--autoplay-policy='+policy]
  })
  try{
-  const p=await browser.newPage({viewport:{width:390,height:844}})
+  const p=await browser.newPage({hasTouch:true,viewport:{width:390,height:844}})
   const errors=[]
   p.on('pageerror',e=>errors.push(e.message))
   p.setDefaultTimeout(12000)
-  await p.addInitScript(allowed=>{
+  await p.addInitScript(()=>{
    const monitor=window.testAudio={state:'',shapes:new Set(),peak:0}
    const Media=window.Audio
    window.Audio=class extends Media{
     constructor(...args){
      super(...args)
      monitor.media=this
-     if(!allowed)return
      const ctx=new AudioContext(),meter=ctx.createAnalyser()
+     document.addEventListener("click",()=>ctx.resume(),{once:true})
      ctx.createMediaElementSource(this).connect(meter);meter.connect(ctx.destination)
      const data=new Float32Array(meter.fftSize)
      setInterval(()=>{
@@ -37,19 +37,22 @@ async function exercise(autoplay){
     if(monitor.state==='playing')
      monitor.handle=setInterval(()=>monitor.shapes.add(e.detail.viseme()),25)
    })
-  },autoplay)
+  })
   await p.goto(url)
   const until=phase=>p.waitForFunction(s=>window.testAudio.state===s,phase)
   const button=p.locator('[data-voice]')
   if(!autoplay){
-   await until('blocked')
-   assert.equal(await button.innerText(),'Start audio')
-   await button.click()
+   const start=p.getByRole('button',{name:'Start with sound'})
+   await start.waitFor()
+   assert(await p.evaluate(()=>testAudio.media.paused))
+   await start.tap()
   }
   await until('playing')
   await p.waitForFunction(()=>window.testAudio.shapes.size>=3)
   assert(await p.evaluate(()=>!testAudio.media.paused&&!testAudio.media.muted))
-  if(autoplay)await p.waitForFunction(()=>window.testAudio.peak>.01)
+  await p.waitForFunction(()=>window.testAudio.peak>.01)
+  assert.equal(await p.locator('dialog[open]').count(),0)
+  assert(await p.evaluate(()=>testAudio.media.src.endsWith('/welcome.mp3')))
   await until('done')
   assert.equal(await button.innerText(),'Replay')
   await button.click()
@@ -66,6 +69,20 @@ async function exercise(autoplay){
   await until('playing')
   await p.click('[data-act="sound"]')
   assert(await p.evaluate(()=>testAudio.media.paused))
+  if(!autoplay){
+   // New tab, new storage. Silence is an explicit, persistent choice.
+   const q=await browser.newPage({viewport:{width:320,height:640}})
+   q.setDefaultTimeout(12000)
+   await q.goto(url)
+   await q.getByRole('button',{name:'Play muted'}).click()
+   await q.reload()
+   await q.waitForSelector('[data-voice]')
+   assert.equal(await q.locator('dialog[open]').count(),0)
+   assert.equal(await q.evaluate(()=>JSON.parse(localStorage.getItem('ns-options')).sound),false)
+   await q.click('[data-act="sound"]')
+   await q.waitForSelector('[data-voice].speaking')
+   await q.close()
+  }
   assert.deepEqual(errors,[])
   console.log('PASS',policy,'play, facial cues, replay and persistent controls')
  }finally{await browser.close()}

@@ -121,7 +121,8 @@ export function voice(file,manual=false){
  // an ordinary same-origin file and decode it locally, without a remote TTS API.
  async function recover(error){
   if(id!==token||controller)return
-  if(error?.name==='NotAllowedError'||!ctx||ctx.state!=='running'){complete('blocked');return}
+  if(error?.name==='NotAllowedError'){complete('blocked');return}
+  if(!ctx||ctx.state!=='running'){complete('failed');return}
   player.onended=player.onplaying=player.onwaiting=player.onerror=null
   player.pause()
   controller=new AbortController()

@@ -271,8 +271,11 @@ function speakDialog(id){
  faces();syncVoice();narrate()
 }
 function modal(name,body){
+ openPanel('<div class="modal-top"><h2 id="dlg-title">'+h(name)+'</h2>'+tool('close',X,'Close')+'</div><div class="modal-body">'+body+'</div>')
+}
+function openPanel(content){
  stopVoice();dialogFile=''
- dlg.innerHTML='<div class="modal-top"><h2 id="dlg-title">'+h(name)+'</h2>'+tool('close',X,'Close')+'</div><div class="modal-body">'+body+'</div>'
+ dlg.innerHTML=content
  dlg.scrollTop=0
  room?.pause(true)
  if(!dlg.open){focusReturn=document.activeElement;dlg.showModal()}
@@ -306,7 +309,7 @@ function show(which){
   entry('guide','Field guide','Rules, controls and training sources')+
   entry('override','Level override','Practise any level without affecting your career')+
   (career?entry('new','New career','Start again from experience selection'):'')+
-  hint((workingSave?'Progress saves in this browser.':'Browser storage unavailable. Progress is temporary.')+' Select the voice button to replay a question. If autoplay is blocked, select Start audio.'))
+  hint((workingSave?'Progress saves in this browser.':'Browser storage unavailable. Progress is temporary.')+' Select the voice button to replay a question. If your browser blocks autoplay, choose Start with sound or use the voice button.'))
  }else if(which==='new'){
   modal('Start again?', '<p>Your current career and its activity log will be cleared from this browser.</p><div class="actions">'+btn('close','Cancel','secondary')+CTA('erase','Clear career')+'</div>')
  }else if(which==='guide'){
@@ -351,6 +354,20 @@ function refreshLab(){
  if(last)el('#lab [data-act="'+last+'"]')?.focus({preventScroll:true})
 }
 function clearLab(){labValue=state?.level===5?[0,0,0]:[];dial='';records=[]}
+// Only the opening line can show a sound choice. Later interruptions use the
+// inline voice control so an exam or a decision is never covered mid-shift.
+function openingAudio({detail:{phase}}){
+ if(!['blocked','playing','failed'].includes(phase))return
+ document.removeEventListener('briefing',openingAudio)
+ if(phase!=='blocked'||dlg.open||!options.sound||!options.speech)return
+ openPanel('<section class="sound-start">'+
+   '<div class="kicker"><i></i>Shift briefing</div>'+
+   '<h2 id="dlg-title">'+(state?'Welcome back':'Ready for your shift?')+'</h2>'+
+   '<p>Your browser needs a tap or click before it can play the spoken briefings and questions.</p>'+
+   btn('listen',icon(Volume2,23)+'Start with sound','primary','autofocus')+
+   btn('quiet',icon(VolumeX,18)+'Play muted','textbtn')+'</section>')
+}
+document.addEventListener('briefing',openingAudio)
 function narrate(manual=false){
  let file
  if(dlg.open)file=dialogFile
@@ -421,7 +438,14 @@ async function manageSave(a){
 }
 function action(a){
  const [act,val]=a.split(':'),n=Number(val),s=state
+ // Play in the activation handler itself, before any asynchronous work.
+ if(act==='quiet'){
+   close();options.sound=false;volume();toolbar();syncVoice()
+   toast('Sound off. Use the speaker button to turn it on.')
+   return
+ }
  wake()
+ if(act==='listen'){close();narrate();return}
  if(awaitingGesture()&&['rank','path','sector'].includes(act))narrate()
  if(act==='sector'){group=val;path=Object.keys(paths).find(k=>membership(k)===group);fx('select');setup();return}
  if(act==='rank'||act==='path'){fx('select');setSelected(act,val);return}
@@ -528,7 +552,7 @@ function action(a){
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-act]')
  if(b&&!b.disabled)action(b.dataset.act)
- if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}
+ if(e.target===dlg&&!dlg.querySelector('.sound-start')){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}
 })
 // A fresh navigation can be muted by the browser until a real gesture.
 document.addEventListener('click',e=>{
