@@ -1,0 +1,180 @@
+import {flag,round,recallPick,due} from './learning.js'
+import {credentials,associations,gatherings,contacts,meet,eventLock,examSet,examQuestion,examPick,reviewExam,shortlist,days} from './season.js'
+import {banks,bankSources} from './exambank.js'
+import {apply,paths,role,levels} from './game.js'
+import {createDocument} from './documents.js'
+import {suggest,topics,askOnce} from './mentor.js'
+
+export const clean=t=>String(t??'').normalize('NFC').replace(/[<>\x00-\x1f\x7f\u202A-\u202E\u2066-\u2069]/gu,'').trim().slice(0,42)
+const nice=key=>key.toUpperCase()
+const when=t=>new Date(t).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'})
+export function documents(s){
+ const out=[{kind:'resume',title:'Current résumé',summary:role(s)+' • '+paths[s.path][0],issued:Date.now()}]
+ for(const [key,r] of Object.entries(s.certificates))out.push({...r,kind:'exam',title:nice(key)+' practice certificate',summary:'Practice assessment • '+r.score+' of 20 correct'})
+ for(const r of s.records)out.push({...r,title:r.kind==='level'?'Level '+r.level+' • '+levels[r.level-1]:'Promotion to '+r.role,summary:paths[r.path][0]+' • '+r.role})
+ return out
+}
+export function recordAwards(s){
+ const add=(kind,title,summary)=>{if(!s.awards.some(a=>a.kind===kind))s.awards.push({kind,title,summary,level:s.level,week:s.week,issued:Date.now(),role:role(s),path:s.path})}
+ s.awards??=[]
+ if(s.trust>=75&&s.earned.length&&s.friends.peer>=2)add('team','Team collaboration award','For dependable incident handovers and peer support.')
+ if(s.earned.length>=3&&s.skill>=75&&Object.keys(s.certificates).length)add('company','Company excellence award','For sustained development and demonstrated cyber defence competence.')
+}
+export function docData(s,r){
+ const log=s.history.filter(e=>/^(Promoted|Transferred|Career complete|Joined |Completed shift|Formal training|Present a talk)/.test(e.what))
+ const achievements=[...s.awards.map(a=>a.title),...s.records.filter(e=>e.kind==='level').map(e=>'Level '+e.level+' completed • '+paths[e.path][0])]
+ const serial='NS-'+(r.week||s.week)+'-'+(r.issued||s.started).toString(36).toUpperCase()
+ return {...s.profile,week:r.week||s.week,level:r.level||s.level,role:r.role||role(s),path:paths[r.path||s.path][0],title:r.title,summary:r.kind==='resume'?role(s)+' on the '+paths[s.path][0]+' path. Completed '+s.earned.length+' levels and '+s.practised.length+' assignment questions in a fictional workplace.':r.summary,issued:when(r.issued),serial,achievements,
+ skills:['People and communication','Incident process','Technology decisions','Practical response'].map((t,i)=>[t,s.history.filter(e=>e.what.startsWith('Passed · ')&&e.field===i).length]).filter(([,n])=>n).map(([t,n])=>t+' • '+n+' passed'),
+ memberships:Object.keys(s.memberships).map(k=>associations[k][0]),
+ certifications:Object.keys(s.certificates).map(k=>nice(k)+' • practice exam '+s.certificates[k].score+'/20'),
+ experience:[{week:s.week,title:role(s),detail:'Current role • '+paths[s.path][0]},...log.slice(0,24).map(e=>({week:e.week,title:e.what,detail:e.notes||paths[e.path][0]}))]}
+}
+export function officeUI(ui){
+ const {el,h,btn,CTA,entry,modal,show,close,save,render,toast,fx,label,hint,get,links,interview,speakDialog}=ui
+ let cards=[],cursor=0
+ let subject='cism',pending=[],notice='',mentorText='',downloading=false
+ const nav=()=>'<div class="office-nav">'+[['profile','Profile'],['academy','Exams'],['network','Network'],['records','Documents']].map(([id,t])=>btn(id,t,'office-tab')).join('')+'</div>'
+ const back=(action,title)=>btn(action,title,'textbtn')
+ const profileForm=p=>[['name','Player alias'],['team','Team'],['company','Fictional employer']].map(([id,t])=>'<label class="field">'+t+'<input id="profile-'+id+'" type="text" autocapitalize="words" maxlength="42" autocomplete="off" value="'+h(p[id])+'"></label>').join('')+
+ '<label class="field">Campaign pace<select id="pace"><option value="daily" '+(p.pace==='daily'?'selected':'')+'>Daily • one shift each day</option><option value="self" '+(p.pace==='self'?'selected':'')+'>Self-paced • no wait</option></select></label>'
+ function recallScreen(s){
+  const card=cards[cursor]
+  if(!card){
+   const right=cards.filter(c=>c.result?.pick===0).length
+   const more=due(s).length
+   modal('Recall complete',label(right+' of '+cards.length+' remembered')+
+    hint('You’ve cleared '+s.retained+' questions by recalling each one correctly on two separate occasions. Missed questions will return after another assignment.')+
+    CTA('close','Return to shift')+(more?back('recall','Practise '+Math.min(3,more)+' more'):''))
+   return
+  }
+  const {q,result}=card
+  const title='Recall  /  '+(cursor+1)+' of '+cards.length
+  if(!result){
+   modal(title,interview(q.id,q.title)+'<p class="examq">'+h(q.brief)+'</p>'+(q.evidence?hint(h(q.evidence)):'')+
+    '<div class="responses">'+card.order.map((j,i)=>btn('recallpick:'+i,'<kbd>'+String.fromCharCode(65+i)+'</kbd>'+h(q.options[j][0]),'response')).join('')+'</div>'+
+    hint('Try from memory. This round won’t affect scores or promotions.'))
+   speakDialog(q.id)
+  }else{
+   const ok=result.pick===0
+   modal(title,label(result.cleared?'Recalled twice':ok?'You remembered':'Another look')+
+    '<p class="examq">'+h(q.brief)+'</p><p class="answer">'+h(q.options[0][0])+'</p><p>'+h(q.options[0][1])+'</p>'+
+    (q.sources?'<div class="source-list">'+links(q.sources)+'</div>':'')+
+    hint(result.cleared?'You’ve cleared this question.':ok?'You’ll see this after two more assignments.':'We’ll revisit this after another assignment.')+
+    CTA('recallnext',cursor+1===cards.length?'See progress':'Next question'))
+  }
+ }
+ function view(t){
+  const s=get()
+  if(!s)return false
+  const fit=shortlist(s)
+  if(t==='recall'){recallScreen(s)}else if(t==='profile'){
+   modal('Player profile',nav()+label('Week '+s.week+' · '+days(s)+' days played')+hint('Use invented details. Saved only in this browser and printed on your simulation documents.')+profileForm(s.profile)+hint('Daily play opens the next shift at local midnight. Change pace any time. A full campaign has 18 shifts.')+CTA('saveprofile','Save profile')+back('records','View current résumé'))
+  }else if(t==='academy'){
+   modal('Qualifications',nav()+label('Practice exams')+hint('20 questions per sitting. Pass with 16 correct. Each exam mixes three difficulty tiers and saves after each answer. These are game awards only.')+
+    (s.recall.length||s.retained?entry('recall','Recall practice · '+s.retained+' cleared',due(s).length?due(s).length+' ready to revisit in rounds of up to three.':s.recall.length?'More questions will return as you finish assignments.':'You’ve cleared all your missed questions.',!due(s).length):'')+
+    (s.exam?entry('exam','Resume '+nice(s.exam.key),s.exam.picks.length+' of 20 complete'):'')+
+    Object.entries(credentials).map(([k,v])=>entry('study:'+k,nice(k)+' · '+v,banks[k].length+' questions'+(s.certificates[k]?' · Passed '+s.certificates[k].score+'/20':k===fit.cert?' · Aligned with your path':''))).join('')+
+    hint('CISP is an independent generalist practice track. CISSP has a separate syllabus. The level 3 vacancy requires '+nice(fit.cert)+'. Other panels also weigh experience and relationships.')+(s.examRecords.length?entry('examresult','Last result','Review your answers and explanations'):''))
+  }else if(t==='study'){
+   modal(nice(subject)+' practice',label(credentials[subject])+hint('Five foundation questions, nine applied decisions and six advanced judgements. Choose the best answer. Your first selection is final. Feedback follows the exam.')+
+    '<div class="source-list">'+links(bankSources[subject])+'</div>'+
+    (s.exam?CTA('exam','Resume '+nice(s.exam.key))+btn('discard','Abandon current attempt','textbtn'):CTA('beginexam',s.certificates[subject]?'Take a fresh exam':'Begin exam'))+back('academy','All qualifications'))
+  }else if(t==='discard'){
+   modal('End this attempt?',hint('This clears the unfinished exam. Previous passes and career progress are retained.')+CTA('abandon','End attempt')+back('exam','Return to exam'))
+  }else if(t==='exam'){
+   if(!s.exam){show('academy');return true}
+   const e=s.exam,q=examQuestion(s),i=e.picks.length
+   modal(nice(e.key)+'  /  '+(i+1)+' of 20','<progress aria-label="Questions answered" value="'+i+'" max="20"></progress>'+interview(q.id,'Tier '+q.tier+' · '+q.domain)+'<p class="examq">'+h(q.q)+'</p>'+
+    '<div class="responses">'+e.orders[i].map((k,n)=>btn('exampick:'+n,'<kbd>'+String.fromCharCode(65+n)+'</kbd>'+h(q.choices[k]),'response')).join('')+'</div>'+back('academy','Save and leave exam'))
+   speakDialog(q.id)
+  }else if(t==='examresult'){
+   const e=s.examRecords[0];if(!e)return false
+   const earlier=s.examRecords.slice(1).find(r=>r.key===e.key)
+   const improvement=earlier&&e.score-earlier.score
+   const missed=20-e.score
+   const feedback=(improvement>0?'Up '+improvement+' since your previous attempt. ':'')+
+    (missed?missed+' to revisit. Try a short recall round when you’re ready.':'All twenty correct. You covered every difficulty tier.')
+   modal(nice(e.key)+'  /  '+e.score+' of 20',label(e.score>=16?'Practice exam passed':'More study needed')+hint(feedback)+(missed&&due(s).length?back('recall','Start recall practice'):'')+(e.score>=16?entry('records','Get your certificate','Download a simulation PDF'):entry('study:'+e.key,'Study and retry','Read the references or draw a new exam'))+
+   reviewExam(e).map(({q,chosen},i)=>'<div class="log"><span class="mono">'+(i+1)+' · '+(chosen===0?'Correct':'Review')+'</span><strong>'+h(q.q)+'</strong>'+(chosen===0?'':'<p>Your choice · '+h(q.choices[chosen])+'</p>')+'<p class="amber">'+h(q.choices[0])+'</p><p>'+h(q.why)+'</p></div>').join(''))
+  }else if(t==='network'){
+   modal('Professional network',nav()+label('Relationships')+Object.entries(contacts).map(([k,name])=>'<div class="social"><span>'+name+'</span><progress max="10" value="'+s.friends[k]+'"></progress><b>'+s.friends[k]+'/10</b></div>').join('')+
+    hint('Friendship and sponsorship influence the hiring panel. Professional groups strengthen related connections at events.')+'<h3>Events</h3>'+
+    gatherings.map(([name,who,bond,gain],i)=>{let blocked=eventLock(s,i);return entry('attend:'+i,name,blocked||(contacts[who]+' · +'+gain+' network · −'+gain+' energy · '+(i>=3?'2 weeks':'1 week')),!!blocked)}).join('')+
+    '<h3>Professional memberships</h3>'+Object.entries(associations).map(([k,[name,d]])=>entry('join:'+k,name,s.memberships[k]?'Member since week '+s.memberships[k]:d+' Join for one week of study.',!!s.memberships[k])).join(''))
+  }else if(t==='records'){
+   modal('Documents',nav()+label(h(s.profile.name)+' · '+h(s.profile.team))+hint('Generate personal PDFs with your current profile. All records are fictional simulation documents.')+
+   [...documents(s),...s.awards].map((r,i)=>entry('pdf:'+i,r.title,'PDF · '+(r.kind==='resume'?'Updated now':when(r.issued)))).join('')+
+   '<h3>Award criteria</h3>'+hint('Team award • Pass one level, build 75 trust and reach 2 friendship with a shift colleague.')+hint('Company award • Pass three levels, reach 75 skill and hold a practice certificate.'))
+  }else if(t==='mentor'){
+   const prev=s.mentoring[s.level]||[], left=3-prev.length,used=Object.values(s.mentoring).flat()
+   modal('Ask your mentor',label('Level '+s.level+' · '+left+' questions left')+
+   hint('One answer per topic for your entire career, up to three per level. A local model suggests topics. Confirm one to use a question. Only the topic is saved.')+
+   (left>0?'<label class="field">Ask about a work decision<textarea id="mentorentry" maxlength="240" rows="3" placeholder="How can I verify a suspicious voice note?">'+h(mentorText)+'</textarea></label>'+
+   btn('match','Find a topic','flat')+
+   (notice?hint(h(notice)):'')+
+   pending.map(i=>entry('ask:'+i,topics[i].id,used.includes(i)?'Already asked':'Use one question',used.includes(i))).join('')+
+   '<details><summary>Browse all topics</summary>'+topics.map(({id},i)=>entry('ask:'+i,id,used.includes(i)?'Already asked':'Use one question',used.includes(i))).join('')+'</details>':'')+
+   used.slice().reverse().map(i=>'<div class="log"><strong>'+h(topics[i].id)+'</strong><p>'+h(topics[i].answer)+'</p></div>').join('')+hint('Answers come from a reviewed library. Use primary sources for legal or technical decisions. Do not enter sensitive information.'))
+  }else return false
+  return true
+ }
+ function act(a,v){
+  const s=get(),n=+v
+  if(!s)return false
+  if(a==='recall'){
+    cards=round(s);cursor=0
+    if(cards.length)show('recall')
+    return true
+  }
+  if(a==='recallpick'){
+   const res=recallPick(s,cards[cursor],n)
+   if(res){fx(res.pick===0?'good':'bad');save();show('recall')}
+   return true
+  }
+  if(a==='recallnext'){
+   if(cards[cursor]?.result){cursor++;show('recall')}
+   return true
+  }
+  if(['profile','academy','network','records','mentor','exam','examresult','discard'].includes(a)){if(a==='mentor'){pending=[];notice='';mentorText=''}show(a);return true}
+  if(a==='saveprofile'){
+    for(const k of ['name','team','company'])s.profile[k]=clean(el('#profile-'+k).value)||s.profile[k]
+    s.profile.pace=el('#pace').value==='daily'?'daily':'self'
+    if(s.profile.pace==='self'&&s.phase==='rest')s.phase='case'
+    close();render();toast('Profile saved in this browser')
+  }else if(a==='study'){subject=v;show('study')}
+  else if(a==='beginexam'&&!s.exam){examSet(s,subject);save();show('exam')}
+  else if(a==='abandon'){s.exam=null;save();show('academy')}
+  else if(a==='exampick'){
+   const had=!!s.certificates[s.exam?.key],r=examPick(s,n)
+   if(r){
+    r.ids.forEach((id,i)=>{if(r.picks[i]!==0)flag(s,id,0)})
+    const pass=r.score>=16;apply(s,{weeks:1,energy:-5,skill:pass&&!had?8:1},nice(r.key)+' practice exam',r.score+'/20');fx(pass?'win':'bad');render()}
+   save();show(r?'examresult':'exam')
+  }else if(a==='attend'){
+   if(meet(s,n,apply)){render();show('network')}
+  }else if(a==='join'){
+   if(!s.memberships[v]&&Object.hasOwn(associations,v)){s.memberships[v]=s.week;apply(s,{network:4,skill:2,weeks:1},'Joined '+associations[v][0]);render();show('network')}
+  }else if(a==='pdf'){
+   if(downloading)return true
+   const r=[...documents(s),...s.awards][n]
+   if(!r)return true
+   downloading=true
+   createDocument(r.kind,docData(s,r)).then(bytes=>{
+     const link=document.createElement('a'),url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}))
+     link.href=url;link.download='NightShiftCyber-'+r.kind+'-'+n+'.pdf';document.body.append(link);link.click();link.remove()
+     setTimeout(()=>URL.revokeObjectURL(url),45000)
+   }).catch(()=>{close();toast('PDF generation failed. Try a shorter profile alias.')}).finally(()=>{downloading=false})
+  }else if(a==='match'){
+   mentorText=el('#mentorentry').value.trim().slice(0,240);pending=suggest(mentorText)
+   notice=pending.length?'Select the single topic that best matches your question.':'No confident match. Try different wording or browse topics.'
+   show('mentor')
+  }else if(a==='ask'){
+   let prev=s.mentoring[s.level]??=[]
+   if(askOnce(s,n)){save();fx('good')}
+   pending=[];notice='';mentorText='';show('mentor')
+  }else return false
+  return true
+ }
+ return {view,act,nav}
+}

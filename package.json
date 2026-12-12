@@ -1,0 +1,25 @@
+{
+  "name": "nightshiftcyber",
+  "version": "2.1.1",
+  "description": "Browser-based cyber defence career simulation",
+  "private": true,
+  "scripts": {
+    "test": "node tests.mjs",
+    "build": "node build.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@pdf-lib/fontkit": "^1.1.1",
+    "esbuild": "^0.28.2",
+    "lucide": "^1.90.0",
+    "pdf-lib": "^1.17.1",
+    "playwright": "^1.66.0",
+    "three": "^0.187.0"
+  }
+}

@@ -1,0 +1,54 @@
+import {validateReview} from './learning.js'
+// Keep user state local. Archives use a fixed binary header, salt, IV and an authenticated ciphertext.
+import {paths} from './game.js'
+import {enrich} from './season.js'
+const encode=t=>new TextEncoder().encode(t)
+const magic=encode('NSBK01')
+const max=2500000
+const range=(i,n)=>Number.isInteger(i)&&i>=0&&i<n
+export function parseSave(raw){
+ if(typeof raw!=='string'||raw.length>max)throw Error('Size')
+ const s=JSON.parse(raw,(k,v)=>{
+  if(['prototype','constructor','__proto__'].includes(k)||k.length>100||/[<>"]/u.test(k))throw Error('Invalid key')
+  if(typeof v==='string'){
+   if(v.length>3500)throw Error('Size')
+   return v.replace(/[<>\u0000-\u0008\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069]/gu,'')
+  }
+  if(typeof v==='number'&&!Number.isFinite(v))throw Error('Invalid number')
+  return v
+ })
+ if(s?.version!==1||!Object.hasOwn(paths,s.path)||!range(s.level-1,6)||!range(s.step,4)||!range(s.week,1000000)||!Array.isArray(s.history)||!Array.isArray(s.order)||!['case','review','rest','won','event','assignment'].includes(s.phase))throw Error('Campaign')
+ enrich(s);validateReview(s);s.awards??=[]
+ for(const k of ['skill','energy','trust','network','plans','clean','turn','retries','attempts'])if(!range(s[k],1000000))throw Error('Invalid score')
+ for(const k of ['travel','talk','freeze'])if(s.holds[k]!==undefined&&!range(s.holds[k],1000000))throw Error('Invalid date')
+ for(const k of ['profile','certificates','memberships','bookmarks','friends','mentoring','meetings','interviews'])if(!s[k]||Array.isArray(s[k])||typeof s[k]!=='object')throw Error('Invalid record')
+ if(!['self','daily'].includes(s.profile.pace)||['name','company','team'].some(k=>typeof s.profile[k]!=='string'||s.profile[k].length>42))throw Error('Invalid alias')
+ for(const k of ['peer','mentor','sponsor'])if(!range(s.friends[k],11))throw Error('Invalid network')
+ for(const r of Object.values(s.mentoring))if(!Array.isArray(r)||r.length>3||!r.every(n=>range(n,60)))throw Error('Mentoring')
+ if(Object.keys(s.certificates).some(k=>!['cism','cissp','cisp','sabsa'].includes(k))||Object.keys(s.memberships).some(k=>!['leaders','practitioners','designers'].includes(k)))throw Error('Invalid track')
+ if(!s.history.every(e=>e&&typeof e.what==='string'&&Object.hasOwn(paths,e.path)))throw Error('Invalid history')
+ if(s.phase==='event'&&!range(s.event,20))throw Error('Invalid event')
+ if(s.phase==='assignment'&&(!s.assignment||!range(s.assignment.pos,4)||s.assignment.ids?.length!==4))throw Error('Invalid assignment')
+ if(!['awards','records','history','practised','earned','examRecords'].every(k=>Array.isArray(s[k])))throw Error('Invalid log')
+ if(!s.order.every(i=>range(i,3)))throw Error('Invalid response')
+ if(s.exam&&(!range(s.exam.picks?.length,20)||s.exam?.ids?.length!==20))throw Error('Invalid exam')
+ return s
+}
+async function key(password,salt){
+ if(password.length<12||password.length>128)throw Error('Passphrase length')
+ const k=await crypto.subtle.importKey('raw',encode(password),'PBKDF2',false,['deriveKey'])
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+}
+export async function seal(s,password){
+ const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),raw=encode(JSON.stringify(s))
+ if(raw.length>max)throw Error('Size')
+ const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:magic},await key(password,salt),raw)
+ return new Blob([magic,salt,iv,encrypted],{type:'application/octet-stream'})
+}
+export async function openBackup(file,password){
+ if(!file||file.size>max+50||file.size<50)throw Error('File')
+ const a=new Uint8Array(await file.arrayBuffer())
+ if(!magic.every((v,i)=>v===a[i]))throw Error('Format')
+ const payload=await crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(22,34),additionalData:magic},await key(password,a.slice(6,22)),a.slice(34))
+ return parseSave(new TextDecoder().decode(payload))
+}
