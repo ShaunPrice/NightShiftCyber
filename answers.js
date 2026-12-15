@@ -11,13 +11,13 @@ export function alternative(c,kind,candidate){
  const options={
   csf:{
    concept:()=>`Build ${term} into the Target Profile by asking the team to ${act}.`,
-   decision:()=>`Close the profile gap by having the team ${act}. Track progress on ${term}.`,
+   decision:()=>`To close the profile gap, ${act}. Track progress on ${term}.`,
    evidence:()=>`Credit ${term} in the Current Profile. The review shows that ${proof}.`,
    challenge:()=>`Reopen the profile gap for ${term} because ${limit}.`
   },
   iso:{
    concept:()=>`Choose ${term} for the ISMS and test whether ${proof}.`,
-   decision:()=>`Agree with the risk owner to ${act}. Check effectiveness by verifying that ${proof}.`,
+   decision:()=>`Propose a treatment to ${act}. Ask the risk owner to verify that ${proof}.`,
    evidence:()=>`The ISMS audit found that ${proof}. This supports the objective to ${goal}.`,
    challenge:()=>`Raise an ISMS finding because ${limit}. This weakens assurance over ${term}.`
   },
@@ -71,13 +71,13 @@ export function alternative(c,kind,candidate){
   },
   togaf:{
    concept:()=>`Map ${term} to ${need} in the target architecture. Plan how to ${act}.`,
-   decision:()=>`Put a change to ${act} on the architecture roadmap and trace it to ${need}.`,
+   decision:()=>`Update the architecture roadmap for ${need}. Plan a change to ${act}.`,
    evidence:()=>`The conformance review for ${need} confirmed that ${proof} when testing ${term}.`,
    challenge:()=>`Reopen the architecture gap for ${need}. The review of ${term} missed that ${limit}.`
   },
   safe:{
    concept:()=>`Use ${term} to express ${need} and agree on a demonstration that ${proof}.`,
-   decision:()=>`Add work to ${act} to the backlog for ${need}. Demonstrate that ${proof}.`,
+   decision:()=>`Create a backlog item for ${need}. The team should ${act} and demonstrate that ${proof}.`,
    evidence:()=>`The system demo for ${need} showed that ${proof} during a check of ${term}.`,
    challenge:()=>`Return ${term} to the backlog for ${need}. The demo missed that ${limit}.`
   },

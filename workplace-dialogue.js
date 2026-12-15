@@ -48,7 +48,7 @@ function proposal(c,phrase,goal,id,i){
   base:()=>`To ${goal}, I’d ${act}.`,
   sabsa:()=>`I’d translate ${n} into a security service to ${act}. The business owner should verify we ${goal}.`,
   togaf:()=>`I’d close the gap against ${n} by changing the target architecture to ${act}.`,
-  safe:()=>`I’d put work to ${act} on the backlog. The system demo should show how we meet ${n}.`,
+  safe:()=>`I’d create a backlog item for ${n}. My proposal is to ${act} and show the result at the system demo.`,
   local:()=>`I’d record a decision to ${act} and link our acceptance test to ${n}.`
  }
  return choices[c.design?c.method:c.scope]()
