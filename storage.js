@@ -1,12 +1,16 @@
 import {banks} from './exambank.js'
-import {standards,methods,focusSlots} from './frameworks.js'
+import {standards,methods,focusSlots,checkFrameworks,activeStandards,activeMethod} from './frameworks.js'
 import {research} from './research.js'
 const byId=new Map(Object.values(banks).flat().map(q=>[q.id,q]))
 const ordered=(keys,orders)=>Array.isArray(keys)&&Array.isArray(orders)&&keys.length===orders.length&&orders.every(a=>Array.isArray(a)&&a.length===4&&a.every(i=>Number.isInteger(i)&&i>=0&&i<4)&&new Set(a).size===4)
-function validExam(e,finished){
+function validExam(e,finished,current){
  if(!e||!Object.hasOwn(banks,e.key)||!ordered(e.ids,e.orders)||e.ids.length!==20||new Set(e.ids).size!==20||!e.ids.every(id=>byId.has(id)&&id.startsWith(e.key+'-'))||!Array.isArray(e.picks)||!e.picks.every(i=>range(i,4))||(finished?e.picks.length!==20:e.picks.length>=20))return false
+ if(e.frameworks!==undefined)checkFrameworks(e.frameworks)
+ const f=e.frameworks||current
+ if(!e.ids.every(id=>allowed(f,id)))return false
  if(e.key!=='applied')return true
  if(!Array.isArray(e.focus)||e.focus.length!==4||!standards.includes(e.focus[0])||!methods.includes(e.focus[1])||e.focus[2]!=='ai'||e.focus[3]!=='pqc')return false
+ if(!activeStandards(f).includes(e.focus[0])||activeMethod(f)!==e.focus[1])return false
  return focusSlots({method:e.focus[1]},e.focus[0]).every((topic,i)=>byId.get(e.ids[i]).topic===topic)
 }
 import {allowed} from './terminology.js'
@@ -48,10 +52,9 @@ export function parseSave(raw){
  if(Object.values(s.skillsEarned).some(r=>!Object.hasOwn(paths,r.path))||s.domainEvidence.some(id=>!byId.has(id)))throw Error('Invalid competency')
  if(!['awards','records','history','practised','earned','examRecords'].every(k=>Array.isArray(s[k])))throw Error('Invalid log')
  if(!s.order.every(i=>range(i,3)))throw Error('Invalid response')
- if((s.exam&&(!validExam(s.exam,false)||s.exam.key==='applied'&&(!s.frameworks.standards.includes(s.exam.focus[0])||s.frameworks.method!==s.exam.focus[1])))||s.examRecords.some(e=>!validExam(e,true)))throw Error('Invalid exam')
- const scoped=id=>allowed(s.frameworks,id)
- if(s.assignment&&!s.assignment.ids.every(scoped)||s.exam&&!s.exam.ids.every(scoped)||
-    s.examRecords.some(e=>!e.ids.every(scoped))||s.recall.some(r=>!scoped(r.id)))throw Error('Saved question outside career scope')
+ if(s.employerNumber!==undefined&&(!range(s.employerNumber,1000000)||s.employerNumber<1))throw Error('Invalid employer number')
+ if((s.exam&&!validExam(s.exam,false,s.frameworks))||s.examRecords.some(e=>!validExam(e,true,s.frameworks)))throw Error('Invalid exam')
+ if(s.assignment&&!s.assignment.ids.every(id=>allowed(s.frameworks,id)))throw Error('Saved question outside employer scope')
  return s
 }
 async function key(password,salt){

@@ -1,6 +1,7 @@
 import {workplace} from './workplace-dialogue.js'
 import {practical} from './practical.js'
-import {context} from './terminology.js'
+import {context,allowed} from './terminology.js'
+import {employerDefaults,resolve,checkFrameworks,describe,activeStandards} from './frameworks.js'
 import {workplaces} from './workplaces.js'
 import {additional,enrich,assignment,retireShift,inCampaign,shortlist,stamp} from './season.js'
 import {cases} from './cases.js'
@@ -63,8 +64,8 @@ export function current(s){
  return s.step===3?practical(context(s.frameworks,clip(s)),c,s.level):workplace(s.frameworks,clip(s),c)
 }
 export const clip=s=>s.phase==='event'?'events-'+s.event:s.step===3?'lab-'+s.level:key(s)+'-'+index(s)
-export function fresh(path,level){
-  return enrich({version:1,path,level,start:level,week:1,phase:'case',step:0,energy:82,trust:70,network:8*level,skill:10*level,history:[],holds:{},plans:0,turn:0,retries:0,bookmarks:{},decisions:{},earned:[],attempts:0,clean:0,feedback:null,offshore:false,ai:false,order:[],market:'Steady',marketEnd:0})
+export function fresh(path,level,frameworks=resolve(employerDefaults())){
+  return enrich({version:1,frameworks,path,level,start:level,week:1,phase:'case',step:0,energy:82,trust:70,network:8*level,skill:10*level,history:[],holds:{},plans:0,turn:0,retries:0,bookmarks:{},decisions:{},earned:[],attempts:0,clean:0,feedback:null,offshore:false,ai:false,order:[],market:'Steady',marketEnd:0})
 }
 export const effectsText=d=>Object.entries(d).filter(([,v])=>v).map(([k,v])=>(v>0?'+':'')+v+' '+(k==='weeks'&&v===1?'week':stats[k])).join('   ·   ')
 export function apply(s,d,what,notes=''){
@@ -150,8 +151,16 @@ export function decide(s,i){
  s.feedback={ok:true,choice,why,delta,consequence}
 }
 const sequence=['offshore','childcare','automation','politics','training','freeze','illness','travel','talk','breach','boom','redundancy','grief','vendor','model','network','pay','keynote']
-export function proceed(s){
+// An external offer and a post-redundancy job search lead to another
+// employer. A counter-offer and an internal reassignment keep the mandate.
+export function newJobAfterEvent(s){
+ if(s.phase!=='event'||!s.feedback?.ok)return false
+ const id=events[s.event].id
+ return ['boom','redundancy'].includes(id)&&s.decisions[id]===0
+}
+export function proceed(s,employer){
  if(!s.feedback)return
+ if(newJobAfterEvent(s))joinEmployer(s,employer)
  const ok=s.feedback.ok
  s.feedback=null
  s.order=[]
@@ -210,19 +219,44 @@ export function promote(s){
  apply(s,{weeks:6,energy:18},'Promoted · '+role(s))
 }
 const retained=['level','step','phase','plans','retries','order']
-export function transferCost(s,p){
- if(p===s.path)return 0
- return Math.max(1,(s.level<3?3:s.bookmarks[p]?4:10)-(s.market==='Boom'?4:0)-Math.floor(s.network/(s.offshore?15:25)))
+export const externalMove=(from,to)=>from===to||Object.hasOwn(additional,from)||Object.hasOwn(additional,to)
+export function employerName(s,path){
+ const kind=path==='mssp'?'Managed services':Object.hasOwn(additional,path)?paths[path][0]:'In-house employer'
+ return kind+' '+((s.employerNumber||1)+1)
 }
-export function transfer(s,p){
- if(!Object.hasOwn(paths,p)||s.path===p||s.feedback||!['case','review','won'].includes(s.phase)||s.holds.freeze>s.week)return
- const weeks=transferCost(s,p)
- if(s.level>=3){
+function joinEmployer(s,employer){
+ const previous=s.frameworks
+ const next=employer?.frameworks||resolve(employerDefaults())
+ checkFrameworks(next)
+ // Exams are historical records. Keep their original wording, even for
+ // unfinished attempts. Only compatible recall items appear in the new job.
+ for(const exam of [s.exam,...s.examRecords])if(exam)exam.frameworks??=structuredClone(previous)
+ for(const card of s.recall){
+  if(!allowed(next,card.id)||card.focus&&!activeStandards(next).includes(card.focus)){
+   card.frameworks??=structuredClone(previous)
+  }
+ }
+ s.frameworks=next
+ s.profile.company=employer?.name||employerName(s,s.path)
+ s.employerNumber=(s.employerNumber||1)+1
+ apply(s,{},'Joined '+s.profile.company,describe(next))
+}
+export function transferCost(s,p,newCompany=false){
+ if(p===s.path&&!newCompany)return 0
+ return Math.max(1,(s.level<3?3:p===s.path||s.bookmarks[p]?4:10)-(s.market==='Boom'?4:0)-Math.floor(s.network/(s.offshore?15:25)))
+}
+export function transfer(s,p,employer){
+ if(!Object.hasOwn(paths,p)||(s.path===p&&!employer)||s.feedback||!['case','review','won'].includes(s.phase)||s.holds.freeze>s.week)return
+ const changing=!!employer||externalMove(s.path,p)
+ if(employer?.frameworks)checkFrameworks(employer.frameworks)
+ const weeks=transferCost(s,p,changing)
+ if(s.level>=3&&p!==s.path){
   s.bookmarks[s.path]=Object.fromEntries(retained.map(k=>[k,s[k]]))
   Object.assign(s,s.bookmarks[p]||{level:3,step:0,phase:'case',plans:0,retries:0,order:[]})
  }
  s.path=p
  apply(s,{weeks,energy:-4,skill:2},'Transferred · '+paths[p][0],'Cross-training and onboarding')
+ if(changing)joinEmployer(s,employer)
 }
 
 export function legacyChoice(s,text){

@@ -87,7 +87,7 @@ export function examSet(s,k,focus=s.frameworks.standards[0]){
 }
 export function examQuestion(s){
  const e=s.exam
- return examCopy(s.frameworks,item(e.ids[e.picks.length]),e.focus?.[0])
+ return examCopy(e.frameworks||s.frameworks,item(e.ids[e.picks.length]),e.focus?.[0])
 }
 export function examPick(s,i){
  const e=s.exam;if(!e||!Number.isInteger(i)||i<0||i>3)return
@@ -101,7 +101,7 @@ export function examPick(s,i){
  s.exam=null
  return result
 }
-export const reviewExam=(s,e)=>e.ids.map((id,i)=>({q:examCopy(s.frameworks,item(id),e.focus?.[0]),chosen:e.picks[i]}))
+export const reviewExam=(s,e)=>e.ids.map((id,i)=>({q:examCopy(e.frameworks||s.frameworks,item(id),e.focus?.[0]),chosen:e.picks[i]}))
 export const days=s=>new Set(Object.values(s.shifts).map(v=>new Date(v).toDateString())).size
 export const inCampaign=s=>s.profile.pace==='daily'
 export const restDue=s=>s.phase==='rest'&&inCampaign(s)&&s.nextShift>Date.now()

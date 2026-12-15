@@ -1,7 +1,7 @@
 import {subjects} from './applied.js'
 import {narration} from './terminology.js'
-import {sources,baseline,describe,pendingFrameworks,caseDomain,studyDomain,methodName,activeMethod,activeStandards} from './frameworks.js'
-import {chooser,selection,syncChooser,reference,boardPrompt} from './framework-ui.js'
+import {sources,employerDefaults,resolve,describe,pendingFrameworks,caseDomain,studyDomain,methodName,activeMethod,activeStandards} from './frameworks.js'
+import {chooser,describeDraft,selection,syncChooser,reference,boardPrompt} from './framework-ui.js'
 import {getActor} from './people.js'
 import {flag,due} from './learning.js'
 import {parseSave,seal,openBackup} from './storage.js'
@@ -10,7 +10,7 @@ import {firms,enrich,shortlist,task,assessTask,advanceTask,assignment,restDue,sp
 import {speakerMap} from './speakers.js'
 import {TowerControl,Volume2,AudioLines,Settings,Maximize,Minimize,MapPin,Clock3,Monitor,Radar,Route,Network,Users,BookOpen,ShieldCheck,Check,Cpu,X,CircleCheck,FileSearch,BriefcaseBusiness,ShieldHalf,Mic,Headphones,Globe,Server,Boxes,BatteryCharging,CalendarDays,Landmark,LayoutGrid,BadgeCheck,UserRound,RotateCcw,Lock,Activity,GraduationCap,Minus,Plus,TriangleAlert,ListChecks,Layers,Radio,Award,BrainCircuit,BookOpenText,ChartNoAxesCombined,VolumeX,Pause,Play,Eye,EyeOff,History,Save,Briefcase,Info,ChevronLeft,MousePointer2,RefreshCw,SlidersHorizontal} from 'lucide'
 import {options,wake,volume,fx,stopVoice,voice,syncVoice,awaitingGesture} from './sound.js'
-import {legacyChoice,afterAssignment,apply,paths,levels,fields,ranks,stats,activities,activityBlock,checkLab,role,key,index,current,clip,fresh,effectsText,eventDelta,followUp,activity,assess,decide,proceed,blockers,promote,transferCost,transfer} from './game.js'
+import {legacyChoice,afterAssignment,apply,paths,levels,fields,ranks,stats,activities,activityBlock,checkLab,role,key,index,current,clip,fresh,effectsText,eventDelta,followUp,activity,assess,decide,proceed,blockers,promote,transferCost,transfer,employerName,externalMove,newJobAfterEvent} from './game.js'
 import {createRoom} from './scene.js'
 
 const el=q=>document.querySelector(q), header=el('#top'),main=el('#main'),footer=el('#foot'),dlg=el('#dialog'),root=document.body,roomEl=el('#room')
@@ -75,7 +75,7 @@ function toolbar(){
  tool('sound',options.sound?Volume2:VolumeX,options.sound?'Mute sound':'Enable sound')+
  tool('settings',Settings,'Settings')+(document.fullscreenEnabled?tool('fullscreen',document.fullscreenElement?Minimize:Maximize,'Toggle fullscreen'):'')+'</div>'
 }
-let draft=baseline()
+let draft=employerDefaults()
 const awaitingBoard=s=>s&&!sim&&pendingFrameworks(s)
 let group='internal'
 const groups={internal:'In-house',consult:'Consulting',service:'MSSP'}
@@ -260,7 +260,7 @@ function feedback(c){
  const s=state,event=s.phase==='event'
  const f=activeFeedback(s,c)
  return '<div class="verdict '+(f.ok?'':'wrong')+'">'+icon(f.ok?CircleCheck:TriangleAlert,29)+' '+(event?'Decision made':f.ok?'Challenge passed':'Try again')+'</div>'+head(c.title)+'<p class="answer">'+h(f.choice)+'</p><p class="brief">'+h(f.why)+'</p>'+(f.consequence?'<div class="evidence">'+icon(Clock3,19)+h(f.consequence)+'</div>':'')+
- (c.context?applicationNote(c.context,caseDomain(clip(s))):'')+'<div class="delta">'+(sim?'Practice · Career unchanged':h(f.delta))+'</div>'+CTA('proceed',sim?(f.ok?'Choose another challenge':'Retry challenge'):!f.ok?'Retry challenge':event?(s.step===3?'Performance review':'Back to work'):s.step===3&&![3,5].includes(s.level)?'Performance review':'Continue')
+ (c.context?applicationNote(c.context,caseDomain(clip(s))):'')+'<div class="delta">'+(sim?'Practice · Career unchanged':h(f.delta))+'</div>'+CTA('proceed',sim?(f.ok?'Choose another challenge':'Retry challenge'):!f.ok?'Retry challenge':event?(newJobAfterEvent(s)?'Set up new employer':s.step===3?'Performance review':'Back to work'):s.step===3&&![3,5].includes(s.level)?'Performance review':'Continue')
 }
 function review(){
  const s=state,won=s.phase==='won',issue=blockers(s)[0],last=s.level===6,f=shortlist(s)
@@ -271,7 +271,7 @@ function review(){
  return '<div class="verdict">'+icon(Award,27)+'Level '+pad(s.level)+' complete</div>'+head(title)+'<p class="brief">'+h(copy)+'</p><div class="summary">'+numbers.map(([n,t])=>'<div><b>'+n+'</b>'+t+'</div>').join('')+'</div>'+
  (!last?hint('Panel score '+f.score+' / '+f.target+' needed'+(f.rounds?' · Includes experience from '+f.rounds+' rotations':'')):'')+
  (issue&&!won?'<p class="answer">'+h(issue[0])+'<br>'+h(effectsText(issue[1]))+'</p>':'')+
- CTA(won?'transfer':!issue&&!last&&f.need?'study:'+f.cert:'promote',won?'Switch career path':issue?'Resolve requirement':last?'Complete career':f.need?'Open '+f.cert.toUpperCase()+' exam':f.pass?'Accept promotion':'Take rotation')+office.nav()
+ CTA(won?'transfer':!issue&&!last&&f.need?'study:'+f.cert:'promote',won?'Change role or employer':issue?'Resolve requirement':last?'Complete career':f.need?'Open '+f.cert.toUpperCase()+' exam':f.pass?'Accept promotion':'Take rotation')+office.nav()
 }
 function labUI(){
  const l=state.level,c=current(state),v=labValue
@@ -325,14 +325,14 @@ function show(which){
    return
  }
  if(which==='frameworks'||which==='mandate'){
-   const f=s?.frameworks||draft,board=which==='mandate'
+   const f=s?.needsFrameworks?employerDefaults():s?.frameworks||draft,board=which==='mandate'
    if(s&&!s.needsFrameworks&&(!board||!awaitingBoard(s))){
-    modal('Standards & architecture',label('Career settings')+hint('These choices stay with your career, including promotions and transfers. To use a different standard, back up your progress before starting a new career.')+
+    modal('Standards & architecture',label(h(s.profile.company))+hint('Promotions and internal transfers keep these settings. To choose again, join another company under Career → Change role or employer, or start a new game.')+
       (awaitingBoard(s)?CTA('mandate','Review board decision'):'')+reference(f,null,null,links))
     return
    }
    modal(board?'Board decision':'Standards & architecture',
-    (board?boardPrompt(f):hint((s?'Choose once · ':'Initial choices · ')+describe(f)))+
+    (board?boardPrompt(f):hint((s?'Choose once · ':'Initial choices · ')+describeDraft(f)))+
     chooser(f,board)+
     (board?'':hint('Random choices are drawn once. The level 5 option defers the choice until leadership.'))+
     CTA('setFrameworks',board?'Approve approach':'Save choices')+
@@ -350,7 +350,7 @@ function show(which){
    modal(restoring?'Restore progress':'Encrypted backup',crypto.subtle?content:hint('Use an up-to-date browser with a secure connection for backups.'))
  }else if(which==='settings'){
   modal('Settings',Object.entries({sound:'All sound',speech:'Read questions aloud',effects:'Interface and feedback sounds',motion:'Character and scene motion'}).map(([k,t])=>btn('toggle:'+k,t+'<i></i>','switch','role="switch" aria-checked="'+options[k]+'"')).join('')+
-  entry('frameworks','Standards & architecture',s?.needsFrameworks?'Choose your approach':describe(s?.frameworks||draft))+
+  entry('frameworks','Standards & architecture',s?.needsFrameworks?'Choose your approach':s?describe(s.frameworks):describeDraft(draft))+
   (career&&!sim?entry('backup','Back up progress','Create a password-protected campaign file'):'')+entry('restore','Restore progress','Open a saved campaign on this device')+
   entry('guide','Field guide','Rules, controls and training sources')+
   entry('override','Level override','Practise any level without affecting your career')+
@@ -370,13 +370,13 @@ function show(which){
    hint('Original scenarios with synthetic voices generated using Kokoro. Built with Three.js, Lucide and Barlow.'))
  }else if(which==='career'){
   const holds=Object.entries({travel:'Conference travel',talk:'Public speaking',freeze:'Hiring and promotion'}).filter(([k])=>s.holds[k]>s.week).map(([k,v])=>v+' paused until week '+Number(s.holds[k])+'.')
-  modal('Career record',office.nav()+entry('competencies','CISSP & competencies',describe(s.frameworks))+label(paths[s.path][0])+'<h3>'+h(role(s))+'</h3>'+hint('Week '+h(s.week)+' · '+s.market+(s.ai?' · AI triage':'')+(s.offshore?' · Offshore nights':''))+
+  modal('Career record',office.nav()+entry('competencies','CISSP & competencies',describe(s.frameworks))+label(h(s.profile.company)+' · '+paths[s.path][0])+'<h3>'+h(role(s))+'</h3>'+hint('Week '+h(s.week)+' · '+s.market+(s.ai?' · AI triage':'')+(s.offshore?' · Offshore nights':''))+
    '<div class="ladder">'+levels.map((t,i)=>{
     const passed=s.earned.includes((i<2?'core':s.path)+'-'+(i+1))
     return '<div class="'+(s.level===i+1?'amber':'')+'">'+pad(i+1)+' <b>'+h(i<2?t:paths[s.path][i])+'</b> '+(passed?icon(CircleCheck,17):s.level===i+1?'Current':i+1<s.level?'Placement':icon(Lock,15))+'</div>'
    }).join('')+'</div>'+
    (holds.length?'<p class="amber">'+holds.join(' ')+'</p>':'')+
-   hint('Level 3 requires '+specialism(s.path).toUpperCase()+' for promotion. Other levels consider skills, friendship and sponsorship.')+entry('transfer','Switch career path',s.holds.freeze>s.week?'Moves frozen until week '+Number(s.holds.freeze):s.feedback||!['case','review','won'].includes(s.phase)?'Finish the shift before moving':'See training delays and saved posts',careerBlock())+
+   hint('Level 3 requires '+specialism(s.path).toUpperCase()+' for promotion. Other levels consider skills, friendship and sponsorship.')+entry('transfer','Change role or employer',s.holds.freeze>s.week?'Moves frozen until week '+Number(s.holds.freeze):s.feedback||!['case','review','won'].includes(s.phase)?'Finish the shift before moving':'Transfer internally or join a new company',careerBlock())+
    entry('plan','Development','Training, networking, conferences and time off')+entry('override','Level override','Explore any challenge in practice mode')+entry('journal','Career log',s.history.length+' entries · '+(workingSave?'Saved locally':'Session only')))
  }else if(which==='plan'){
   modal('Development',office.nav()+'<div class="stats">'+statbar(s)+'</div>'+hint((2-s.plans)+' optional activities left this level. Leave is always available when you need it.')+
@@ -384,12 +384,29 @@ function show(which){
  }else if(which==='journal'){
   modal('Career log',s.history.length?s.history.map(e=>'<div class="log"><span class="mono">Week '+h(e.week)+' · LV '+pad(e.level)+'</span><strong>'+h(e.what)+'</strong><p>'+h(e.notes)+'</p><small>'+h(e.delta)+'</small></div>').join(''):'<p>Your first decision will appear here.</p>')
  }else if(which==='transfer'){
-  modal('Switch career path','<p>Keep shared foundations and saved posts. Cross-training takes time and costs 4 energy. Building your network shortens the delay.</p>'+Object.entries(paths).map(([p,a])=>{
-    const l=s.level<3?s.level:s.bookmarks[p]?.level||3
-    return entry('move:'+p,a[0],p===s.path?'Current path':'Level '+l+' · '+transferCost(s,p)+' weeks · '+(s.bookmarks[p]?'Resume previous role':a[1]),p===s.path||careerBlock())
-  }).join(''))
- }else if(which==='confirm'){
-  modal('Confirm transfer','<p>Move to '+h(paths[switchPath][0])+' in '+transferCost(s,switchPath)+' weeks? Your current progress will be retained.</p><div class="actions">'+btn('transfer','Back','secondary')+CTA('moveNow','Transfer')+'</div>')
+  modal('Change role or employer',hint('Current employer · '+h(s.profile.company))+
+    entry('move:'+s.path,'New employer, same role',paths[s.path][0]+' · '+transferCost(s,s.path,true)+' weeks · Keep your level and shift',careerBlock())+
+    label('Switch career path')+hint('Cross-training costs 4 energy. Your network can shorten the delay. Saved roles and qualifications stay with you.')+
+    Object.entries(paths).filter(([p])=>p!==s.path).map(([p,a])=>{
+      const l=s.level<3?s.level:s.bookmarks[p]?.level||3
+      const move=externalMove(s.path,p)?'New employer':'Internal or new employer'
+      return entry('move:'+p,a[0],move+' · Level '+l+' · '+transferCost(s,p)+' weeks'+(s.bookmarks[p]?' · Resume saved role':''),careerBlock())
+    }).join(''))
+ }else if(which==='confirm'||which==='join'){
+  const job=which==='join',p=job?s.path:switchPath
+  const external=job||externalMove(s.path,p)
+  const company=employerName(s,p)
+  modal(job?'Join your new employer':'Confirm move',
+    label(paths[p][0])+hint(job?'Set the approach for your next workplace. Your progress and qualifications carry over.':
+     transferCost(s,p,external)+' weeks · 4 energy · Your progress and qualifications carry over.')+
+    (external?'': '<label class="field">Employer<select id="employer-kind"><option value="internal">Stay with '+h(s.profile.company)+'</option><option value="new">Join a new employer</option></select></label>'+
+      '<p class="hint" id="keep-approach">Keep '+h(describe(s.frameworks))+'</p>')+
+    '<div id="new-employer" '+(external?'':'hidden')+'>'+
+      '<label class="field">New employer · fictional name<input id="employer-name" maxlength="42" autocomplete="off" value="'+h(company)+'"></label>'+
+      chooser(employerDefaults())+
+      (s.exam?hint('Your current exam will keep its original settings.'):'')+'</div>'+
+    '<div class="actions">'+btn(job?'close':'transfer',job?'Later':'Back','secondary')+CTA(job?'joinNow':'moveNow',job?'Join company':'Confirm move')+'</div>')
+  syncChooser()
  }else if(which==='override'){
   const select=(id,t,list,v)=>'<label class="select">'+t+'<select id="'+id+'">'+Object.entries(list).map(([i,val])=>'<option value="'+h(i)+'" '+(String(v)===i?'selected':'')+'>'+h(val)+'</option>').join('')+'</select></label>'
   modal('Level override','<p>Try any challenge in practice. Your career and passed levels stay unchanged.</p>'+select('pickPath','Career path',Object.fromEntries(Object.entries(paths).map(([k,a])=>[k,a[0]])),pickPath)+select('pickLevel','Competence',Object.fromEntries(levels.map((n,i)=>[i+1,pad(i+1)+' · '+n])),pickLevel)+select('pickStep','Challenge',[...fields,'Assignment 1','Assignment 2','Assignment 3'],pickStep)+CTA('practice','Start practice')+(sim?btn('return','Exit practice','textbtn'):''))
@@ -558,16 +575,34 @@ function action(a){
  if(act==='train'){
    const info=activity(s,val);save();close();render();toast(info||'Unavailable');return
  }
- if(act==='move'){switchPath=val;show('confirm');return}
- if(act==='moveNow'){close();transfer(s,switchPath);clearLab();cam=0;render(true);return}
+ if(act==='move'){
+  if(careerBlock()||!Object.hasOwn(paths,val))return
+  switchPath=val;show('confirm');return
+ }
+ if(act==='moveNow'||act==='joinNow'){
+  const job=act==='joinNow',p=job?s.path:switchPath
+  if(sim||!dlg.open||panel!==(job?'join':'confirm')||(job?!newJobAfterEvent(s):careerBlock()))return
+  let employer
+  if(job||externalMove(s.path,p)||el('#employer-kind')?.value==='new'){
+   const frameworks=selection(employerDefaults(),false,true)
+   if(!frameworks)return
+   employer={frameworks,name:clean(el('#employer-name').value)||employerName(s,p)}
+  }
+  close()
+  if(job)proceed(s,employer)
+  else transfer(s,p,employer)
+  clearLab();cam=hostView();render(true)
+  if(employer)toast('Joined '+s.profile.company+' · '+describe(s.frameworks))
+  return
+ }
  if(act==='practice'){
    pickPath=el('#pickPath').value;pickLevel=+el('#pickLevel').value;pickStep=+el('#pickStep').value;close()
-   state=sim=fresh(pickPath,pickLevel);state.frameworks=structuredClone(career?.frameworks||draft);state.step=pickStep>=4?pickStep-4:pickStep;if(pickStep>=4)assignment(state)
+   state=sim=fresh(pickPath,pickLevel,structuredClone(career?.frameworks||sim?.frameworks||resolve(draft)));state.step=pickStep>=4?pickStep-4:pickStep;if(pickStep>=4)assignment(state)
    page='play';wide=false;clearLab();cam=0;render(true);return
  }
  if(act==='erase'||act==='return'){
    close()
-   if(act==='erase'){career=null;rank=0;path='soc';group='internal';try{localStorage.removeItem(code)}catch{}}
+   if(act==='erase'){draft=employerDefaults();career=null;rank=0;path='soc';group='internal';try{localStorage.removeItem(code)}catch{}}
    state=career;sim=null;page=state?'play':'level';wide=false;clearLab();cam=state?hostView():0;render(true);return
  }
  if(act==='back'){page='level';render(true);return}
@@ -579,7 +614,7 @@ function action(a){
    }
    const f=selection(draft,false,true);if(!f)return
    const profile={name:clean(el('#alias').value)||'Operator',team:'Night crew',company:group==='internal'?'The mutual':group==='consult'?'Advisory practice':'Managed services',pace:el('#setup-pace').value==='daily'?'daily':'self'}
-   close();state=career=fresh(path,ranks[rank][2]);state.profile=profile;state.frameworks=f;page='play';fx('next');clearLab();render(true);return
+   close();state=career=fresh(path,ranks[rank][2],f);state.profile=profile;page='play';fx('next');clearLab();render(true);return
  }
  if(!s)return
  if(act==='respond'&&!s.feedback){
@@ -590,6 +625,7 @@ function action(a){
  }
  if(act==='proceed'){
    if(sim&&s.feedback.ok){show('override');return}
+   if(!sim&&newJobAfterEvent(s)){show('join');return}
    const before=s.phase,retry=!s.feedback.ok
    proceed(s);clearLab()
    if(!retry&&!sim)cam=before==='event'?[0,1,2,0][s.step]:0
@@ -623,7 +659,14 @@ document.addEventListener('click',e=>{
 document.addEventListener('click',e=>{
  if(!e.target.closest('button,a,input,select,textarea')&&awaitingGesture()){wake();narrate()}
 })
-document.addEventListener('change',e=>{if(['policy','delivery','mix'].includes(e.target.id))syncChooser()})
+document.addEventListener('change',e=>{
+ if(e.target.id==='employer-kind'){
+  const changing=e.target.value==='new'
+  el('#new-employer').hidden=!changing
+  el('#keep-approach').hidden=changing
+ }
+ if(['policy','delivery','mix'].includes(e.target.id))syncChooser()
+})
 document.addEventListener('input',e=>{
  if(e.target.id==='dial'){
    dial=e.target.value.replace(/\D/g,'').slice(0,3);e.target.value=dial;updateTerminal()

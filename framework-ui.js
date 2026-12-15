@@ -7,13 +7,18 @@ const names={iso:'ISO/IEC 27000 · 27001',csf:'NIST CSF 2.0',rmf:'NIST RMF',aims
 const picks=f=>'<div class="fw-picks"><label class="mix"><input id="mix" type="checkbox" '+(f.standards.length>1?'checked':'')+'>Combine standards</label>'+standards.map(k=>'<label><input type="'+(f.standards.length>1?'checkbox':'radio')+'" name="standard"  value="'+k+'" '+(f.standards.includes(k)?'checked':'')+'>'+names[k]+'</label>').join('')+'</div>'
 const method=f=>select('method','Organisation method',Object.fromEntries(methods.map(k=>[k,methodName(k)])),f.method)
 const note='<small class="fw-note">Study the common foundations now. At level 5 the board asks you to make this choice once.</small>'
+export function describeDraft(f){
+ const standard=f.policy==='manual'?f.standards.map(k=>names[k]).join(' + '):modes[f.policy]
+ const approach=f.delivery==='manual'?methodName(f.method):modes[f.delivery]
+ return f.policy===f.delivery&&f.policy!=='manual'?standard+' for both':standard+' · '+approach
+}
 export function chooser(f,board=false){
  return '<section class="fw-form"><div class="fw-security">'+
   (board?(f.policy==='board'?'<h3>Set the security baseline</h3>'+picks(f):''):
   select('policy','Security standards',modes,f.policy)+picks(f)+note)+
   '</div><div class="fw-architecture">'+(board?(f.delivery==='board'?method(f):''):
   select('delivery','Architecture approach',modes,f.delivery)+'<div class="fw-method">'+method(f)+'</div>'+note)+
-  '</div><p class="hint">SABSA guides security design. Your selections stay fixed for this career, including promotions and transfers.</p>'+
+  '</div><p class="hint">SABSA guides security design. Random choices are drawn once when you join. Promotions and internal moves keep the same settings.</p>'+
   '<div class="fw-error" role="alert"></div></section>'
 }
 export function selection(f,board=false,start=false,draft=false){
@@ -43,7 +48,7 @@ export function syncChooser(){
   box.nextElementSibling.hidden=select.value!=='board'
  }
 }
-export const boardPrompt=f=>'<p>The board wants evidence that the new AI service can be governed and recovered. Current mandate • <b>'+describe(f)+'</b>.</p><p>Adoption costs two weeks for staff training and transition. Confirm the approach your teams will use for the rest of this career.</p>'
+export const boardPrompt=f=>'<p>The board wants evidence that the new AI service can be governed and recovered. Current mandate • <b>'+describe(f)+'</b>.</p><p>Adoption costs two weeks for staff training and transition. Confirm the approach your teams will use while you work here.</p>'
 export function reference(f,d,topic,links,context){
  const list=[...new Set([topic,...activeStandards(f),'sabsa',activeMethod(f)].filter(Boolean))]
  return '<section class="fw-guide">'+(d?'<div class="domain-card"><strong>'+domainLabel(d)+'</strong><p>'+(context?.why||domainPrompt(d))+'</p></div>':'')+

@@ -52,6 +52,8 @@ export function studyDomain(q){
  return caseDomain(q.id)
 }
 export const baseline=()=>({standards:['csf'],method:'sabsa',policy:'manual',delivery:'manual'})
+// Hidden manual defaults are placeholders until the player confirms a new employer.
+export const employerDefaults=()=>({...baseline(),policy:'random',delivery:'random'})
 export const methodName=m=>m==='sabsa'?'SABSA only':'SABSA + '+subjects[m]
 export function describe(f){
  return (f.policy==='board'?'Security decision at level 5':f.standards.map(k=>subjects[k]).join(' + '))+' · '+(f.delivery==='board'?'SABSA · organisation decision at level 5':methodName(f.method))

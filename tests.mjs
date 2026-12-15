@@ -208,7 +208,7 @@ for(const standard of standards)for(const method of methods){
  const other=standards.find(t=>!allowed.has(t))
  assert.throws(()=>examSet(s,'applied',other))
 }
-const mixed=fresh('design',5)
+const mixed=fresh('design',5,baseline())
 mixed.frameworks.standards=['ism','aims']
 examSet(mixed,'applied','aims');assert.equal(mixed.exam.focus[0],'aims')
 assert(mixed.exam.ids.every(id=>['aims','sabsa','ai','pqc'].includes(id.split('-')[1])))
