@@ -16,7 +16,9 @@ function validExam(e,finished,current){
 import {allowed} from './terminology.js'
 import {validateReview} from './learning.js'
 // Keep user state local. Archives use a fixed binary header, salt, IV and an authenticated ciphertext.
-import {paths} from './game.js'
+import {paths,newJobAfterEvent} from './game.js'
+import {validateApplication} from './hiring.js'
+import {validateConference} from './conference.js'
 import {enrich} from './season.js'
 const encode=t=>new TextEncoder().encode(t)
 const magic=encode('NSBK01')
@@ -55,6 +57,8 @@ export function parseSave(raw){
  if(s.employerNumber!==undefined&&(!range(s.employerNumber,1000000)||s.employerNumber<1))throw Error('Invalid employer number')
  if((s.exam&&!validExam(s.exam,false,s.frameworks))||s.examRecords.some(e=>!validExam(e,true,s.frameworks)))throw Error('Invalid exam')
  if(s.assignment&&!s.assignment.ids.every(id=>allowed(s.frameworks,id)))throw Error('Saved question outside employer scope')
+ validateApplication(s,paths,newJobAfterEvent(s))
+ validateConference(s)
  return s
 }
 async function key(password,salt){

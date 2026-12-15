@@ -49,7 +49,7 @@ let current='',phase='idle',token=0,frame=0,controller,source,started=0,held='',
 const viseme=()=>phase==='playing'?tracks[current]?.[Math.floor((seconds()+.026)*25)]||'X':'X'
 const seconds=()=>source?Math.max(0,ctx.currentTime-started):player.currentTime
 const duration=()=>source?source.buffer.duration:player.duration
-const getURL=file=>window.nightShiftCyberSpeech?.[file]||'audio/'+file+'.mp3'+(file==='welcome'?'':'?v=2.4.0')
+const getURL=file=>window.nightShiftCyberSpeech?.[file]||'audio/'+file+'.mp3'+(file==='welcome'?'':file==='events-8'||file==='events-19'?'?v=2.6.0':'?v=2.4.0')
 export const awaitingGesture=()=>phase==='blocked'
 const playing=()=>phase==='playing'||phase==='loading'
 export function syncVoice(){

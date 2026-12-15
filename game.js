@@ -1,3 +1,5 @@
+import {startApplication} from './hiring.js'
+import {reviewPaper,present,speakingBlock} from './conference.js'
 import {workplace} from './workplace-dialogue.js'
 import {practical} from './practical.js'
 import {context,allowed} from './terminology.js'
@@ -33,7 +35,7 @@ export const activities=[
 export function activityBlock(s,id){
   if(id==='leave')return s.energy>=100?'Fully rested':''
   if(s.energy<12)return 'Take leave to recover'
-  if(id==='present' && (s.trust<65 || s.holds.talk>s.week))return s.trust<65?'Needs 65 trust':'Speaking paused until week '+s.holds.talk
+  if(id==='present')return speakingBlock(s)
   if(id==='course'||id==='summit'){
     if(s.holds.travel>s.week && id==='summit')return 'Travel paused until week '+s.holds.travel
     if(s.holds.freeze>s.week)return 'Budget frozen until week '+s.holds.freeze
@@ -77,11 +79,13 @@ export function apply(s,d,what,notes=''){
   let actual=Object.fromEntries(Object.keys(d).map(k=>[k,k==='weeks'?s.week-before.week:s[k]-before[k]]))
   s.history.unshift({week:s.week,field:s.step,what,notes,delta:effectsText(actual),path:s.path,level:s.level})
   if(s.marketEnd<=s.week)s.market='Steady'
+  reviewPaper(s)
   return effectsText(actual)
 }
 export function activity(s,id){
   const item=activities.find(a=>a[0]===id)
   if(!item||activityBlock(s,id))return
+  if(id==='present')return present(s,apply)
   if(id!=='leave')s.plans++
   const person={meet:'peer',summit:'sponsor',present:'sponsor',mentor:'mentor'}[id]
   if(person)s.friends[person]=Math.min(10,s.friends[person]+2)
@@ -107,7 +111,7 @@ function trigger(s,id){
     case 'pay':hold('freeze',10);s.market='Downturn';s.marketEnd=w+15;return 'The downturn delays promotions and new hires for 10 weeks.'
     case 'boom':s.market='Boom';s.marketEnd=w+16;s.holds.freeze=w;return 'Hiring reopens. Transfers are four weeks faster during the boom.'
     case 'breach':s.market='Attack surge';s.marketEnd=w+9;hold('travel',9);return 'Incident coverage takes priority over travel for nine weeks.'
-    case 'redundancy':return 'Your new post carries over your skills and completed challenges.'
+    case 'redundancy':return 'Your skills and completed challenges carry over. A new employer requires an interview.'
     case 'model':s.ai=true;return 'The new model makes AI quality checks part of the promotion review.'
     default:return ''
   }
@@ -120,7 +124,7 @@ export function followUp(s){
    vendor:['The paired handover earned you an ally in Manila. They offer to help onboard Pune.',{network:6,trust:4}],
    model:['Your earlier supervision work caught a change in the evaluation data.',{skill:5,energy:4}],
    breach:['Your response training means you can relieve another shift lead.',{trust:6,energy:3}],
-   keynote:['The approved talk put you on the conference programme committee’s shortlist.',{network:6}],
+   keynote:['Your revised draft earned you a contact on the programme committee.',{network:6}],
    redundancy:['The contacts you made during the hiring freeze have already lined up interviews.',{weeks:-3,network:5}],
    pay:['Keeping a sponsor on the project gives you a voice in the budget meeting.',{trust:5}]
  }
@@ -151,16 +155,15 @@ export function decide(s,i){
  s.feedback={ok:true,choice,why,delta,consequence}
 }
 const sequence=['offshore','childcare','automation','politics','training','freeze','illness','travel','talk','breach','boom','redundancy','grief','vendor','model','network','pay','keynote']
-// An external offer and a post-redundancy job search lead to another
-// employer. A counter-offer and an internal reassignment keep the mandate.
+// External applications from story events use the same hiring panel as voluntary moves.
 export function newJobAfterEvent(s){
  if(s.phase!=='event'||!s.feedback?.ok)return false
  const id=events[s.event].id
  return ['boom','redundancy'].includes(id)&&s.decisions[id]===0
 }
 export function proceed(s,employer){
- if(!s.feedback)return
- if(newJobAfterEvent(s))joinEmployer(s,employer)
+ if(!s.feedback||s.application)return
+ if(newJobAfterEvent(s)&&employer)return startApplication(s,s.path,employer,true)
  const ok=s.feedback.ok
  s.feedback=null
  s.order=[]
@@ -202,21 +205,22 @@ export function blockers(s){
  if(s.level>=4&&s.network<25)r.push(['Find a cross-team sponsor',{weeks:2,network:10}])
  return r
 }
-export function promote(s){
- if(s.phase!=='review')return
+export function promote(s,random=Math.random){
+ if(s.application||s.phase!=='review')return
  const issue=blockers(s)[0]
  if(issue){apply(s,issue[1],issue[0]);return}
  if(s.level===6){s.phase='won';apply(s,{},'Career complete · '+role(s));return}
  const fit=shortlist(s)
  if(fit.need)return
- if(!fit.pass){
+ if(!fit.pass||random()*100>=fit.chance){
    s.interviews[stamp(s)]=fit.rounds+1
-   apply(s,{weeks:5,trust:3,skill:4,network:2},'Appointment deferred','A better supported applicant secured the post. Your panel offered a supervised rotation before the next vacancy.')
-   return
+   apply(s,{weeks:5,trust:3,skill:4,network:2},'Appointment deferred',fit.pass?'Another candidate won the vacancy. Your chance was '+fit.chance+'%. You completed a five-week rotation.':'The panel assigned a five-week rotation to build experience before the next vacancy.')
+   return 'deferred'
  }
  s.level++;s.step=0;s.phase=(inCampaign(s)&&s.nextShift>Date.now())?'rest':'case';s.plans=0;s.order=[]
  s.records.unshift({kind:'promotion',level:s.level,path:s.path,role:role(s),week:s.week+6,issued:Date.now()})
- apply(s,{weeks:6,energy:18},'Promoted · '+role(s))
+ apply(s,{weeks:6,energy:18},'Promoted · '+role(s),'Selected with a '+fit.chance+'% chance.')
+ return 'promoted'
 }
 const retained=['level','step','phase','plans','retries','order']
 export const externalMove=(from,to)=>from===to||Object.hasOwn(additional,from)||Object.hasOwn(additional,to)
@@ -246,13 +250,29 @@ export function transferCost(s,p,newCompany=false){
  return Math.max(1,(s.level<3?3:p===s.path||s.bookmarks[p]?4:10)-(s.market==='Boom'?4:0)-Math.floor(s.network/(s.offshore?15:25)))
 }
 export function transfer(s,p,employer){
- if(!Object.hasOwn(paths,p)||(s.path===p&&!employer)||s.feedback||!['case','review','won'].includes(s.phase)||s.holds.freeze>s.week)return
+ if(s.application||!Object.hasOwn(paths,p)||(s.path===p&&!employer)||s.feedback||!['case','review','won'].includes(s.phase)||s.holds.freeze>s.week)return
  const changing=!!employer||externalMove(s.path,p)
- if(employer?.frameworks)checkFrameworks(employer.frameworks)
+ if(changing)return startApplication(s,p,employer||{name:employerName(s,p),frameworks:resolve(employerDefaults())},false)
+ move(s,p)
+}
+export function finishApplication(s,accept=false){
+ const a=s.application
+ if(!a||accept&&(a.status!=='offer'||s.holds.freeze>s.week))return false
+ delete s.application
+ if(!accept&&a.status==='interview')apply(s,{weeks:1},'Application withdrawn',a.employer.name)
+ if(a.event){
+  if(accept)joinEmployer(s,a.employer)
+  proceed(s)
+ }else if(accept)move(s,a.path,a.employer)
+ return true
+}
+function move(s,p,employer){
+ const changing=!!employer
  const weeks=transferCost(s,p,changing)
  if(s.level>=3&&p!==s.path){
   s.bookmarks[s.path]=Object.fromEntries(retained.map(k=>[k,s[k]]))
-  Object.assign(s,s.bookmarks[p]||{level:3,step:0,phase:'case',plans:0,retries:0,order:[]})
+  const post=s.bookmarks[p]||{level:3,step:0,phase:'case',plans:0,retries:0,order:[]}
+  for(const k of retained)s[k]=post[k]
  }
  s.path=p
  apply(s,{weeks,energy:-4,skill:2},'Transferred · '+paths[p][0],'Cross-training and onboarding')

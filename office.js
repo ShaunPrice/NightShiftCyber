@@ -1,3 +1,4 @@
+import {conference,visibility} from './conference.js'
 import {subjects} from './applied.js'
 import {skillNames,skillSummary,skillProgress,domains,domainLabel,studyDomain,weights,methodName,sources,skillTests,activeStandards,activeMethod,describe,further} from './frameworks.js'
 import {flag,round,recallPick,due} from './learning.js'
@@ -25,7 +26,7 @@ export function recordAwards(s){
  if(s.earned.length>=3&&s.skill>=75&&Object.keys(s.certificates).length)add('company','Company excellence award','For sustained development and demonstrated cyber defence competence.')
 }
 export function docData(s,r){
- const log=s.history.filter(e=>/^(Promoted|Transferred|Career complete|Joined |Completed shift|Formal training|Present a talk)/.test(e.what))
+ const log=s.history.filter(e=>/^(Promoted|Transferred|Career complete|Joined |Completed shift|Formal training|Present a talk|Conference presentation)/.test(e.what))
  const achievements=[...s.awards.map(a=>a.title),...s.records.filter(e=>e.kind==='level').map(e=>'Level '+e.level+' completed • '+paths[e.path][0])]
  const serial='NS-'+(r.code?r.code+'-':'')+(r.week||s.week)+'-'+(r.issued||s.started).toString(36).toUpperCase()
  return {...s.profile,week:r.week||s.week,level:r.level||s.level,role:r.role||role(s),path:paths[r.path||s.path][0],title:r.title,summary:r.kind==='resume'?role(s)+' on the '+paths[s.path][0]+' path. Completed '+s.earned.length+' levels and '+s.practised.length+' assignment questions in a fictional workplace.':r.summary,issued:when(r.issued),serial,achievements,
@@ -129,9 +130,11 @@ export function officeUI(ui){
    modal(nice(e.key)+'  /  '+e.score+' of 20',label(e.score>=16?'Practice exam passed':'More study needed')+(e.frameworks?hint('Original exam settings · '+describe(e.frameworks)):'')+hint(feedback)+(missed&&due(s).length?back('recall','Start recall practice'):'')+(e.score>=16?entry('records','Get your certificate','Download a simulation PDF'):entry('study:'+e.key,'Study and retry','Read the references or draw a new exam'))+
    resultSummary(s,e)+entry('competencies','View competency progress','CISSP domains and applied skills')+reviewExam(s,e).map(({q,chosen},i)=>'<div class="log"><span class="mono">'+(i+1)+' · '+(chosen===0?'Correct':'Review')+' · CISSP D'+studyDomain(q)+'</span><strong>'+h(q.q)+'</strong>'+(chosen===0?'':'<p>Your choice · '+h(q.choices[chosen])+'</p>')+'<p class="amber">'+h(q.choices[0])+'</p><p>'+h(q.reasons[chosen])+'</p>'+applicationNote(q.context,studyDomain(q))+'<details><summary>Compare alternatives</summary>'+e.orders[i].filter(n=>n!==0&&n!==chosen).map(n=>'<p><b>'+h(q.choices[n])+'</b> '+h(q.contrasts[n])+'</p>').join('')+'</details>'+(q.topic?links([sources[q.topic]]):'')+'</div>').join(''))
   }else if(t==='network'){
-   modal('Professional network',nav()+label('Relationships')+Object.entries(contacts).map(([k,name])=>'<div class="social"><span>'+name+'</span><progress max="10" value="'+s.friends[k]+'"></progress><b>'+s.friends[k]+'/10</b></div>').join('')+
+   const c=conference(s),v=visibility(s)
+   modal('Professional network',nav()+entry('papers',c.state==='open'?'Call for papers':'Conference papers',c.name+' · '+(c.state==='open'?'Closes week '+c.end:c.state))+
+    hint('Promotion bonus · Social events +'+v.socialBonus+' points · Talks +'+v.talkBonus+' points. Each event adds 3 points up to 12. Each talk adds 6 up to 18.')+label('Relationships')+Object.entries(contacts).map(([k,name])=>'<div class="social"><span>'+name+'</span><progress max="10" value="'+s.friends[k]+'"></progress><b>'+s.friends[k]+'/10</b></div>').join('')+
     hint('Friendship and sponsorship influence the hiring panel. Professional groups strengthen related connections at events.')+'<h3>Events</h3>'+
-    gatherings.map(([name,who,bond,gain],i)=>{let blocked=eventLock(s,i);return entry('attend:'+i,name,blocked||(contacts[who]+' · +'+gain+' network · −'+gain+' energy · '+(i>=3?'2 weeks':'1 week')),!!blocked)}).join('')+
+    gatherings.map(([name,who,bond,gain],i)=>{if(i===4)return '';let blocked=eventLock(s,i);return entry('attend:'+i,name,blocked||(contacts[who]+' · +'+gain+' network · −'+gain+' energy · '+(i>=3?'2 weeks':'1 week')),!!blocked)}).join('')+
     '<h3>Professional memberships</h3>'+Object.entries(associations).map(([k,[name,d]])=>entry('join:'+k,name,s.memberships[k]?'Member since week '+s.memberships[k]:d+' Join for one week of study.',!!s.memberships[k])).join(''))
   }else if(t==='records'){
    modal('Documents',nav()+label(h(s.profile.name)+' · '+h(s.profile.team))+hint('Generate personal PDFs with your current profile. All records are fictional simulation documents.')+

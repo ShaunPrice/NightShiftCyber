@@ -1092,10 +1092,10 @@
     "Ask finance to reconsider a shorter trip with no overnight stay"
   ],
   "events-8": [
-    "Your talk on last year’s phishing wave was accepted, but legal and I can’t approve it because it reveals too much about our controls.",
+    "Your draft about last year’s phishing wave reveals too much about our controls. Legal wants a safer proposal before the conference deadline.",
     "Rewrite it as a generic lessons talk that communications can approve",
     "Withdraw the talk and keep goodwill with the communications team",
-    "Present as an individual without any company branding or examples"
+    "Submit independently and leave the company name off the draft"
   ],
   "events-9": [
     "We’re three weeks into this attack surge, half the team is running on caffeine, and I need someone in the weekend war room again.",
@@ -1105,7 +1105,7 @@
   ],
   "events-10": [
     "We’re building a security team and your name keeps coming up. We offer thirty per cent more and hybrid work, but need an answer within a week.",
-    "Do the interview and accept if the offer is genuine",
+    "Interview for the new role and consider the outcome",
     "Use the offer to negotiate a counter-offer from my current employer",
     "Decline politely and stay on the project I started"
   ],
@@ -1158,9 +1158,9 @@
     "Decline the cut and accept the risk to my role"
   ],
   "events-19": [
-    "Our opening keynote speaker just withdrew, and we’d love you to fill the slot in ten days, though it clashes with your invite-only roundtable.",
-    "Accept the keynote and spend the ten days preparing",
-    "Decline and keep my seat at the invite-only roundtable",
-    "Recommend a colleague for the slot and coach them on the talk"
+    "The conference needs a replacement keynote and has opened a short call for papers. Preparing a submission clashes with your private roundtable.",
+    "Reserve preparation time and compete for a speaking slot",
+    "Keep the invitation to the private roundtable",
+    "Recommend a colleague and help them prepare a proposal"
   ]
 }

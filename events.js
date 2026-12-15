@@ -284,13 +284,13 @@ export const events = [
   },
   {
     "id": "talk",
-    "title": "Comms Blocks Your Talk",
+    "title": "Comms reviews your draft",
     "from": "Olivia Mensah · Head of Communications",
-    "brief": "Your talk on how we handled last year's phishing wave was accepted, but Legal and I can't approve it as written. It reveals too much about Meridian's controls. Will you rewrite, withdraw, or go unbranded?",
+    "brief": "You drafted a talk about last year's phishing wave, but Legal and I can't approve it as written. It reveals too much about Meridian's controls. Will you rewrite, withdraw, or go unbranded?",
     "choices": [
       [
         "Rewrite it as a generic lessons talk Comms can approve",
-        "The approved version is safe and a bit bland. You still get the stage.",
+        "Communications clears the revised outline for a future call for papers. The committee will decide who speaks.",
         {
           "energy": -6,
           "trust": 5,
@@ -299,15 +299,15 @@ export const events = [
       ],
       [
         "Withdraw the talk and keep the goodwill with Comms",
-        "Olivia promises to back your next proposal. The organisers give your slot away.",
+        "Olivia promises to back your next proposal. You can wait for another call for papers.",
         {
           "trust": 8,
           "network": -7
         }
       ],
       [
-        "Present as an individual, with no Meridian branding or examples",
-        "The crowd loves it. Olivia flags it to your manager as skirting policy.",
+        "Submit an independent proposal without employer branding or examples",
+        "Communications flags the submission as skirting policy. The committee has yet to select speakers.",
         {
           "trust": -10,
           "network": 9,
@@ -358,11 +358,10 @@ export const events = [
     "choices": [
       [
         "Take the interview and accept if the offer is real",
-        "The offer is real. You start over with new systems, new people and zero track record.",
+        "The recruiter schedules an interview. All five answers must pass before the hiring draw.",
         {
-          "trust": -12,
-          "network": 8,
-          "skill": 4
+          "energy": -2,
+          "network": 2
         }
       ],
       [
@@ -667,11 +666,11 @@ export const events = [
     "id": "keynote",
     "title": "A Keynote Slot Opens Up",
     "from": "Nadia Petrova · Summit Program Chair",
-    "brief": "Our opening keynote speaker just pulled out and we'd love you to fill the slot in ten days. It clashes with the invite-only roundtable you're booked into. Will you take the stage?",
+    "brief": "Our opening keynote speaker just pulled out and the committee is seeking proposals. Preparing one clashes with your roundtable. Will you apply?",
     "choices": [
       [
-        "Accept the keynote and spend ten days preparing",
-        "Eight hundred people hear your story. You barely sleep, and the roundtable happens without you.",
+        "Prepare a proposal for the keynote committee",
+        "You make time to prepare a proposal. Open Conference papers to choose a topic and check the current deadline.",
         {
           "energy": -12,
           "network": 7,
@@ -688,7 +687,7 @@ export const events = [
       ],
       [
         "Recommend your colleague Tariq for the slot and coach the talk",
-        "Tariq shines and credits you from the stage. Coaching eats the evenings you'd saved.",
+        "Your colleague thanks you for the coaching. The committee still has to decide.",
         {
           "energy": -7,
           "trust": 8,

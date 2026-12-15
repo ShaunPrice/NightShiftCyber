@@ -1,3 +1,4 @@
+import {opportunities} from './opportunities-ui.js'
 import {subjects} from './applied.js'
 import {narration} from './terminology.js'
 import {sources,employerDefaults,resolve,describe,pendingFrameworks,caseDomain,studyDomain,methodName,activeMethod,activeStandards} from './frameworks.js'
@@ -51,11 +52,11 @@ const chip=(a,i,t,v=false)=>btn(a,icon(i,17)+'<span>'+t+'</span>','chip'+(v?' on
 const head=(name,text='')=>'<h1 tabindex="-1">'+h(name)+'</h1>'+(text?'<p class="sub">'+text+'</p>':'')
 const keycap=t=>'<kbd>'+t+'</kbd>'
 const voiceBtn=()=>btn('voice',icon(AudioLines,19)+'<span>Play voice</span>','voice','data-voice aria-label="Play voice"')
-function interview(id,title){
- return '<div class="interview">'+portrait(actorFor(questionClip(id)))+'<div><div class="interview-title">'+h(title)+'</div>'+voiceBtn()+'</div></div>'
+function interview(id,title,q){
+ return '<div class="interview">'+portrait(q?.from?actorFor(q.context.file,q.from):actorFor(questionClip(id)))+'<div><div class="interview-title">'+h(title)+'</div>'+voiceBtn()+'</div></div>'
 }
 const roleTxt=()=>'<span class="mono amber">LV '+pad(state.level)+'</span> '+h(role(state))
-const careerBlock=()=>!state||!!sim||state.feedback||!['case','review','won'].includes(state.phase)||state.holds.freeze>state.week
+const careerBlock=()=>!state||!!sim||!!state.application||state.feedback||!['case','review','won'].includes(state.phase)||state.holds.freeze>state.week
 function chevron(i){
  return '<svg viewBox="0 0 40 42" width="38" height="40" class="rankicon" aria-hidden="true" fill="currentColor">'+(i===3?'<path d="M20 1l2.2 4.5 5 .7-3.6 3.4.9 5L20 12.1l-4.5 2.5.9-5-3.6-3.4 5-.7Z"/>':'')+Array.from({length:Math.min(i+1,3)},(_,n)=>'<path transform="translate(0 '+((i===3?16:14-Math.min(i,2)*4.6)+n*(i===3?7.4:9.2))+')" d="M5 0l15 7 15-7v6l-15 7L5 6Z"/>').join('')+'</svg>'
 }
@@ -103,7 +104,7 @@ function setup(){
 const clock=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Sydney',hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'})
 function tick(){const t=el('time');if(t)t.textContent=clock.format(new Date())}
 setInterval(tick,1000)
-const atLab=()=>state?.step===3&&state.phase==='case'
+const atLab=()=>state?.step===3&&!state.application&&state.phase==='case'
 function updateTerminal(){
  if(!room)return
  if(!atLab()){room.setTerminal(null);return}
@@ -190,6 +191,7 @@ const links=sources=>(sources||[]).filter(([,url])=>/^https:\/\//.test(url)).map
 const stem=c=>'<div class="fw-stem">'+h(c.title)+' · '+h(c.design?c.record.split(' · ').at(-1):c.record)+'</div>'
 const responseLabel=(i,text,exam=false)=>'aria-label="'+h((exam?String.fromCharCode(65+i):i+1)+' · '+text)+'"'
 const applicationNote=(c,d)=>'<div class="fw-note-inline"><b>'+h(c.title)+' · CISSP D'+d+'</b>'+h(c.why)+'</div>'
+const opportunitiesUI=opportunities({get:()=>sim?null:state,modal,show,close,btn,CTA,h,hint,label,render,save,toast,interview,speakDialog,stem,icon,Mic,links})
 const office=officeUI({el,h,btn,CTA,entry:(...args)=>entry(...args),modal,show,close,save,render,toast,fx,label,hint,get:()=>sim?null:state,links,interview,speakDialog,stem,responseLabel,applicationNote})
 function projectUI(){
  const s=state,a=s.assignment,q=task(s),res=a.result
@@ -223,7 +225,8 @@ function frameworkLine(s){
 function desk(){
  const s=state,isEvent=s.phase==='event',isLab=!isEvent&&s.step===3,c=current(s)
  let body=''
- if(s.needsFrameworks&&!sim)body=label('Career update')+head('Choose your frameworks')+hint('Your saved shift and exams are intact. Set your organisation’s approach once to continue.')+CTA('frameworks','Choose frameworks')
+ if(s.application&&!sim)body=label('Job application')+head(s.application.employer.name)+hint('Your shift is saved. Finish the application or withdraw to resume work.')+CTA('interview',s.application.status==='interview'?'Resume interview':'View hiring decision')
+ else if(s.needsFrameworks&&!sim)body=label('Career update')+head('Choose your frameworks')+hint('Your saved shift and exams are intact. Set your organisation’s approach once to continue.')+CTA('frameworks','Choose frameworks')
  else if(awaitingBoard(s))body=label('Board decision')+head('Set the direction')+'<p class="brief">You now own the decision you deferred at the start. Confirm a lasting approach for your organisation.</p>'+hint(describe(s.frameworks))+CTA('mandate','Review board decision')
  else if(s.phase==='assignment')body=projectUI()
  else if(s.phase==='rest')body=offDuty()
@@ -245,8 +248,8 @@ function desk(){
     }).join('')+'</div>'
    }
  }
- if(!sim&&!awaitingBoard(s)&&s.phase==='case'&&!s.feedback&&!isLab)body+=reviewInvite(s)
- main.innerHTML='<section class="station '+(s.phase==='assignment'?'project':'')+'">'+statusLine()+frameworkLine(s)+'<article class="decision">'+body+'</article></section>'+hud()
+ if(!sim&&!s.application&&!awaitingBoard(s)&&s.phase==='case'&&!s.feedback&&!isLab)body+=reviewInvite(s)
+ main.innerHTML='<section class="station '+(s.phase==='assignment'?'project':'')+'">'+statusLine()+(!sim&&!s.application&&!s.needsFrameworks&&!awaitingBoard(s)?opportunitiesUI.notice(s):'')+(s.application?'':frameworkLine(s))+'<article class="decision">'+body+'</article></section>'+hud()
  footer.innerHTML='<div class="stats">'+statbar(s)+'</div><div class="foot-actions">'+(sim?'<span class="mono amber">Practice only</span>':btn('academy',icon(Award,17)+' Exams','flat')+btn('plan',icon(GraduationCap,18)+' Development','flat')+btn('journal',icon(History,18)+' Log','flat'))+'</div>'
 }
 // A player may resume the feedback screen from an older release.
@@ -260,18 +263,19 @@ function feedback(c){
  const s=state,event=s.phase==='event'
  const f=activeFeedback(s,c)
  return '<div class="verdict '+(f.ok?'':'wrong')+'">'+icon(f.ok?CircleCheck:TriangleAlert,29)+' '+(event?'Decision made':f.ok?'Challenge passed':'Try again')+'</div>'+head(c.title)+'<p class="answer">'+h(f.choice)+'</p><p class="brief">'+h(f.why)+'</p>'+(f.consequence?'<div class="evidence">'+icon(Clock3,19)+h(f.consequence)+'</div>':'')+
- (c.context?applicationNote(c.context,caseDomain(clip(s))):'')+'<div class="delta">'+(sim?'Practice · Career unchanged':h(f.delta))+'</div>'+CTA('proceed',sim?(f.ok?'Choose another challenge':'Retry challenge'):!f.ok?'Retry challenge':event?(newJobAfterEvent(s)?'Set up new employer':s.step===3?'Performance review':'Back to work'):s.step===3&&![3,5].includes(s.level)?'Performance review':'Continue')
+ (c.context?applicationNote(c.context,caseDomain(clip(s))):'')+'<div class="delta">'+(sim?'Practice · Career unchanged':h(f.delta))+'</div>'+CTA('proceed',sim?(f.ok?'Choose another challenge':'Retry challenge'):!f.ok?'Retry challenge':event?(newJobAfterEvent(s)?'Apply for the role':s.step===3?'Performance review':'Back to work'):s.step===3&&![3,5].includes(s.level)?'Performance review':'Continue')
 }
 function review(){
  const s=state,won=s.phase==='won',issue=blockers(s)[0],last=s.level===6,f=shortlist(s)
  const next=last?paths[s.path][0]:role({...s,level:s.level+1})
- const title=won?'Career complete':issue?'Review on hold':last?'Final review':f.need?'Exam required':!f.pass?'Competitive opening':'Offer ready'
- const copy=won?'You’ve reached '+role(s)+'. Download your records or explore another career.':issue?'You cleared the level. The panel has identified a condition to address before appointment.':last?'Sign off your final review as '+role(s)+'.':f.need?'This vacancy requires the '+f.cert.toUpperCase()+' practice exam. Your passed work is saved. A pass puts you on the shortlist.':f.pass?'The panel has offered you the role of '+next+'.':'Another candidate has stronger backing for '+next+'. Build relationships or take a five-week rotation and reapply.'
+ const title=won?'Career complete':issue?'Review on hold':last?'Final review':f.need?'Exam required':!f.pass?'Competitive opening':'Promotion panel'
+ const copy=won?'You’ve reached '+role(s)+'. Download your records or explore another career.':issue?'You cleared the level. The panel has identified a condition to address before appointment.':last?'Sign off your final review as '+role(s)+'.':f.need?'This vacancy requires the '+f.cert.toUpperCase()+' practice exam. Your passed work is saved. A pass puts you on the shortlist.':f.pass?'You qualify for '+next+'. Apply now or build connections first. If another candidate wins, you’ll complete a five-week rotation.':'Another candidate has stronger backing for '+next+'. Build relationships or take a five-week rotation and reapply.'
  const numbers=last?[[s.earned.length,'Levels'],[s.clean,'First tries'],[s.week,'Weeks']]:[[f.skill,'Competence'],[f.relation,'Connections'],[f.paper,'Credentials']]
  return '<div class="verdict">'+icon(Award,27)+'Level '+pad(s.level)+' complete</div>'+head(title)+'<p class="brief">'+h(copy)+'</p><div class="summary">'+numbers.map(([n,t])=>'<div><b>'+n+'</b>'+t+'</div>').join('')+'</div>'+
  (!last?hint('Panel score '+f.score+' / '+f.target+' needed'+(f.rounds?' · Includes experience from '+f.rounds+' rotations':'')):'')+
+ (!last&&f.pass&&!issue?hint('Promotion chance '+f.chance+'% · Social events +'+f.socialBonus+' points · Presentations +'+f.talkBonus+' points'):'')+
  (issue&&!won?'<p class="answer">'+h(issue[0])+'<br>'+h(effectsText(issue[1]))+'</p>':'')+
- CTA(won?'transfer':!issue&&!last&&f.need?'study:'+f.cert:'promote',won?'Change role or employer':issue?'Resolve requirement':last?'Complete career':f.need?'Open '+f.cert.toUpperCase()+' exam':f.pass?'Accept promotion':'Take rotation')+office.nav()
+ CTA(won?'transfer':!issue&&!last&&f.need?'study:'+f.cert:'promote',won?'Change role or employer':issue?'Resolve requirement':last?'Complete career':f.need?'Open '+f.cert.toUpperCase()+' exam':f.pass?'Apply for promotion':'Take rotation')+office.nav()
 }
 function labUI(){
  const l=state.level,c=current(state),v=labValue
@@ -339,6 +343,7 @@ function show(which){
     '<details class="fw-read"><summary>Compare frameworks</summary>'+reference({standards:['csf','iso','rmf','aims','eight','ism','safe','togaf','local'],method:'sabsa'},null,null,links)+'</details>')
    syncChooser();return
  }
+ if(opportunitiesUI.view(which))return
  if(office.view(which))return
  if(which==='backup'||which==='restore'){
    const restoring=which==='restore'
@@ -364,7 +369,7 @@ function show(which){
    '<p>The first two levels are shared. Switching specialities later begins at level 3 or resumes a saved post. Use Level override for unscored practice at any level.</p>'+
    '<p>Drag the 3D view to look around. In practical exercises, select items directly on the 3D monitor or use the case panel. Use number keys to choose, Enter to continue and Esc to close a window. Progress stays on this browser. Events include bereavement, illness and job loss.</p>'+
    '<h3>Training references</h3><p>Scenarios and workplace rules are fictional. Follow your organisation’s incident plan in real situations.</p>'+
-   '<p>Open the blue study guide above a decision for your organisation’s terminology. CISSP D1 to D8 are study domains. Your employer’s approach stays fixed when you change jobs. See Exams for your competency targets.</p>'+
+   '<p>Open the blue study guide above a decision for your organisation’s terminology. CISSP D1 to D8 are study domains. Internal moves keep the same standards. Changing employers takes a five-question interview and a competitive draw. Look for calls for papers under Network. Social events and conference talks improve promotion chances. See Exams for your competency targets.</p>'+
    links(activeStandards(s?.frameworks||draft).map(k=>sources[k]))+
    [['ASD · Business email compromise','https://www.cyber.gov.au/publication/protecting-against-business-email-compromise'],['ASD · AI data security','https://www.cyber.gov.au/publication/ai-data-security'],['ASD · Securing AI testing environments','https://www.cyber.gov.au/publication/securing-ai-testing-environments'],['OWASP · Excessive agency','https://genai.owasp.org/llmrisk/llm062025-excessive-agency/']].map(([t,url])=>'<a href="'+url+'" rel="noopener noreferrer" target="_blank">'+t+'</a>').join('')+
    hint('Original scenarios with synthetic voices generated using Kokoro. Built with Three.js, Lucide and Barlow.'))
@@ -376,11 +381,12 @@ function show(which){
     return '<div class="'+(s.level===i+1?'amber':'')+'">'+pad(i+1)+' <b>'+h(i<2?t:paths[s.path][i])+'</b> '+(passed?icon(CircleCheck,17):s.level===i+1?'Current':i+1<s.level?'Placement':icon(Lock,15))+'</div>'
    }).join('')+'</div>'+
    (holds.length?'<p class="amber">'+holds.join(' ')+'</p>':'')+
-   hint('Level 3 requires '+specialism(s.path).toUpperCase()+' for promotion. Other levels consider skills, friendship and sponsorship.')+entry('transfer','Change role or employer',s.holds.freeze>s.week?'Moves frozen until week '+Number(s.holds.freeze):s.feedback||!['case','review','won'].includes(s.phase)?'Finish the shift before moving':'Transfer internally or join a new company',careerBlock())+
+   hint('Level 3 requires '+specialism(s.path).toUpperCase()+' for promotion. Other levels consider skills, friendship and sponsorship.')+entry('transfer','Change role or employer',s.holds.freeze>s.week?'Moves frozen until week '+Number(s.holds.freeze):s.feedback||!['case','review','won'].includes(s.phase)?'Finish the shift before moving':'Transfer internally or interview for a new company',careerBlock())+
    entry('plan','Development','Training, networking, conferences and time off')+entry('override','Level override','Explore any challenge in practice mode')+entry('journal','Career log',s.history.length+' entries · '+(workingSave?'Saved locally':'Session only')))
  }else if(which==='plan'){
   modal('Development',office.nav()+'<div class="stats">'+statbar(s)+'</div>'+hint((2-s.plans)+' optional activities left this level. Leave is always available when you need it.')+
-   activities.map(([id,t,d,e])=>{let block=activityBlock(s,id);return entry('train:'+id,t,block||d+' '+effectsText(e),!!block)}).join(''))
+   entry('papers','Conference papers','Calls for papers, committee decisions and approved talks')+
+   activities.filter(([id])=>id!=='present').map(([id,t,d,e])=>{let block=activityBlock(s,id);return entry('train:'+id,t,block||d+' '+effectsText(e),!!block)}).join(''))
  }else if(which==='journal'){
   modal('Career log',s.history.length?s.history.map(e=>'<div class="log"><span class="mono">Week '+h(e.week)+' · LV '+pad(e.level)+'</span><strong>'+h(e.what)+'</strong><p>'+h(e.notes)+'</p><small>'+h(e.delta)+'</small></div>').join(''):'<p>Your first decision will appear here.</p>')
  }else if(which==='transfer'){
@@ -396,16 +402,17 @@ function show(which){
   const job=which==='join',p=job?s.path:switchPath
   const external=job||externalMove(s.path,p)
   const company=employerName(s,p)
-  modal(job?'Join your new employer':'Confirm move',
+  modal(external?'Apply for a role':'Confirm move',
     label(paths[p][0])+hint(job?'Set the approach for your next workplace. Your progress and qualifications carry over.':
      transferCost(s,p,external)+' weeks · 4 energy · Your progress and qualifications carry over.')+
     (external?'': '<label class="field">Employer<select id="employer-kind"><option value="internal">Stay with '+h(s.profile.company)+'</option><option value="new">Join a new employer</option></select></label>'+
       '<p class="hint" id="keep-approach">Keep '+h(describe(s.frameworks))+'</p>')+
     '<div id="new-employer" '+(external?'':'hidden')+'>'+
+      hint('Interview · 1 week. Pass two personality questions and three technical questions. Experience and qualifications improve your chances in the hiring draw. Your current job stays in place until you accept an offer.')+
       '<label class="field">New employer · fictional name<input id="employer-name" maxlength="42" autocomplete="off" value="'+h(company)+'"></label>'+
       chooser(employerDefaults())+
       (s.exam?hint('Your current exam will keep its original settings.'):'')+'</div>'+
-    '<div class="actions">'+btn(job?'close':'transfer',job?'Later':'Back','secondary')+CTA(job?'joinNow':'moveNow',job?'Join company':'Confirm move')+'</div>')
+    '<div class="actions">'+btn(job?'close':'transfer',job?'Later':'Back','secondary')+CTA(job?'joinNow':'moveNow',external?'Start interview':'Confirm internal move')+'</div>')
   syncChooser()
  }else if(which==='override'){
   const select=(id,t,list,v)=>'<label class="select">'+t+'<select id="'+id+'">'+Object.entries(list).map(([i,val])=>'<option value="'+h(i)+'" '+(String(v)===i?'selected':'')+'>'+h(val)+'</option>').join('')+'</select></label>'
@@ -434,7 +441,7 @@ function openingAudio({detail:{phase}}){
 }
 document.addEventListener('briefing',openingAudio)
 function narrate(manual=false){
- if(!dlg.open&&awaitingBoard(state))return
+ if(!dlg.open&&(awaitingBoard(state)||state?.application))return
  let file
  if(dlg.open)file=dialogFile
  else if(!state)file=page==='level'?'welcome':'pathway'
@@ -548,6 +555,7 @@ function action(a){
    close();render(true);toast(board?'Transition complete · 2 weeks':'Frameworks saved');return
  }
  if(s?.needsFrameworks&&!sim&&!['new','erase','settings','guide'].includes(act)){show('frameworks');return}
+ if(opportunitiesUI.act(act,n,panel))return
  if(office.act(act,val))return
  if(act==='taskpick'){assessTask(s,n)
    if(s.assignment.result.chosen!==0){
@@ -591,8 +599,8 @@ function action(a){
   close()
   if(job)proceed(s,employer)
   else transfer(s,p,employer)
-  clearLab();cam=hostView();render(true)
-  if(employer)toast('Joined '+s.profile.company+' · '+describe(s.frameworks))
+  clearLab();cam=hostView();render(!s.application)
+  if(s.application)show('interview')
   return
  }
  if(act==='practice'){
@@ -632,8 +640,10 @@ function action(a){
    render(true);return
  }
  if(act==='promote'){
-  const ready=!blockers(s).length&&(s.level===6||shortlist(s).pass)
-  promote(s);fx(ready?'win':'next');clearLab();cam=0;render(true);return
+  const outcome=promote(s)
+  fx(outcome==='promoted'||s.phase==='won'?'win':'next');clearLab();cam=0;render(true)
+  if(outcome==='deferred')toast('Appointment deferred. Five-week rotation completed. You can reapply.')
+  return
  }
  if(act==='record'){
    if(!records.includes(n))records.push(n)
@@ -663,6 +673,7 @@ document.addEventListener('change',e=>{
  if(e.target.id==='employer-kind'){
   const changing=e.target.value==='new'
   el('#new-employer').hidden=!changing
+  el('[data-act=moveNow] span').textContent=changing?'Start interview':'Confirm internal move'
   el('#keep-approach').hidden=changing
  }
  if(['policy','delivery','mix'].includes(e.target.id))syncChooser()

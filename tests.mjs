@@ -56,18 +56,18 @@ for(const path of Object.keys(paths))for(const [,,level] of ranks)for(let choice
   if(s.phase==='review'){
    const fit=shortlist(s)
    if(!blockers(s).length&&fit.need){
-    promote(s);assert.equal(s.level,3)
+    promote(s,()=>0);assert.equal(s.level,3)
     examSet(s,fit.cert)
     while(s.exam)examPick(s,s.exam.orders[s.exam.picks.length].indexOf(0))
     continue
    }
    if(s.level!==6&&!blockers(s).length&&!fit.pass){
     let week=s.week
-    promote(s);assert.equal(s.week,week+5);continue
+    promote(s,()=>0);assert.equal(s.week,week+5);continue
    }
 
    const prev=s.level,b=blockers(s)
-   promote(s)
+   promote(s,()=>0)
    if(b.length){assert.equal(s.phase,'review');assert.equal(s.level,prev)}
    else assert(s.level===prev+1||s.phase==='won')
    continue
@@ -77,7 +77,7 @@ for(const path of Object.keys(paths))for(const [,,level] of ranks)for(let choice
   for(const file of c.context?.speech||[clip(s)])audio(file)
   if(s.phase==='event'){seen.add(c.id);decide(s,choice);proceed(s);continue}
   let old=clip(s)
-  promote(s);assert.equal(clip(s),old)
+  promote(s,()=>0);assert.equal(clip(s),old)
   assess(s,false,'unit','retry');proceed(s);assert.equal(s.phase,'case');assert.equal(clip(s),old)
   assert.equal(s.retries,1)
   assess(s,true,'unit','ok');proceed(s);steps++
@@ -104,7 +104,7 @@ assert(!activityBlock(s,'leave'));activity(s,'leave');assert(s.energy<=100)
 s.phase='event';s.event=events.findIndex(e=>e.id==='vendor');s.decisions.offshore=0
 assert(followUp(s));s.decisions.offshore=2;assert(!followUp(s))
 s.level=6;s.skill=0;s.energy=0;s.network=0;s.trust=0;s.ai=true;s.phase='review'
-for(let i=0;i<30;i++)promote(s)
+for(let i=0;i<30;i++)promote(s,()=>0)
 assert.equal(s.phase,'won')
 for(const arr of Object.values(research)){
  assert.equal(arr.length,18)
@@ -233,7 +233,7 @@ live.frameworks=resolve({...baseline(),policy:'random',delivery:'random'})
 assert.deepEqual(resolve(live.frameworks,live.frameworks),live.frameworks)
 live.phase='review';live.network=90;live.skill=95;live.trust=98;live.friends={peer:10,sponsor:10,mentor:10}
 const locked=structuredClone(live.frameworks)
-promote(live);assert.equal(live.level,5);assert.deepEqual(live.frameworks,locked)
+promote(live,()=>0);assert.equal(live.level,5);assert.deepEqual(live.frameworks,locked)
 const migrated=fresh('soc',3)
 assignment(migrated);migrated.assignment.ids.length=4;migrated.assignment.orders.length=4
 migrated.assignment.pos=3

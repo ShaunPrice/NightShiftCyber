@@ -1,3 +1,4 @@
+import {behaviour} from './behaviour.js'
 import assert from 'node:assert/strict'
 import {banks} from './exambank.js'
 import {allowed,context,examCopy,narration} from './terminology.js'
@@ -163,6 +164,7 @@ for(const [id,group] of variants){
  const distinct=new Set(group.values())
  assert.equal(distinct.size,group.size,'Repeated wording in '+id+' · '+[...distinct][0])
 }
+behaviour.forEach(([,brief],i)=>spoken({script:[brief],speech:['q-behaviour-'+i]},brief))
 assert.equal(visited.size,1120)
 assert.equal(answers.size,4480)
 assert.deepEqual([...clips].filter(k=>!used.has(k)),[])

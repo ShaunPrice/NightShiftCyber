@@ -1,3 +1,4 @@
+import {visibility,present,speakingBlock} from './conference.js'
 import {initFrameworks,studyDomain,topicsForShift,studyTopics,focusSlots,recordSkills,sources} from './frameworks.js'
 import {context,examCopy} from './terminology.js'
 import {banks} from './exambank.js'
@@ -26,7 +27,7 @@ export const gatherings=[
  ['Community dinner','peer',3,7,'You swap career stories and arrange a follow-up.'],
  ['Technical meetup','mentor',2,5,'A reviewer offers feedback on your design portfolio.'],
  ['Regional conference','sponsor',3,9,'You connect with leaders across three organisations.'],
- ['Present a case study','sponsor',4,12,'Your approved, fictional case earns a speaking invitation.'],
+ ['Conference papers','sponsor',4,9,'Submit a proposal or present an accepted paper.'],
  ['Volunteer at a chapter','mentor',4,7,'You co-host a practical clinic for new members.']
 ]
 export const technical=p=>!['audit','ciso','strategy','assurance','regional'].includes(p)
@@ -171,13 +172,14 @@ export function eventLock(s,id){
  if(!what)return 'Unavailable'
  if(s.energy<10)return 'Rest before your next event'
  if(id===3&&(s.holds.freeze>s.week||s.holds.travel>s.week))return 'Conference travel paused'
- if(id===4&&(s.trust<65||s.holds.talk>s.week))return 'Needs speaking approval and 65 trust'
+ if(id===4)return speakingBlock(s)
  if(id===5&&!Object.keys(s.memberships).length)return 'Join a professional group first'
  if((s.meetings[id]||0)>s.week)return 'Next invitation in week '+s.meetings[id]
  return ''
 }
 export function meet(s,id,apply){
  if(eventLock(s,id))return false
+ if(id===4)return present(s,apply)
  const [t,who,bond,gain,d]=gatherings[id]
  const bonus=Object.keys(s.memberships).some(k=>associations[k]?.[2]===who)?1:0
  s.friends[who]=Math.min(10,s.friends[who]+bond+bonus)
@@ -195,5 +197,9 @@ export function shortlist(s){
  const paper=(held?9:0)+Math.min(5,(any-Number(held))*3)
  const target=[0,21,34,52,61,70,0][s.level]
  const score=skill+relation+paper+Math.min(45,rounds*8)
- return {cert,held,any,need,required,rounds,skill,relation,paper,target,score,pass:!need&&score>=target}
+ const {socialBonus,talkBonus}=visibility(s)
+ const pass=!need&&score>=target
+ // Panel eligibility is deterministic. Draw only when the player applies.
+ const chance=pass?Math.min(98,Math.min(68,44+score-target+rounds*4)+socialBonus+talkBonus):0
+ return {cert,held,any,need,required,rounds,skill,relation,paper,target,score,pass,chance,socialBonus,talkBonus}
 }
