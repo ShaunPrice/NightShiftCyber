@@ -23,7 +23,7 @@ assert.equal(Object.values(cases).flat().length,174)
 assert.equal(events.length,20)
 events.forEach((e,i)=>{audio('events-'+i);assert.equal(e.choices.length,3)})
 const clips=readdirSync('assets/audio').filter(f=>f.endsWith('.mp3')).map(f=>f.slice(0,-4))
-assert.equal(clips.length,1360)
+assert.equal(clips.filter(k=>!k.startsWith('q-cue-')).length,1360)
 assert.deepEqual(new Set(clips),new Set(Object.keys(articulation)))
 for(const k of clips){
  const line=articulation[k]
@@ -165,7 +165,7 @@ assert(recallPick(recall,second,second.order.indexOf(0)).cleared)
 assert.equal(recall.retained,1)
 assert.equal(recall.recall.length,3)
 assert.deepEqual(parseSave(JSON.stringify(recall)),recall)
-console.log('PASS · '+pathsTested+' career runs, '+steps+' challenges with retry, 20 life events, 6 practical checks, transfers, holds, stats and 1360 voiced clips with facial timing, 8 portraits, spaced recall, 1120 exam items, mentoring limits, daily pacing and authenticated save files')
+console.log('PASS · '+pathsTested+' career runs, '+steps+' challenges with retry, 20 life events, 6 practical checks, transfers, holds, stats and '+clips.length+' voiced clips with facial timing, 8 portraits, spaced recall, 1120 exam items, mentoring limits, daily pacing and authenticated save files')
 import {standards,methods,topicsForShift,caseDomain,studyDomain,resolve,baseline,boardDue,activeStandards,activeMethod,skillNames} from './frameworks.js'
 import {assignment} from './season.js'
 import {documents} from './office.js'

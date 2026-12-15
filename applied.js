@@ -10,7 +10,8 @@ function cases(topic,rows){
  data.forEach(([domain,term,goal,scene,action,proof,limit,why],i)=>{
   const add=(tier,kind,col,q)=>{
    const others=data.filter(r=>r!==data[i])
-   applied.push({id:'applied-'+topic+'-'+(i+1)+'-'+kind,topic,cissp:Number(domain),domain:subjects[topic],tier,q,why:why+'.',choices:[data[i][col],...[0,1,2].map(j=>others[(i+col+j)%others.length][col])]})
+   const rows=[data[i],...[0,1,2].map(j=>others[(i+col+j)%others.length])]
+   applied.push({id:'applied-'+topic+'-'+(i+1)+'-'+kind,topic,cissp:Number(domain),domain:subjects[topic],tier,q,why:why+'.',choices:rows.map(r=>r[col]),goals:rows.map(r=>r[2])})
   }
   add(1,'concept',1,'Which concept best fits the need to '+goal+'?')
   add(2,'decision',4,scene+'. Which action best addresses the gap?')
@@ -32,7 +33,7 @@ cases('csf',`
 `)
 cases('rmf',`
 2|Categorize|establish the impact of losing confidentiality, integrity or availability|A system team has no impact basis for selecting controls|Evaluate the potential impact on operations and people by security objective|An approved impact record explains each security objective rating|Every system receives the same impact rating without analysis|Categorization considers consequences for the system and the information it handles
-3|Select|tailor an appropriate set of controls to system risks|The baseline ignores controls inherited from shared services|Tailor the control set and document inheritance and responsibility|A control plan assigns responsibility for inherited and system controls|A copied baseline leaves shared control responsibilities undefined|Selection tailors controls to risk and records how they will be provided
+3|Select|tailor an appropriate set of controls to system risks|The baseline ignores controls inherited from shared services|Tailor the control set and document inheritance and responsibility|A control plan assigns responsibility for inherited and system controls|A copied baseline fails to assign shared control responsibilities|Selection tailors controls to risk and records how they will be provided
 6|Assess|establish whether implemented controls deliver the intended results|A control is marked effective on the strength of its design alone|Test implementation and outcomes against assessment objectives|Reproducible tests show controls operating as intended|The assessment contains planned designs without operational evidence|Assessment checks implementation, operation and results against objectives
 1|Authorize|obtain a formal decision on residual system risk|A team treats a successful test as permission to operate|Submit the risk package to the authorising official for a decision|A dated decision records accepted risks and operating conditions|The project team substitutes a test report for risk acceptance|In the RMF the authorising official makes the risk decision using assessment evidence
 `)

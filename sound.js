@@ -44,6 +44,7 @@ export function fx(id){
 const player=new Audio()
 player.preload='auto'
 player.volume=1
+let remainder=[]
 let current='',phase='idle',token=0,frame=0,controller,source,started=0,held='',timer=0
 const viseme=()=>phase==='playing'?tracks[current]?.[Math.floor((seconds()+.026)*25)]||'X':'X'
 const seconds=()=>source?Math.max(0,ctx.currentTime-started):player.currentTime
@@ -101,18 +102,23 @@ function detach(){
  if(source){source.onended=null;try{source.stop()}catch{}source.disconnect();source=null}
 }
 export function stopVoice(){
- detach();held='';current='';report('idle')
+ detach();held='';remainder=[];current='';report('idle')
 }
 export function voice(file,manual=false){
  if(manual&&playing()){stopVoice();return}
  stopVoice()
  if(!file||!options.sound||!options.speech)return
  if(document.hidden){held=file;return}
+ if(Array.isArray(file)){
+  remainder=file.slice(1)
+  file=file[0]
+ }
  const id=token,url=getURL(file)
  current=file
  report('loading')
  function complete(state){
   if(id!==token)return
+  if(remainder.length&&(state==='done'||state==='failed')){voice(remainder);return}
   detach();report(state)
  }
  const start=()=>{if(id===token){clearTimeout(timer);report('playing')}}
@@ -145,7 +151,7 @@ export function voice(file,manual=false){
 }
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){
-  const resume=playing()?current:held
+  const resume=playing()?[current,...remainder]:held
   stopVoice();held=resume
  }else if(held)voice(held)
  volume()

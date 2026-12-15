@@ -9,6 +9,7 @@ function validExam(e,finished){
  if(!Array.isArray(e.focus)||e.focus.length!==4||!standards.includes(e.focus[0])||!methods.includes(e.focus[1])||e.focus[2]!=='ai'||e.focus[3]!=='pqc')return false
  return focusSlots({method:e.focus[1]},e.focus[0]).every((topic,i)=>byId.get(e.ids[i]).topic===topic)
 }
+import {allowed} from './terminology.js'
 import {validateReview} from './learning.js'
 // Keep user state local. Archives use a fixed binary header, salt, IV and an authenticated ciphertext.
 import {paths} from './game.js'
@@ -48,6 +49,9 @@ export function parseSave(raw){
  if(!['awards','records','history','practised','earned','examRecords'].every(k=>Array.isArray(s[k])))throw Error('Invalid log')
  if(!s.order.every(i=>range(i,3)))throw Error('Invalid response')
  if((s.exam&&(!validExam(s.exam,false)||s.exam.key==='applied'&&(!s.frameworks.standards.includes(s.exam.focus[0])||s.frameworks.method!==s.exam.focus[1])))||s.examRecords.some(e=>!validExam(e,true)))throw Error('Invalid exam')
+ const scoped=id=>allowed(s.frameworks,id)
+ if(s.assignment&&!s.assignment.ids.every(scoped)||s.exam&&!s.exam.ids.every(scoped)||
+    s.examRecords.some(e=>!e.ids.every(scoped))||s.recall.some(r=>!scoped(r.id)))throw Error('Saved question outside career scope')
  return s
 }
 async function key(password,salt){

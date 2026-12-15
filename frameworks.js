@@ -37,7 +37,7 @@ const prompts=['Who owns this risk and which decision needs approval?','Where do
 export const domainLabel=d=>'CISSP D'+d+' · '+domains[d-1]
 export const domainPrompt=d=>prompts[d-1]
 // Editorial study tags. These are teaching connections, not control equivalences.
-const map={core:'175172',soc:'777777765777',audit:'666166666166',design:'883228888118',arch:'535585113773',enterprise:'215111175313',test:'662166662666',ciso:'775111116771',strategy:'112126117112',assurance:'666166666166',integrator:'177777133118',regional:'124161175173',boutique:'662122111212',vendor:'125157782128',mssp:'777677772773',lab:'177517',law:'111111112111111111',cloud:'325735554755573545'}
+const map={events:'10700000270005801000',core:'175172',soc:'777777765777',audit:'666166666166',design:'883228888118',arch:'535585113773',enterprise:'215111175313',test:'662166662666',ciso:'775111116771',strategy:'112126117112',assurance:'666166666166',integrator:'177777133118',regional:'124161175173',boutique:'662122111212',vendor:'125157782128',mssp:'777677772773',lab:'177517',law:'111111112111111111',cloud:'325735554755573545'}
 export function caseDomain(id){
  const [key,n]=id.split(/[-:]/)
  return Number(map[key]?.[Number(n)-(key==='lab'?1:0)])

@@ -1,10 +1,10 @@
 {
   "name": "nightshiftcyber",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Browser-based cyber defence career simulation",
   "private": true,
   "scripts": {
-    "test": "node tests.mjs",
+    "test": "node tests.mjs && node terminology.test.mjs",
     "build": "node build.mjs"
   },
   "keywords": [],

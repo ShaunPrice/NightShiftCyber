@@ -516,3 +516,8 @@ body:has(.sound-start) :is(#main,#foot,.tools){visibility:hidden}
 }
 .fw-picks .mix{grid-column:1/-1;border:0;background:none;color:#bcd3e6;padding:2px 0 5px}
 .fw-picks .mix:has(:checked){background:none}
+
+.fw-cue{color:#93e7df;font-weight:600}
+.fw-stem{color:#a8c8d7;font:600 14px/1.3 Barlow,sans-serif;margin:12px 0 6px;overflow-wrap:anywhere}
+.log details{margin:8px 0}
+.log details summary{cursor:pointer;color:#93e7df}

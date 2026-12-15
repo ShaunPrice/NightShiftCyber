@@ -23,8 +23,9 @@ function group(track,code,domain,rows){
   const add=(tier,task,col,q,why)=>{
    const others=a.filter((row,index)=>index!==i)
    const start=(i*3+col)%others.length
-   const choices=[a[i][col],...[0,1,2].map(j=>others[(start+j)%others.length][col])]
-   banks[track].push({id:track+'-'+code+'-'+(i+1)+'-'+task,domain,tier,q,choices,why})
+   const rows=[a[i],...[0,1,2].map(j=>others[(start+j)%others.length])]
+   const choices=rows.map(r=>r[col]),goals=rows.map(r=>r[1])
+   banks[track].push({id:track+'-'+code+'-'+(i+1)+'-'+task,domain,tier,q,choices,goals,why})
   }
   add(1,'concept',0,[
    'Which concept most directly addresses the need to '+aim+'?',

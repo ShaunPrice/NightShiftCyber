@@ -1,5 +1,6 @@
 import {subjects} from './applied.js'
-import {sources,baseline,describe,pendingFrameworks,caseDomain,studyDomain,methodName,activeMethod,activeStandards,guidanceFor} from './frameworks.js'
+import {responseText,narration} from './terminology.js'
+import {sources,baseline,describe,pendingFrameworks,caseDomain,studyDomain,methodName,activeMethod,activeStandards} from './frameworks.js'
 import {chooser,selection,syncChooser,reference,boardPrompt} from './framework-ui.js'
 import {getActor} from './people.js'
 import {flag,due} from './learning.js'
@@ -7,7 +8,6 @@ import {parseSave,seal,openBackup} from './storage.js'
 import {officeUI,recordAwards,clean} from './office.js'
 import {firms,enrich,shortlist,task,assessTask,advanceTask,assignment,restDue,specialism} from './season.js'
 import {afterAssignment} from './game.js'
-import {topics} from './mentor.js'
 import {speakerMap} from './speakers.js'
 import {TowerControl,Volume2,AudioLines,Settings,Maximize,Minimize,MapPin,Clock3,Monitor,Radar,Route,Network,Users,BookOpen,ShieldCheck,Check,Cpu,X,CircleCheck,FileSearch,BriefcaseBusiness,ShieldHalf,Mic,Headphones,Globe,Server,Boxes,BatteryCharging,CalendarDays,Landmark,LayoutGrid,BadgeCheck,UserRound,RotateCcw,Lock,Activity,GraduationCap,Minus,Plus,TriangleAlert,ListChecks,Layers,Radio,Award,BrainCircuit,BookOpenText,ChartNoAxesCombined,VolumeX,Pause,Play,Eye,EyeOff,History,Save,Briefcase,Info,ChevronLeft,MousePointer2,RefreshCw,SlidersHorizontal} from 'lucide'
 import {options,wake,volume,fx,stopVoice,voice,syncVoice,awaitingGesture} from './sound.js'
@@ -188,7 +188,11 @@ function statusLine(){
  return '<div class="job"><div>'+roleTxt()+'</div>'+btn('override',sim?'Change practice':'Level override','link')+'</div><div class="progress">'+fields.map((f,i)=>'<div class="'+(done||(!sim&&i<s.step)||(i===s.step&&(s.phase==='event'||s.feedback?.ok))?'done':s.step===i?'now':'')+'"><i></i>'+f+'</div>').join('')+'</div>'
 }
 const links=sources=>(sources||[]).filter(([,url])=>/^https:\/\//.test(url)).map(([t,url])=>'<a href="'+h(url)+'" rel="noopener noreferrer" referrerpolicy="no-referrer" target="_blank">'+h(t)+'</a>').join('')
-const office=officeUI({el,h,btn,CTA,entry:(...args)=>entry(...args),modal,show,close,save,render,toast,fx,label,hint,get:()=>sim?null:state,links,interview,speakDialog})
+const cueText=c=>c.cue?'<span class="fw-cue">'+h(c.cue)+' </span>':''
+const stem=c=>'<div class="fw-stem">'+h(c.title)+' · '+h(c.design?c.record.split(' · ').at(-1):c.record)+'</div>'
+const responseLabel=(c,i,text,exam=false)=>'aria-label="'+h((exam?String.fromCharCode(65+i):i+1)+' · '+responseText(c,text))+'"'
+const applicationNote=(c,d)=>'<div class="fw-note-inline"><b>'+h(c.title)+' · CISSP D'+d+'</b>'+h(c.why)+'</div>'
+const office=officeUI({el,h,btn,CTA,entry:(...args)=>entry(...args),modal,show,close,save,render,toast,fx,label,hint,get:()=>sim?null:state,links,interview,speakDialog,cueText,stem,responseLabel,applicationNote})
 function projectUI(){
  const s=state,a=s.assignment,q=task(s),res=a.result
  const source=q.sources?'<div class="resource">'+links(q.sources)+'<small>Training reference</small></div>':''
@@ -199,9 +203,9 @@ function projectUI(){
    const good=res.chosen===0
    const last=good&&a.pos===total-1,improved=good&&a.retried
    const note=last?(a.misses?'You worked through all decisions. Revisit any corrections in Recall.':'All correct on the first try. Next, weigh a workplace decision.'):(improved?'You corrected this decision. Try it from memory in a later shift.':good?'You have cleared '+(a.pos+1)+' of '+total+' decisions.':'Use the feedback to make another choice. You keep the decisions you’ve cleared.')
-   return row+head(last?'Assignment complete':improved?'Correction made':good?'Correct':'Review the evidence')+'<p class="answer">'+h(q.options[res.chosen][0])+'</p><p class="brief">'+h(q.options[res.chosen][1])+'</p>'+applicationNote(s,studyDomain(q),q.subject)+source+(sim?'':hint(note))+CTA('tasknext',good?a.pos===total-1?'Finish assignment':'Next question':'Retry question')
+   return row+head(last?'Assignment complete':improved?'Correction made':good?'Correct':'Review the evidence')+'<p class="answer">'+h(responseText(q.context,q.options[res.chosen][0]))+'</p><p class="brief">'+h(q.options[res.chosen][1])+'</p>'+applicationNote(q.context,studyDomain(q))+source+(sim?'':hint(note))+CTA('tasknext',good?a.pos===total-1?'Finish assignment':'Next question':'Retry question')
  }
- return row+head(q.title)+'<p class="brief">'+h(q.brief)+'</p>'+(q.evidence?'<div class="evidence">'+h(q.evidence)+'</div>':'')+source+'<div class="responses">'+a.orders[a.pos].map((j,i)=>btn('taskpick:'+i,keycap(i+1)+'<span>'+h(q.options[j][0])+'</span>','response')).join('')+'</div>'
+ return row+head(q.title)+'<p class="brief">'+cueText(q.context)+h(q.brief)+'</p>'+(q.evidence?'<div class="evidence">'+h(q.evidence)+'</div>':'')+source+stem(q.context)+'<div class="responses">'+a.orders[a.pos].map((j,i)=>btn('taskpick:'+i,keycap(i+1)+'<span>'+h(q.options[j][0])+'</span>','response',responseLabel(q.context,i,q.options[j][0]))).join('')+'</div>'
 }
 function reviewInvite(s){
  const count=due(s).length
@@ -232,14 +236,14 @@ function desk(){
    const sender=isLab?'Meridian · Training room':c.from
    body=(isLab?'<div class="lab-voice">'+portrait(speakerInfo().actor)+'<div>':'')+
    '<div class="speaker"><span>'+icon(isLab?Cpu:isEvent?UserRound:Headphones,17)+h(sender)+'</span>'+voiceBtn()+'</div>'+
-   head(c.title)+(isLab?'</div></div>':'')+'<p class="brief">'+h(c.brief)+'</p>'
-   if(isLab)body+='<div id="lab">'+labUI()+'</div>'
+   head(c.title)+(isLab?'</div></div>':'')+'<p class="brief">'+(c.context?cueText(c.context):'')+h(c.brief)+'</p>'
+   if(isLab)body+=stem(c.context)+'<div id="lab">'+labUI()+'</div>'
    else{
     if(isEvent&&followUp(s))body+='<div class="evidence">'+icon(History,18)+h(followUp(s)[0])+'</div>'
     if(!isEvent)body+='<div class="evidence">'+icon(FileSearch,19)+'<div><b>Evidence</b>'+h(c.evidence)+'</div></div>'
-    body+='<div class="responses">'+(isEvent?c.choices.map((_,i)=>i):s.order).map((a,i)=>{
+    body+=(c.context?stem(c.context):'')+'<div class="responses">'+(isEvent?c.choices.map((_,i)=>i):s.order).map((a,i)=>{
       const item=(isEvent?c.choices:c.options)[a]
-      return btn('respond:'+i,keycap(i+1)+'<span>'+h(item[0])+(isEvent?'<small>'+effectsText(eventDelta(s,i))+'</small>':'')+'</span>','response')
+      return btn('respond:'+i,keycap(i+1)+'<span>'+h(item[0])+(isEvent?'<small>'+effectsText(eventDelta(s,i))+'</small>':'')+'</span>','response',isEvent?'':responseLabel(c.context,i,item[0]))
     }).join('')+'</div>'
    }
  }
@@ -247,15 +251,10 @@ function desk(){
  main.innerHTML='<section class="station '+(s.phase==='assignment'?'project':'')+'">'+statusLine()+frameworkLine(s)+'<article class="decision">'+body+'</article></section>'+hud()
  footer.innerHTML='<div class="stats">'+statbar(s)+'</div><div class="foot-actions">'+(sim?'<span class="mono amber">Practice only</span>':btn('academy',icon(Award,17)+' Exams','flat')+btn('plan',icon(GraduationCap,18)+' Development','flat')+btn('journal',icon(History,18)+' Log','flat'))+'</div>'
 }
-function applicationNote(s,d,topic){
- const f=s.frameworks
- const k=topic&&[...activeStandards(f),'sabsa',activeMethod(f)].includes(topic)?topic:activeStandards(f)[0]||'sabsa'
- return '<div class="fw-note-inline"><b>'+subjects[k]+' · CISSP D'+d+'</b>'+guidanceFor(k,d)+'</div>'
-}
 function feedback(c){
  const s=state,f=s.feedback,event=s.phase==='event'
- return '<div class="verdict '+(f.ok?'':'wrong')+'">'+icon(f.ok?CircleCheck:TriangleAlert,29)+' '+(event?'Decision made':f.ok?'Challenge passed':'Try again')+'</div>'+head(c.title)+'<p class="answer">'+h(f.choice)+'</p><p class="brief">'+h(f.why)+'</p>'+(f.consequence?'<div class="evidence">'+icon(Clock3,19)+h(f.consequence)+'</div>':'')+
- (event?'':applicationNote(s,caseDomain(clip(s))))+'<div class="delta">'+(sim?'Practice · Career unchanged':h(f.delta))+'</div>'+CTA('proceed',sim?(f.ok?'Choose another challenge':'Retry challenge'):!f.ok?'Retry challenge':event?(s.step===3?'Performance review':'Back to work'):s.step===3&&![3,5].includes(s.level)?'Performance review':'Continue')
+ return '<div class="verdict '+(f.ok?'':'wrong')+'">'+icon(f.ok?CircleCheck:TriangleAlert,29)+' '+(event?'Decision made':f.ok?'Challenge passed':'Try again')+'</div>'+head(c.title)+'<p class="answer">'+h(c.context?responseText(c.context,f.choice):f.choice)+'</p><p class="brief">'+h(f.why)+'</p>'+(f.consequence?'<div class="evidence">'+icon(Clock3,19)+h(f.consequence)+'</div>':'')+
+ (c.context?applicationNote(c.context,caseDomain(clip(s))):'')+'<div class="delta">'+(sim?'Practice · Career unchanged':h(f.delta))+'</div>'+CTA('proceed',sim?(f.ok?'Choose another challenge':'Retry challenge'):!f.ok?'Retry challenge':event?(s.step===3?'Performance review':'Back to work'):s.step===3&&![3,5].includes(s.level)?'Performance review':'Continue')
 }
 function review(){
  const s=state,won=s.phase==='won',issue=blockers(s)[0],last=s.level===6,f=shortlist(s)
@@ -286,8 +285,8 @@ function labUI(){
  }
  return result+'<div class="actions labactions">'+btn('resetlab','Reset','secondary')+CTA('submitlab',l===1?'Verify contact':'Submit',!enabled)+'</div>'
 }
-function speakDialog(id){
- dialogFile=questionClip(id)
+function speakDialog(c){
+ dialogFile=narration(c)
  faces();syncVoice();narrate()
 }
 function modal(name,body){
@@ -316,7 +315,7 @@ function show(which){
  const s=state
  if(which==='frameworkGuide'){
    const q=s.phase==='assignment'?task(s):null
-   modal('Decision guide',reference(s.frameworks,q?studyDomain(q):caseDomain(clip(s)),q?.subject,links)+btn('frameworks','Organisation standards','textbtn')+(sim?'':btn('competencies','CISSP & competencies','textbtn')))
+   modal('Decision guide',reference(s.frameworks,q?studyDomain(q):caseDomain(clip(s)),q?.subject,links,q?.context||current(s).context)+btn('frameworks','Organisation standards','textbtn')+(sim?'':btn('competencies','CISSP & competencies','textbtn')))
    return
  }
  if(which==='frameworks'||which==='mandate'){
@@ -417,8 +416,9 @@ function narrate(manual=false){
  if(dlg.open)file=dialogFile
  else if(!state)file=page==='level'?'welcome':'pathway'
  else if(!state.feedback){
-  if(state.phase==='assignment'&&!state.assignment.result)file=questionClip(task(state).id)
-  else if(state.phase==='case'||state.phase==='event')file=clip(state)
+  if(state.phase==='assignment'&&!state.assignment.result)file=narration(task(state).context)
+  else if(state.phase==='case')file=narration(current(state).context)
+  else if(state.phase==='event')file=current(state).context?narration(current(state).context):clip(state)
  }
  if(!file)return
  if(manual&&(!options.sound||!options.speech)){options.sound=options.speech=true;wake();volume();toolbar()}

@@ -1,3 +1,5 @@
+import {eventGoals} from './case-goals.js'
+import {context} from './terminology.js'
 import {workplaces} from './workplaces.js'
 import {additional,enrich,assignment,retireShift,inCampaign,shortlist,stamp} from './season.js'
 import {cases} from './cases.js'
@@ -53,7 +55,12 @@ export function checkLab(level,input){
 export const role=s=>s.level<=2?['Staff member','Cyber trainee'][s.level-1]:paths[s.path][s.level-1]
 export const key=s=>s.level<3?'core':s.path
 export const index=s=>(s.level<3?s.level-1:s.level-3)*3+s.step
-export const current=s=>s.phase==='event'?events[s.event]:s.step===3?labs[s.level-1]:cases[key(s)][index(s)]
+export function current(s){
+ if(s.phase==='event')return eventGoals[s.event]?{...events[s.event],context:context(s.frameworks,clip(s))}:events[s.event]
+ const c=s.step===3?labs[s.level-1]:cases[key(s)][index(s)]
+ if(!c||s.phase!=='case')return c
+ return {...c,context:context(s.frameworks,clip(s))}
+}
 export const clip=s=>s.phase==='event'?'events-'+s.event:s.step===3?'lab-'+s.level:key(s)+'-'+index(s)
 export function fresh(path,level){
   return enrich({version:1,path,level,start:level,week:1,phase:'case',step:0,energy:82,trust:70,network:8*level,skill:10*level,history:[],holds:{},plans:0,turn:0,retries:0,bookmarks:{},decisions:{},earned:[],attempts:0,clean:0,feedback:null,offshore:false,ai:false,order:[],market:'Steady',marketEnd:0})
@@ -84,7 +91,7 @@ export function assess(s,ok,choice,why){
   const delta=ok?{trust:3,skill:s.retries?3:5,energy:-3,weeks:2}:{energy:-3,trust:-3,weeks:1}
   if(ok&&!s.retries)s.clean++
   if(!ok)s.retries++
-  s.feedback={ok,choice,why,delta:apply(s,delta,(ok?'Passed · ':'Review · ')+c.title,why)}
+  s.feedback={ok,choice,why,delta:apply(s,delta,(ok?'Passed · ':'Review · ')+c.title,c.context.title+' · '+c.context.record+' · '+why)}
 }
 // Conditions persist across cases and transfers. Week numbers are absolute.
 function trigger(s,id){
@@ -135,7 +142,7 @@ export function eventDelta(s,i){
 export function decide(s,i){
  const e=events[s.event], [choice,why]=e.choices[i]
  const d=eventDelta(s,i),note=followUp(s)?.[0]||''
- const delta=apply(s,d,e.title,[choice,why,note].filter(Boolean).join(' '))
+ const delta=apply(s,d,e.title,[current(s).context?.title,choice,why,note].filter(Boolean).join(' '))
  s.decisions??={}
  s.decisions[e.id]=i
  const consequence=trigger(s,e.id)

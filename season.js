@@ -1,4 +1,5 @@
 import {initFrameworks,studyDomain,topicsForShift,studyTopics,focusSlots,recordSkills,sources} from './frameworks.js'
+import {context,examCopy} from './terminology.js'
 import {banks} from './exambank.js'
 import {research} from './research.js'
 
@@ -84,7 +85,7 @@ export function examSet(s,k,focus=s.frameworks.standards[0]){
 }
 export function examQuestion(s){
  const e=s.exam
- return item(e.ids[e.picks.length])
+ return examCopy(s.frameworks,item(e.ids[e.picks.length]),e.focus?.[0])
 }
 export function examPick(s,i){
  const e=s.exam;if(!e||!Number.isInteger(i)||i<0||i>3)return
@@ -98,7 +99,7 @@ export function examPick(s,i){
  s.exam=null
  return result
 }
-export const reviewExam=e=>e.ids.map((id,i)=>({q:item(id),chosen:e.picks[i]})).filter(a=>a.q)
+export const reviewExam=(s,e)=>e.ids.map((id,i)=>({q:examCopy(s.frameworks,item(id),e.focus?.[0]),chosen:e.picks[i]}))
 export const days=s=>new Set(Object.values(s.shifts).map(v=>new Date(v).toDateString())).size
 export const inCampaign=s=>s.profile.pace==='daily'
 export const restDue=s=>s.phase==='rest'&&inCampaign(s)&&s.nextShift>Date.now()
@@ -136,11 +137,11 @@ export function assignment(s){
  s.assignment={ids,pos:0,orders:ids.map(()=>shuffle([0,1,2,3])),misses:0}
  s.phase='assignment'
 }
-export function task(s){
+export function task(s,selected){
  const a=s.assignment,id=a.ids[a.pos], [k,i]=id.split(':')
- if(k==='law'||k==='cloud')return {...research[k][i],id,tag:k==='law'?'Australian law':'Cloud architecture'}
- const q=item(id)
- return {id,cissp:studyDomain(q),subject:q.topic,sources:q.topic?[sources[q.topic]]:undefined,tag:q.topic?'Applied defence':'Applied practice',title:q.domain,brief:q.q,options:q.choices.map((v,i)=>[v,q.why]),evidence:'',topic:k.split('-')[0].toUpperCase()}
+ if(k==='law'||k==='cloud')return {...research[k][i],id,context:context(s.frameworks,id),tag:k==='law'?'Australian law':'Cloud architecture'}
+ const q=examCopy(s.frameworks,item(id),selected)
+ return {id,context:q.context,cissp:studyDomain(q),subject:q.topic,sources:q.topic?[sources[q.topic]]:undefined,tag:q.topic?'Applied defence':'Applied practice',title:q.domain,brief:q.q,options:q.choices.map((v,i)=>[v,q.reasons[i]]),evidence:'',topic:k.split('-')[0].toUpperCase()}
 }
 export function assessTask(s,position){
  const a=s.assignment, c=task(s), chosen=a.orders[a.pos][position]

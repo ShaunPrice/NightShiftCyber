@@ -44,10 +44,10 @@ export function syncChooser(){
  }
 }
 export const boardPrompt=f=>'<p>The board wants evidence that the new AI service can be governed and recovered. Current mandate • <b>'+describe(f)+'</b>.</p><p>Adoption costs two weeks for staff training and transition. Confirm the approach your teams will use for the rest of this career.</p>'
-export function reference(f,d,topic,links){
+export function reference(f,d,topic,links,context){
  const list=[...new Set([topic,...activeStandards(f),'sabsa',activeMethod(f)].filter(Boolean))]
- return '<section class="fw-guide">'+(d?'<div class="domain-card"><strong>'+domainLabel(d)+'</strong><p>'+domainPrompt(d)+'</p></div>':'')+
+ return '<section class="fw-guide">'+(d?'<div class="domain-card"><strong>'+domainLabel(d)+'</strong><p>'+(context?.why||domainPrompt(d))+'</p></div>':'')+
   '<h3>Organisation</h3><p>'+describe(f)+'</p>'+
-  list.map(k=>'<div class="log"><strong>'+subjects[k]+(k===topic?' · current question':'')+'</strong><p>'+(d?guidanceFor(k,d):guidance[k])+'</p>'+links([sources[k]])+'</div>').join('')+
+  list.map(k=>'<div class="log"><strong>'+subjects[k]+(k===topic?' · current question':'')+'</strong><p>'+(d&&!context?guidanceFor(k,d):guidance[k])+'</p>'+links([sources[k]])+'</div>').join('')+
   '<p class="hint">Study links show how to approach a decision. They do not establish control equivalence or compliance.</p></section>'
 }

@@ -1,3 +1,4 @@
+import {responseText} from './terminology.js'
 import {subjects} from './applied.js'
 import {skillNames,skillSummary,skillProgress,domains,domainLabel,studyDomain,weights,methodName,sources,skillTests,activeStandards,activeMethod,describe,further} from './frameworks.js'
 import {flag,round,recallPick,due} from './learning.js'
@@ -5,7 +6,7 @@ import {credentials,associations,gatherings,contacts,meet,eventLock,examSet,exam
 import {banks,bankSources} from './exambank.js'
 import {apply,paths,role,levels} from './game.js'
 import {createDocument} from './documents.js'
-import {suggest,topics,askOnce} from './mentor.js'
+import {suggest,topics,askOnce,mentorAnswer} from './mentor.js'
 
 export const clean=t=>String(t??'').normalize('NFC').replace(/[<>\x00-\x1f\x7f\u202A-\u202E\u2066-\u2069]/gu,'').trim().slice(0,42)
 const waiting=s=>s.needsFrameworks||s.frameworks.policy==='board'||s.frameworks.delivery==='board'
@@ -35,7 +36,7 @@ export function docData(s,r){
  experience:[{week:s.week,title:role(s),detail:'Current role • '+paths[s.path][0]},...log.slice(0,24).map(e=>({week:e.week,title:e.what,detail:e.notes||paths[e.path][0]}))]}
 }
 export function officeUI(ui){
- const {el,h,btn,CTA,entry,modal,show,close,save,render,toast,fx,label,hint,get,links,interview,speakDialog}=ui
+ const {el,h,btn,CTA,entry,modal,show,close,save,render,toast,fx,label,hint,get,links,interview,speakDialog,cueText,stem,responseLabel,applicationNote}=ui
  let cards=[],cursor=0
  let subject='cism',pending=[],notice='',mentorText='',downloading=false
  const nav=()=>'<div class="office-nav">'+[['profile','Profile'],['academy','Exams'],['network','Network'],['records','Documents']].map(([id,t])=>btn(id,t,'office-tab')).join('')+'</div>'
@@ -55,14 +56,14 @@ export function officeUI(ui){
   const {q,result}=card
   const title='Recall  /  '+(cursor+1)+' of '+cards.length
   if(!result){
-   modal(title,interview(q.id,q.title+' · CISSP D'+studyDomain(q))+'<p class="examq">'+h(q.brief)+'</p>'+(q.evidence?hint(h(q.evidence)):'')+
-    '<div class="responses">'+card.order.map((j,i)=>btn('recallpick:'+i,'<kbd>'+String.fromCharCode(65+i)+'</kbd>'+h(q.options[j][0]),'response')).join('')+'</div>'+
+   modal(title,interview(q.id,q.title+' · CISSP D'+studyDomain(q))+'<p class="examq">'+cueText(q.context)+h(q.brief)+'</p>'+(q.evidence?hint(h(q.evidence)):'')+
+    stem(q.context)+'<div class="responses">'+card.order.map((j,i)=>btn('recallpick:'+i,'<kbd>'+String.fromCharCode(65+i)+'</kbd>'+h(q.options[j][0]),'response',responseLabel(q.context,i,q.options[j][0],true))).join('')+'</div>'+
     hint('Try from memory. This round won’t affect scores or promotions.'))
-   speakDialog(q.id)
+   speakDialog(q.context)
   }else{
    const ok=result.pick===0
    modal(title,label(result.cleared?'Recalled twice':ok?'You remembered':'Another look')+
-    '<p class="examq">'+h(q.brief)+'</p><p class="answer">'+h(q.options[0][0])+'</p><p>'+h(q.options[0][1])+'</p>'+
+    '<p class="examq">'+cueText(q.context)+h(q.brief)+'</p><p class="answer">'+h(responseText(q.context,q.options[0][0]))+'</p>'+(ok?'':hint('Your choice · '+h(responseText(q.context,q.options[result.pick][0]))))+'<p>'+h(q.options[result.pick][1])+'</p>'+(!ok&&q.id.includes(':')?'<p>'+h(q.options[0][1])+'</p>':'')+applicationNote(q.context,studyDomain(q))+
     (q.sources?'<div class="source-list">'+links(q.sources)+'</div>':'')+
     hint(result.cleared?'You’ve cleared this question.':ok?'You’ll see this after two more assignments.':'We’ll revisit this after another assignment.')+
     CTA('recallnext',cursor+1===cards.length?'See progress':'Next question'))
@@ -71,15 +72,15 @@ export function officeUI(ui){
  function domainReport(s){
    const totals=skillProgress(s,banks.cissp)
    const recent=s.examRecords.find(r=>r.key==='cissp')
-   const rows=recent?reviewExam(recent):[]
+   const rows=recent?reviewExam(s,recent):[]
    return '<div class="domain-list">'+domains.map((title,i)=>{
     const items=rows.filter(({q})=>studyDomain(q)===i+1),right=items.filter(a=>a.chosen===0).length
     return '<div><strong>D'+(i+1)+' · '+title+'</strong><small>'+weights[i]+'% of exam outline'+(items.length?' · Last sitting '+right+'/'+items.length:'')+'</small><div class="skill-meter"><progress max="5" value="'+Math.min(5,totals[i])+'"></progress><b>'+(totals[i]>=5?'Earned':totals[i]+' / 5')+'</b></div></div>'
    }).join('')+'</div>'
  }
- function resultSummary(e){
+ function resultSummary(s,e){
    if(e.key==='applied')return '<div class="domain-list">'+e.focus.map((v,i)=>'<div><strong>'+(i===1?methodName(v):subjects[v])+' · '+e.picks.slice(skillTests[i][0],skillTests[i][1]).filter(n=>n===0).length+'/'+(skillTests[i][1]-skillTests[i][0])+'</strong></div>').join('')+'</div>'
-   const rows=reviewExam(e)
+   const rows=reviewExam(s,e)
    return '<div class="domain-list">'+domains.map((title,i)=>{
     const items=rows.filter(({q})=>studyDomain(q)===i+1)
     return items.length?'<div><strong>D'+(i+1)+' · '+title+' · '+items.filter(a=>a.chosen===0).length+'/'+items.length+'</strong></div>':''
@@ -109,16 +110,16 @@ export function officeUI(ui){
   }else if(t==='study'){
    modal(nice(subject)+' practice',label(credentials[subject])+hint('Five foundation questions, nine applied decisions and six advanced judgements. Choose the best answer. Your first selection is final. Feedback follows the exam.')+
     (subject==='applied'?'<label class="field">Standard to assess<select id="exam-focus">'+s.frameworks.standards.map(k=>'<option value="'+k+'">'+subjects[k]+'</option>').join('')+'</select></label>'+hint('Four questions each on your selected standard and '+methodName(s.frameworks.method)+'. Six each on AI and quantum. Pass overall and score 4/4 on a framework or at least 5/6 on an emerging topic for the matching competency certificate.'):subject==='cissp'?hint('All eight CISSP domains are represented. A 20-item exercise approximates the published weights.'): '')+
-    '<details class="fw-read"><summary>Study references</summary><div class="source-list">'+links(subject==='applied'?[...new Set([...activeStandards(s.frameworks),'sabsa',activeMethod(s.frameworks),'ai','pqc'])].map(k=>sources[k]).concat(further):[...bankSources[subject].filter(([,u])=>!u.includes('nist.gov')), ...activeStandards(s.frameworks).map(k=>sources[k])])+'</div></details>'+
+    '<details class="fw-read"><summary>Study references</summary><div class="source-list">'+links(subject==='applied'?[...new Set([...activeStandards(s.frameworks),'sabsa',activeMethod(s.frameworks),'ai','pqc'])].map(k=>sources[k]).concat(further.slice(1)):[...bankSources[subject].filter(([,u])=>!u.includes('nist.gov')), ...activeStandards(s.frameworks).map(k=>sources[k])])+'</div></details>'+
     (s.exam?CTA('exam','Resume '+nice(s.exam.key))+btn('discard','Abandon current attempt','textbtn'):CTA('beginexam',s.certificates[subject]?'Take a fresh exam':'Begin exam'))+back('academy','All qualifications'))
   }else if(t==='discard'){
    modal('End this attempt?',hint('This clears the unfinished exam. Previous passes and career progress are retained.')+CTA('abandon','End attempt')+back('exam','Return to exam'))
   }else if(t==='exam'){
    if(!s.exam){show('academy');return true}
    const e=s.exam,q=examQuestion(s),i=e.picks.length
-   modal(nice(e.key)+'  /  '+(i+1)+' of 20','<progress aria-label="Questions answered" value="'+i+'" max="20"></progress>'+interview(q.id,'Tier '+q.tier+' · '+(e.key==='cissp'?domainLabel(studyDomain(q)):q.domain+' · CISSP D'+studyDomain(q)))+'<p class="examq">'+h(q.q)+'</p>'+
-    '<div class="responses">'+e.orders[i].map((k,n)=>btn('exampick:'+n,'<kbd>'+String.fromCharCode(65+n)+'</kbd>'+h(q.choices[k]),'response')).join('')+'</div>'+back('academy','Save and leave exam'))
-   speakDialog(q.id)
+   modal(nice(e.key)+'  /  '+(i+1)+' of 20','<progress aria-label="Questions answered" value="'+i+'" max="20"></progress>'+interview(q.id,'Tier '+q.tier+' · '+(e.key==='cissp'?domainLabel(studyDomain(q)):q.domain+' · CISSP D'+studyDomain(q)))+'<p class="examq">'+cueText(q.context)+h(q.q)+'</p>'+
+    stem(q.context)+'<div class="responses">'+e.orders[i].map((k,n)=>btn('exampick:'+n,'<kbd>'+String.fromCharCode(65+n)+'</kbd>'+h(q.choices[k]),'response',responseLabel(q.context,n,q.choices[k],true))).join('')+'</div>'+back('academy','Save and leave exam'))
+   speakDialog(q.context)
   }else if(t==='examresult'){
    const e=s.examRecords[0];if(!e)return false
    const earlier=s.examRecords.slice(1).find(r=>r.key===e.key)
@@ -127,7 +128,7 @@ export function officeUI(ui){
    const feedback=(improvement>0?'Up '+improvement+' since your previous attempt. ':'')+
     (missed?missed+' to revisit. Try a short recall round when you’re ready.':'All twenty correct. You covered every difficulty tier.')
    modal(nice(e.key)+'  /  '+e.score+' of 20',label(e.score>=16?'Practice exam passed':'More study needed')+hint(feedback)+(missed&&due(s).length?back('recall','Start recall practice'):'')+(e.score>=16?entry('records','Get your certificate','Download a simulation PDF'):entry('study:'+e.key,'Study and retry','Read the references or draw a new exam'))+
-   resultSummary(e)+entry('competencies','View competency progress','CISSP domains and applied skills')+reviewExam(e).map(({q,chosen},i)=>'<div class="log"><span class="mono">'+(i+1)+' · '+(chosen===0?'Correct':'Review')+' · CISSP D'+studyDomain(q)+'</span><strong>'+h(q.q)+'</strong>'+(chosen===0?'':'<p>Your choice · '+h(q.choices[chosen])+'</p>')+'<p class="amber">'+h(q.choices[0])+'</p><p>'+h(q.why)+'</p>'+(q.topic?links([sources[q.topic]]):'')+'</div>').join(''))
+   resultSummary(s,e)+entry('competencies','View competency progress','CISSP domains and applied skills')+reviewExam(s,e).map(({q,chosen},i)=>'<div class="log"><span class="mono">'+(i+1)+' · '+(chosen===0?'Correct':'Review')+' · CISSP D'+studyDomain(q)+'</span><strong>'+cueText(q.context)+h(q.q)+'</strong>'+(chosen===0?'':'<p>Your choice · '+h(responseText(q.context,q.choices[chosen]))+'</p>')+'<p class="amber">'+h(responseText(q.context,q.choices[0]))+'</p><p>'+h(q.reasons[chosen])+'</p>'+applicationNote(q.context,studyDomain(q))+'<details><summary>Compare alternatives</summary>'+e.orders[i].filter(n=>n!==0&&n!==chosen).map(n=>'<p><b>'+h(responseText(q.context,q.choices[n]))+'</b> '+h(q.contrasts[n])+'</p>').join('')+'</details>'+(q.topic?links([sources[q.topic]]):'')+'</div>').join(''))
   }else if(t==='network'){
    modal('Professional network',nav()+label('Relationships')+Object.entries(contacts).map(([k,name])=>'<div class="social"><span>'+name+'</span><progress max="10" value="'+s.friends[k]+'"></progress><b>'+s.friends[k]+'/10</b></div>').join('')+
     hint('Friendship and sponsorship influence the hiring panel. Professional groups strengthen related connections at events.')+'<h3>Events</h3>'+
@@ -140,13 +141,17 @@ export function officeUI(ui){
   }else if(t==='mentor'){
    const prev=s.mentoring[s.level]||[], left=3-prev.length,used=Object.values(s.mentoring).flat()
    modal('Ask your mentor',label('Level '+s.level+' · '+left+' questions left')+
-   hint('One answer per topic for your entire career, up to three per level. A local model suggests topics. Confirm one to use a question. Only the topic is saved.')+
+   hint('Advice follows your current career settings. One answer per topic for your entire career, up to three per level. A local model suggests topics. Confirm one to use a question. Only the topic is saved.')+
    (left>0?'<label class="field">Ask about a work decision<textarea id="mentorentry" maxlength="240" rows="3" placeholder="How can I verify a suspicious voice note?">'+h(mentorText)+'</textarea></label>'+
    btn('match','Find a topic','flat')+
    (notice?hint(h(notice)):'')+
    pending.map(i=>entry('ask:'+i,topics[i].id,used.includes(i)?'Already asked':'Use one question',used.includes(i))).join('')+
    '<details><summary>Browse all topics</summary>'+topics.map(({id},i)=>entry('ask:'+i,id,used.includes(i)?'Already asked':'Use one question',used.includes(i))).join('')+'</details>':'')+
-   used.slice().reverse().map(i=>'<div class="log"><strong>'+h(topics[i].id)+'</strong><p>'+h(topics[i].answer)+'</p></div>').join('')+hint('Answers come from a reviewed library. Use primary sources for legal or technical decisions. Do not enter sensitive information.'))
+   used.slice().reverse().map(i=>{
+    const {id,answer,notes}=mentorAnswer(s.frameworks,i)
+    return '<div class="log"><strong>'+h(id)+'</strong><p>'+h(answer)+'</p>'+
+     notes.map(([name,text])=>'<div class="fw-note-inline"><b>'+h(name)+'</b>'+h(text)+'</div>').join('')+'</div>'
+   }).join('')+hint('Answers come from a reviewed library. Use primary sources for legal or technical decisions. Do not enter sensitive information.'))
   }else return false
   return true
  }
@@ -179,7 +184,7 @@ export function officeUI(ui){
   else if(a==='exampick'){
    const had=!!s.certificates[s.exam?.key],r=examPick(s,n)
    if(r){
-    r.ids.forEach((id,i)=>{if(r.picks[i]!==0)flag(s,id,0)})
+    r.ids.forEach((id,i)=>{if(r.picks[i]!==0)flag(s,id,0,r.focus?.[0])})
     const pass=r.score>=16;apply(s,{weeks:1,energy:-5,skill:pass&&!had?8:1},nice(r.key)+' practice exam',r.score+'/20');fx(pass?'win':'bad');render()}
    save();show(r?'examresult':'exam')
   }else if(a==='attend'){
