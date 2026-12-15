@@ -470,3 +470,49 @@ body:has(.sound-start) :is(#main,#foot,.tools){visibility:hidden}
  .sound-start{padding-block:16px 8px}
  .sound-start .kicker{display:none}
 }
+
+/* Framework selection and competency records */
+.fw-form{margin:16px 0}
+.fw-picks:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
+.fw-picks label{display:flex;align-items:center;gap:7px;background:#0c1723;border:1px solid var(--edge);border-radius:6px;padding:10px 9px;font-weight:600;cursor:pointer;line-height:1.25;font-size:.94rem}
+.fw-picks label:has(:checked){border-color:#ffb232a6;background:#30261a;color:#ffd280}
+.fw-picks input{margin:0;accent-color:var(--gold);width:16px;height:16px;flex:none}
+.fw-note:not([hidden]){display:block;color:#9cdcfc;margin:8px 0}
+.fw-error{color:#ffb994;font-weight:600}
+.fw-read{margin:14px 0;color:#94deff}
+.fw-read summary{cursor:pointer;font-weight:600}
+.fw-guide{color:var(--paper)}
+.fw-guide .log p,.fw-guide .domain-card p{font-size:1rem;margin:6px 0}
+.domain-card{background:#14283b;border-left:3px solid #81d4ff;border-radius:4px;padding:13px 16px}
+.domain-card strong{color:#9de2ff}
+.domain-list{margin:12px 0}
+.domain-list>div{padding:10px 0;border-bottom:1px solid var(--edge)}
+.domain-list strong,.domain-list small{display:block}
+.domain-list small{color:var(--muted);margin:4px 0}
+.skill-meter{display:flex;align-items:center;gap:16px;color:var(--gold);font:500 .8rem var(--mono)}
+.skill-meter progress{width:auto;flex:1;min-width:0}
+.fw-line{width:100%;justify-content:start;text-align:left;color:#9de0ff;background:#142437;border:1px solid #82bce538;border-radius:5px;padding:7px 10px;font-weight:600;font-size:.9rem;line-height:1.23;margin-bottom:15px}
+.fw-line:hover{border-color:#82bce5}
+.fw-line svg:last-child{margin-left:auto;transform:rotate(180deg)}
+.station:has(.fw-line) .progress{margin-bottom:13px}
+.markers{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+@media(max-width:420px){.fw-picks:not([hidden]){grid-template-columns:1fr}.fw-line{font-size:.85rem}}
+.fw-note-inline{border-left:3px solid #7cd9ff;background:#112438;color:#d5e6f2;padding:12px 14px;font-size:1rem;line-height:1.4;margin:12px 0;border-radius:0 6px 6px 0}
+.fw-note-inline b{display:block;color:#92ddff;margin:0 0 4px}
+#dialog:has(.fw-form) .hint{font-size:.96rem;margin:9px 0}
+#dialog:has(.fw-form) .field{min-width:0;margin:10px 0}
+.fw-form>div{min-width:0}
+.fw-form .fw-method .field{margin-top:10px}
+@media(min-width:760px){
+ #dialog:has(.fw-form){width:min(780px,94vw)}
+ .start-pair,.fw-form{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 22px}
+ .fw-form{margin:6px 0;padding-top:8px;border-top:1px solid var(--edge)}
+ .fw-form>.hint,.fw-form>.fw-error{grid-column:1/-1}
+ .fw-form>.fw-security:empty{display:none}
+ .fw-picks label{font-size:.88rem}
+}
+@media(max-width:759px){
+ #dialog:has(.fw-form) .primary{position:sticky;bottom:0;z-index:2;box-shadow:0 -8px 16px #0a1420}
+}
+.fw-picks .mix{grid-column:1/-1;border:0;background:none;color:#bcd3e6;padding:2px 0 5px}
+.fw-picks .mix:has(:checked){background:none}
