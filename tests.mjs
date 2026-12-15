@@ -23,7 +23,7 @@ assert.equal(Object.values(cases).flat().length,174)
 assert.equal(events.length,20)
 events.forEach((e,i)=>{audio('events-'+i);assert.equal(e.choices.length,3)})
 const clips=readdirSync('assets/audio').filter(f=>f.endsWith('.mp3')).map(f=>f.slice(0,-4))
-assert.equal(clips.length,1136)
+assert.equal(clips.length,1360)
 assert.deepEqual(new Set(clips),new Set(Object.keys(articulation)))
 for(const k of clips){
  const line=articulation[k]
@@ -42,14 +42,14 @@ for(const path of Object.keys(paths))for(const [,,level] of ranks)for(let choice
   assert(++loop<190,'stall on '+path+' '+s.phase)
   assert(role(s));if(s.level>2)assert.equal(role(s),paths[path].at(s.level-1))
   if(s.phase==='assignment'){
-    assert.equal(s.assignment.ids.length,4)
-    for(let i=0;i<4;i++){
+    assert.equal(s.assignment.ids.length,6)
+    for(let i=0;i<6;i++){
       const q=task(s);assert(q.brief&&q.options.length===4)
-      if(s.level===6){assert(q.sources.length);audio(q.id.replace(':','-'))}
+      if(s.level===6&&i<4){assert(q.sources.length);audio(q.id.replace(':','-'))}
       const pos=()=>s.assignment.orders[i]
       assessTask(s,pos().indexOf(2));advanceTask(s);assert.equal(task(s).id,q.id)
       assessTask(s,pos().indexOf(0));const done=advanceTask(s)
-      if(i===3){assert.equal(done.misses,4);afterAssignment(s,done.misses)}
+      if(i===5){assert.equal(done.misses,6);afterAssignment(s,done.misses)}
     }
     continue
   }
@@ -85,7 +85,7 @@ for(const path of Object.keys(paths))for(const [,,level] of ranks)for(let choice
   for(const k of ['energy','trust','network','skill'])assert(s[k]>=0&&s[k]<=100)
  }
  assert.equal(s.earned.length,7-level)
- assert.equal(s.practised.length,(7-level)*12)
+ assert.equal(s.practised.length,(7-level)*18)
  assert.equal(s.practised.filter(id=>id.startsWith('cloud:')).length,technical(path)?6:0)
  assert.equal(s.practised.filter(id=>id.startsWith('law:')).length,technical(path)?6:12)
  if(level===1)assert.equal(seen.size,20)
@@ -165,4 +165,92 @@ assert(recallPick(recall,second,second.order.indexOf(0)).cleared)
 assert.equal(recall.retained,1)
 assert.equal(recall.recall.length,3)
 assert.deepEqual(parseSave(JSON.stringify(recall)),recall)
-console.log('PASS · '+pathsTested+' career runs, '+steps+' challenges with retry, 20 life events, 6 practical checks, transfers, holds, stats and 1136 voiced clips with facial timing, 8 portraits, spaced recall, 896 exam items, mentoring limits, daily pacing and authenticated save files')
+console.log('PASS · '+pathsTested+' career runs, '+steps+' challenges with retry, 20 life events, 6 practical checks, transfers, holds, stats and 1360 voiced clips with facial timing, 8 portraits, spaced recall, 1120 exam items, mentoring limits, daily pacing and authenticated save files')
+import {standards,methods,topicsForShift,caseDomain,studyDomain,resolve,baseline,boardDue,activeStandards,activeMethod,skillNames} from './frameworks.js'
+import {assignment} from './season.js'
+import {documents} from './office.js'
+import {createDocument} from './documents.js'
+const domainOK=d=>Number.isInteger(d)&&d>=1&&d<=8
+for(const [name,arr] of Object.entries(cases))arr.forEach((_,i)=>assert(domainOK(caseDomain(name+'-'+i))))
+for(let n=1;n<=6;n++)assert(domainOK(caseDomain('lab-'+n)))
+for(const [key,arr] of Object.entries(research))arr.forEach((_,i)=>assert(domainOK(caseDomain(key+':'+i))))
+for(const q of Object.values(banks).flat())assert(domainOK(studyDomain(q)),q.id)
+function finish(s,miss=[]){
+ for(let i=0;i<20;i++)examPick(s,s.exam.orders[i].indexOf(miss.includes(i)?1:0))
+}
+const competencies=new Set()
+for(const standard of standards)for(const method of methods){
+ let s=fresh('arch',1)
+ s.frameworks={...baseline(),standards:[standard],method}
+ const allowed=new Set([standard,'sabsa',method,'ai','pqc'])
+ for(let l=1;l<=6;l++)for(let k=0;k<3;k++){
+  s.level=l;s.step=k
+  assignment(s)
+  const actual=s.assignment.ids.slice(4).map(id=>id.split('-')[1])
+  assert.deepEqual(actual,topicsForShift(s));assert(actual.every(t=>allowed.has(t)))
+ }
+ s.phase='case';s.step=0;s.assignment=null
+ const locked=structuredClone(s.frameworks)
+ transfer(s,'enterprise')
+ s=parseSave(JSON.stringify(s))
+ assert.deepEqual(s.frameworks,locked)
+ examSet(s,'applied')
+ assert(s.exam.ids.every(id=>allowed.has(id.split('-')[1])))
+ assert.deepEqual(s.exam.focus,[standard,method,'ai','pqc'])
+ finish(s,[0,1,2,3,4])
+ assert.equal(Object.keys(s.skillsEarned).length,0)
+ examSet(s,'applied');finish(s,[0,8,9,14])
+ assert.deepEqual(Object.keys(s.skillsEarned),[method,'pqc'])
+ examSet(s,'applied');finish(s)
+ s=parseSave(JSON.stringify(s))
+ assert.equal(Object.keys(s.skillsEarned).length,4)
+ for(const code of Object.keys(s.skillsEarned))competencies.add(code)
+ const other=standards.find(t=>!allowed.has(t))
+ assert.throws(()=>examSet(s,'applied',other))
+}
+const mixed=fresh('design',5)
+mixed.frameworks.standards=['ism','aims']
+examSet(mixed,'applied','aims');assert.equal(mixed.exam.focus[0],'aims')
+assert(mixed.exam.ids.every(id=>['aims','sabsa','ai','pqc'].includes(id.split('-')[1])))
+const cissp=fresh('soc',4)
+for(let j=0;j<12;j++){
+ examSet(cissp,'cissp')
+ const qs=cissp.exam.ids.map(id=>banks.cissp.find(q=>q.id===id))
+ assert.equal(new Set(qs.map(studyDomain)).size,8)
+ assert.deepEqual([1,2,3].map(t=>qs.filter(q=>q.tier===t).length),[5,9,6])
+ finish(cissp)
+}
+for(const k of Object.keys(cissp.skillsEarned))competencies.add(k)
+assert.equal(Object.keys(cissp.skillsEarned).length,8)
+assert.deepEqual(competencies,new Set(Object.keys(skillNames)))
+assert.equal(documents(cissp).filter(r=>r.kind==='competency').length,8)
+for(const k of competencies){
+ const pdf=await createDocument('competency',{name:'Operator',title:skillNames[k]+' competency certificate'})
+ assert(pdf.length>2000)
+}
+const live=fresh('soc',4)
+live.frameworks=resolve({...baseline(),policy:'random',delivery:'random'})
+assert.deepEqual(resolve(live.frameworks,live.frameworks),live.frameworks)
+live.phase='review';live.network=90;live.skill=95;live.trust=98;live.friends={peer:10,sponsor:10,mentor:10}
+const locked=structuredClone(live.frameworks)
+promote(live);assert.equal(live.level,5);assert.deepEqual(live.frameworks,locked)
+const migrated=fresh('soc',3)
+assignment(migrated);migrated.assignment.ids.length=4;migrated.assignment.orders.length=4
+migrated.assignment.pos=3
+examSet(migrated,'cism');examPick(migrated,0)
+delete migrated.frameworks;delete migrated.domainEvidence;delete migrated.skillsEarned
+const loaded=parseSave(JSON.stringify(migrated))
+assert(loaded.needsFrameworks);assert.deepEqual(loaded.exam,migrated.exam);assert.deepEqual(loaded.assignment,migrated.assignment)
+assessTask(loaded,loaded.assignment.orders[3].indexOf(0));assert(advanceTask(loaded))
+const pending=fresh('audit',4)
+pending.frameworks=resolve({...baseline(),policy:'board',delivery:'board'})
+assert.equal(boardDue(pending),false);assert.equal(activeStandards(pending.frameworks).length,0)
+assert.equal(activeMethod(pending.frameworks),'sabsa')
+assert.throws(()=>examSet(pending,'applied'))
+pending.level=5;assert(boardDue(pending))
+for(const invalid of [{standards:['nope']},{standards:[]},{standards:['csf','csf']},{method:'bogus'},{delivery:'fake'}]){
+ assert.throws(()=>parseSave(JSON.stringify({...pending,frameworks:{...baseline(),...invalid}})))
+}
+const lockedArchive=await seal(cissp,pass)
+assert.deepEqual(await openBackup(lockedArchive,pass),cissp)
+console.log('PASS · 24 locked framework pairs, mixed choices, random promotion, transfer, leadership, legacy saves, 8 CISSP domains, 20 competency PDFs')

@@ -1,3 +1,14 @@
+import {banks} from './exambank.js'
+import {standards,methods,focusSlots} from './frameworks.js'
+import {research} from './research.js'
+const byId=new Map(Object.values(banks).flat().map(q=>[q.id,q]))
+const ordered=(keys,orders)=>Array.isArray(keys)&&Array.isArray(orders)&&keys.length===orders.length&&orders.every(a=>Array.isArray(a)&&a.length===4&&a.every(i=>Number.isInteger(i)&&i>=0&&i<4)&&new Set(a).size===4)
+function validExam(e,finished){
+ if(!e||!Object.hasOwn(banks,e.key)||!ordered(e.ids,e.orders)||e.ids.length!==20||new Set(e.ids).size!==20||!e.ids.every(id=>byId.has(id)&&id.startsWith(e.key+'-'))||!Array.isArray(e.picks)||!e.picks.every(i=>range(i,4))||(finished?e.picks.length!==20:e.picks.length>=20))return false
+ if(e.key!=='applied')return true
+ if(!Array.isArray(e.focus)||e.focus.length!==4||!standards.includes(e.focus[0])||!methods.includes(e.focus[1])||e.focus[2]!=='ai'||e.focus[3]!=='pqc')return false
+ return focusSlots({method:e.focus[1]},e.focus[0]).every((topic,i)=>byId.get(e.ids[i]).topic===topic)
+}
 import {validateReview} from './learning.js'
 // Keep user state local. Archives use a fixed binary header, salt, IV and an authenticated ciphertext.
 import {paths} from './game.js'
@@ -18,6 +29,7 @@ export function parseSave(raw){
   return v
  })
  if(s?.version!==1||!Object.hasOwn(paths,s.path)||!range(s.level-1,6)||!range(s.step,4)||!range(s.week,1000000)||!Array.isArray(s.history)||!Array.isArray(s.order)||!['case','review','rest','won','event','assignment'].includes(s.phase))throw Error('Campaign')
+ if(s.frameworks===undefined)s.needsFrameworks=true
  enrich(s);validateReview(s);s.awards??=[]
  for(const k of ['skill','energy','trust','network','plans','clean','turn','retries','attempts'])if(!range(s[k],1000000))throw Error('Invalid score')
  for(const k of ['travel','talk','freeze'])if(s.holds[k]!==undefined&&!range(s.holds[k],1000000))throw Error('Invalid date')
@@ -25,13 +37,17 @@ export function parseSave(raw){
  if(!['self','daily'].includes(s.profile.pace)||['name','company','team'].some(k=>typeof s.profile[k]!=='string'||s.profile[k].length>42))throw Error('Invalid alias')
  for(const k of ['peer','mentor','sponsor'])if(!range(s.friends[k],11))throw Error('Invalid network')
  for(const r of Object.values(s.mentoring))if(!Array.isArray(r)||r.length>3||!r.every(n=>range(n,60)))throw Error('Mentoring')
- if(Object.keys(s.certificates).some(k=>!['cism','cissp','cisp','sabsa'].includes(k))||Object.keys(s.memberships).some(k=>!['leaders','practitioners','designers'].includes(k)))throw Error('Invalid track')
+ if(Object.keys(s.certificates).some(k=>!Object.hasOwn(banks,k))||Object.keys(s.memberships).some(k=>!['leaders','practitioners','designers'].includes(k)))throw Error('Invalid track')
  if(!s.history.every(e=>e&&typeof e.what==='string'&&Object.hasOwn(paths,e.path)))throw Error('Invalid history')
  if(s.phase==='event'&&!range(s.event,20))throw Error('Invalid event')
- if(s.phase==='assignment'&&(!s.assignment||!range(s.assignment.pos,4)||s.assignment.ids?.length!==4))throw Error('Invalid assignment')
+ if(s.phase==='assignment'){
+   const a=s.assignment
+   if(!a||!ordered(a.ids,a.orders)||![4,6].includes(a.ids.length)||!range(a.pos,a.ids.length)||!a.ids.every(id=>byId.has(id)||typeof id==='string'&&/^(law|cloud):[0-9]{1,2}$/.test(id)&&research[id.split(':')[0]][id.split(':')[1]])||a.result&&!range(a.result.chosen,4))throw Error('Invalid assignment')
+ }
+ if(Object.values(s.skillsEarned).some(r=>!Object.hasOwn(paths,r.path))||s.domainEvidence.some(id=>!byId.has(id)))throw Error('Invalid competency')
  if(!['awards','records','history','practised','earned','examRecords'].every(k=>Array.isArray(s[k])))throw Error('Invalid log')
  if(!s.order.every(i=>range(i,3)))throw Error('Invalid response')
- if(s.exam&&(!range(s.exam.picks?.length,20)||s.exam?.ids?.length!==20))throw Error('Invalid exam')
+ if((s.exam&&(!validExam(s.exam,false)||s.exam.key==='applied'&&(!s.frameworks.standards.includes(s.exam.focus[0])||s.frameworks.method!==s.exam.focus[1])))||s.examRecords.some(e=>!validExam(e,true)))throw Error('Invalid exam')
  return s
 }
 async function key(password,salt){

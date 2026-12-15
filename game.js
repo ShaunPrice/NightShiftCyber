@@ -170,7 +170,7 @@ export function proceed(s){
  assignment(s)
 }
 export function afterAssignment(s,misses){
- apply(s,{weeks:1,skill:misses?1:3,energy:-2},'Completed shift assignment',misses?misses+' corrections made':'All four decisions correct first time')
+ apply(s,{weeks:1,skill:misses?1:3,energy:-2},'Completed shift assignment',misses?misses+' corrections made':'All decisions correct first time')
  const id=sequence[s.turn++%sequence.length]
  s.event=events.findIndex(e=>e.id===id)
  s.phase='event'

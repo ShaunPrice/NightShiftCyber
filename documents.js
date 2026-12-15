@@ -4,6 +4,7 @@ import {PDFDocument, StandardFonts, rgb} from 'pdf-lib'
 import fontkit from '@pdf-lib/fontkit'
 
 const records = {
+  competency:['Competency', 'CP', 'Competency certificate'],
   resume:    ['Career résumé',       'CV',  'Career history'],
   promotion: ['Promotion notice',    'PN',  'New appointment'],
   exam:      ['Practice assessment', 'EX',  'Assessment completed'],

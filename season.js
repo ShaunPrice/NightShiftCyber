@@ -1,3 +1,4 @@
+import {initFrameworks,studyDomain,topicsForShift,studyTopics,focusSlots,recordSkills,sources} from './frameworks.js'
 import {banks} from './exambank.js'
 import {research} from './research.js'
 
@@ -10,7 +11,7 @@ export const firms={
  vendor:['Vendor consulting','Product implementation and customer success.','Solutions associate','Solutions consultant','Principal consultant','Head of professional services']
 }
 export const additional={...firms,mssp:['MSSP','Defend multiple clients at a managed security provider.','Managed SOC analyst','Service lead','Client security director','Head of managed security']}
-export const credentials={cism:'Security management',cissp:'Security professional',cisp:'Information security practice',sabsa:'Business-driven architecture'}
+export const credentials={cism:'Security management',cissp:'Security professional',cisp:'Information security practice',sabsa:'Business-driven architecture',applied:'Standards, architecture, AI and quantum'}
 export const associations={
  leaders:['Security leaders forum','Sponsor roundtables and board briefings.','sponsor'],
  practitioners:['Defenders guild','Incident simulation and peer exchange.','peer'],
@@ -32,6 +33,7 @@ export const stamp=s=>route(s)+'-'+s.level
 export const shiftKey=s=>stamp(s)+'-'+s.step
 export function enrich(s){
  if(!s)return s
+ initFrameworks(s)
  s.profile??={name:'Operator',team:'Night crew',company:'The mutual',pace:'self'}
  s.awards??=[];s.mentoring??={};s.certificates??={};s.memberships??={};s.friends??={peer:0,mentor:0,sponsor:0}
  s.examRecords??=[];s.tracks??={};s.records??=[];s.interviews??={};s.meetings??={};s.shifts??={};s.practised??=[];s.earned??=[];s.decisions??={}
@@ -49,10 +51,24 @@ function item(id){
  questions??=new Map(pool().map(q=>[q.id,q]))
  return questions.get(id)
 }
-export function examSet(s,k){
+export function examSet(s,k,focus=s.frameworks.standards[0]){
+ if(k==='applied'&&(s.needsFrameworks||s.frameworks.policy==='board'||s.frameworks.delivery==='board'))throw Error('Framework choice pending')
+ if(!s.frameworks.standards.includes(focus))throw Error('Select an active standard')
+ const f=s.frameworks
  const deck=banks[k],previous=new Set(s.examRecords.filter(a=>a.key===k).slice(0,2).flatMap(a=>a.ids))
  const ids=[],groups=new Set()
- for(const tier of [1,2,3]){
+ // Keep the tier mix while covering all eight CISSP domains. The fractional
+ // 13% slots rotate so no one tied domain always loses its third question.
+ if(k==='applied'||k==='cissp'){
+  const fewer=shuffle([3,4,5,7])[0]
+  const slots=k==='applied'?focusSlots(f,focus):shuffle([1,2,3,4,5,6,7,8].flatMap(d=>Array([2,6,8,fewer].includes(d)?2:3).fill(d)))
+  const tiers=k==='applied'?[1,2,2,3,2,1,3,2,2,3,1,2,3,2,2,1,1,2,3,3]:shuffle([1,1,1,1,1,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3])
+  slots.forEach((slot,i)=>{
+   const candidates=deck.filter(q=>q.tier===tiers[i]&&(k==='applied'?q.topic:studyDomain(q))===slot&&!groups.has(q.id.slice(0,q.id.lastIndexOf('-'))))
+   const q=shuffle(candidates).sort((a,b)=>Number(previous.has(a.id))-Number(previous.has(b.id)))[0]
+   ids.push(q.id);groups.add(q.id.slice(0,q.id.lastIndexOf('-')))
+  })
+ }else for(const tier of [1,2,3]){
   const options=shuffle(deck.filter(q=>q.tier===tier)).sort((a,b)=>Number(previous.has(a.id))-Number(previous.has(b.id)))
   const n=[0,5,9,6][tier]
   let taken=0
@@ -64,7 +80,7 @@ export function examSet(s,k){
   }
  }
  if(ids.length!==20)throw Error('Incomplete bank')
- s.exam={key:k,ids,orders:ids.map(()=>shuffle([0,1,2,3])),picks:[]}
+ s.exam={key:k,ids,...(k==='applied'?{focus:studyTopics(f,focus)}:{}),orders:ids.map(()=>shuffle([0,1,2,3])),picks:[]}
 }
 export function examQuestion(s){
  const e=s.exam
@@ -78,6 +94,7 @@ export function examPick(s,i){
  const result={...e,score,week:s.week,issued:Date.now()}
  s.examRecords.unshift(result);s.examRecords.length=Math.min(24,s.examRecords.length)
  if(score>=16&&!s.certificates[e.key])s.certificates[e.key]={score,week:s.week,issued:result.issued}
+ recordSkills(s,result,banks[e.key])
  s.exam=null
  return result
 }
@@ -108,6 +125,14 @@ export function assignment(s){
    ids.push(choices[0].id)
   }
  }
+ // Keep the legal and cloud research intact. Add a pair of workplace
+ // questions to every shift. Freeze the draw until the assignment ends.
+ const tier=s.level<3?1:s.level<5?2:3
+ for(const topic of topicsForShift(s)){
+  const candidates=shuffle(banks.applied.filter(q=>q.topic===topic&&q.tier===tier&&!ids.includes(q.id)))
+  const next=candidates.sort((a,b)=>Number(s.practised.includes(a.id))-Number(s.practised.includes(b.id)))[0]
+  ids.push(next.id)
+ }
  s.assignment={ids,pos:0,orders:ids.map(()=>shuffle([0,1,2,3])),misses:0}
  s.phase='assignment'
 }
@@ -115,7 +140,7 @@ export function task(s){
  const a=s.assignment,id=a.ids[a.pos], [k,i]=id.split(':')
  if(k==='law'||k==='cloud')return {...research[k][i],id,tag:k==='law'?'Australian law':'Cloud architecture'}
  const q=item(id)
- return {id,tag:'Applied practice',title:q.domain,brief:q.q,options:q.choices.map((v,i)=>[v,q.why]),evidence:'',topic:k.split('-')[0].toUpperCase()}
+ return {id,cissp:studyDomain(q),subject:q.topic,sources:q.topic?[sources[q.topic]]:undefined,tag:q.topic?'Applied defence':'Applied practice',title:q.domain,brief:q.q,options:q.choices.map((v,i)=>[v,q.why]),evidence:'',topic:k.split('-')[0].toUpperCase()}
 }
 export function assessTask(s,position){
  const a=s.assignment, c=task(s), chosen=a.orders[a.pos][position]
@@ -128,7 +153,7 @@ export function advanceTask(s){
  if(!a.result)return
  if(a.result.chosen!==0){a.orders[a.pos]=shuffle([0,1,2,3]);a.result=null;return}
  s.practised.push(a.ids[a.pos]);a.pos++;a.result=null
- if(a.pos<4)return
+ if(a.pos<a.ids.length)return
  const misses=a.misses;s.assignment=null
  return {misses}
 }

@@ -1,3 +1,5 @@
+import {subjects} from './applied.js'
+import {skillNames,skillSummary,skillProgress,domains,domainLabel,studyDomain,weights,methodName,sources,skillTests,activeStandards,activeMethod,describe,further} from './frameworks.js'
 import {flag,round,recallPick,due} from './learning.js'
 import {credentials,associations,gatherings,contacts,meet,eventLock,examSet,examQuestion,examPick,reviewExam,shortlist,days} from './season.js'
 import {banks,bankSources} from './exambank.js'
@@ -6,11 +8,13 @@ import {createDocument} from './documents.js'
 import {suggest,topics,askOnce} from './mentor.js'
 
 export const clean=t=>String(t??'').normalize('NFC').replace(/[<>\x00-\x1f\x7f\u202A-\u202E\u2066-\u2069]/gu,'').trim().slice(0,42)
-const nice=key=>key.toUpperCase()
+const waiting=s=>s.needsFrameworks||s.frameworks.policy==='board'||s.frameworks.delivery==='board'
+const nice=key=>key==='applied'?'Applied defence':key.toUpperCase()
 const when=t=>new Date(t).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'})
 export function documents(s){
  const out=[{kind:'resume',title:'Current résumé',summary:role(s)+' • '+paths[s.path][0],issued:Date.now()}]
  for(const [key,r] of Object.entries(s.certificates))out.push({...r,kind:'exam',title:nice(key)+' practice certificate',summary:'Practice assessment • '+r.score+' of 20 correct'})
+ for(const [k,r] of Object.entries(s.skillsEarned))out.push({...r,kind:'competency',code:k,title:skillNames[k]+' competency certificate',summary:skillSummary(k),role:role(r)})
  for(const r of s.records)out.push({...r,title:r.kind==='level'?'Level '+r.level+' • '+levels[r.level-1]:'Promotion to '+r.role,summary:paths[r.path][0]+' • '+r.role})
  return out
 }
@@ -23,11 +27,11 @@ export function recordAwards(s){
 export function docData(s,r){
  const log=s.history.filter(e=>/^(Promoted|Transferred|Career complete|Joined |Completed shift|Formal training|Present a talk)/.test(e.what))
  const achievements=[...s.awards.map(a=>a.title),...s.records.filter(e=>e.kind==='level').map(e=>'Level '+e.level+' completed • '+paths[e.path][0])]
- const serial='NS-'+(r.week||s.week)+'-'+(r.issued||s.started).toString(36).toUpperCase()
+ const serial='NS-'+(r.code?r.code+'-':'')+(r.week||s.week)+'-'+(r.issued||s.started).toString(36).toUpperCase()
  return {...s.profile,week:r.week||s.week,level:r.level||s.level,role:r.role||role(s),path:paths[r.path||s.path][0],title:r.title,summary:r.kind==='resume'?role(s)+' on the '+paths[s.path][0]+' path. Completed '+s.earned.length+' levels and '+s.practised.length+' assignment questions in a fictional workplace.':r.summary,issued:when(r.issued),serial,achievements,
- skills:['People and communication','Incident process','Technology decisions','Practical response'].map((t,i)=>[t,s.history.filter(e=>e.what.startsWith('Passed · ')&&e.field===i).length]).filter(([,n])=>n).map(([t,n])=>t+' • '+n+' passed'),
+ skills:[describe(s.frameworks),...['People and communication','Incident process','Technology decisions','Practical response'].map((t,i)=>[t,s.history.filter(e=>e.what.startsWith('Passed · ')&&e.field===i).length]).filter(([,n])=>n).map(([t,n])=>t+' • '+n+' passed')],
  memberships:Object.keys(s.memberships).map(k=>associations[k][0]),
- certifications:Object.keys(s.certificates).map(k=>nice(k)+' • practice exam '+s.certificates[k].score+'/20'),
+ certifications:[...Object.keys(s.certificates).map(k=>nice(k)+' • practice exam '+s.certificates[k].score+'/20'),...Object.keys(s.skillsEarned).map(k=>skillNames[k]+' • simulation competency')],
  experience:[{week:s.week,title:role(s),detail:'Current role • '+paths[s.path][0]},...log.slice(0,24).map(e=>({week:e.week,title:e.what,detail:e.notes||paths[e.path][0]}))]}
 }
 export function officeUI(ui){
@@ -51,7 +55,7 @@ export function officeUI(ui){
   const {q,result}=card
   const title='Recall  /  '+(cursor+1)+' of '+cards.length
   if(!result){
-   modal(title,interview(q.id,q.title)+'<p class="examq">'+h(q.brief)+'</p>'+(q.evidence?hint(h(q.evidence)):'')+
+   modal(title,interview(q.id,q.title+' · CISSP D'+studyDomain(q))+'<p class="examq">'+h(q.brief)+'</p>'+(q.evidence?hint(h(q.evidence)):'')+
     '<div class="responses">'+card.order.map((j,i)=>btn('recallpick:'+i,'<kbd>'+String.fromCharCode(65+i)+'</kbd>'+h(q.options[j][0]),'response')).join('')+'</div>'+
     hint('Try from memory. This round won’t affect scores or promotions.'))
    speakDialog(q.id)
@@ -64,28 +68,55 @@ export function officeUI(ui){
     CTA('recallnext',cursor+1===cards.length?'See progress':'Next question'))
   }
  }
+ function domainReport(s){
+   const totals=skillProgress(s,banks.cissp)
+   const recent=s.examRecords.find(r=>r.key==='cissp')
+   const rows=recent?reviewExam(recent):[]
+   return '<div class="domain-list">'+domains.map((title,i)=>{
+    const items=rows.filter(({q})=>studyDomain(q)===i+1),right=items.filter(a=>a.chosen===0).length
+    return '<div><strong>D'+(i+1)+' · '+title+'</strong><small>'+weights[i]+'% of exam outline'+(items.length?' · Last sitting '+right+'/'+items.length:'')+'</small><div class="skill-meter"><progress max="5" value="'+Math.min(5,totals[i])+'"></progress><b>'+(totals[i]>=5?'Earned':totals[i]+' / 5')+'</b></div></div>'
+   }).join('')+'</div>'
+ }
+ function resultSummary(e){
+   if(e.key==='applied')return '<div class="domain-list">'+e.focus.map((v,i)=>'<div><strong>'+(i===1?methodName(v):subjects[v])+' · '+e.picks.slice(skillTests[i][0],skillTests[i][1]).filter(n=>n===0).length+'/'+(skillTests[i][1]-skillTests[i][0])+'</strong></div>').join('')+'</div>'
+   const rows=reviewExam(e)
+   return '<div class="domain-list">'+domains.map((title,i)=>{
+    const items=rows.filter(({q})=>studyDomain(q)===i+1)
+    return items.length?'<div><strong>D'+(i+1)+' · '+title+' · '+items.filter(a=>a.chosen===0).length+'/'+items.length+'</strong></div>':''
+   }).join('')+'</div>'
+ }
  function view(t){
   const s=get()
   if(!s)return false
   const fit=shortlist(s)
-  if(t==='recall'){recallScreen(s)}else if(t==='profile'){
+  if(t==='competencies'){
+   const count=Object.keys(s.skillsEarned).length
+   modal('CISSP & competencies',nav()+label(count+' competencies earned')+
+    (count?entry('records','Download certificates','Open Documents for your simulation PDFs'):'')+
+    '<h3>CISSP domain progress</h3>'+hint('Answer five distinct questions correctly in each domain across passed CISSP sittings to earn that domain’s certificate. Progress counts distinct correct answers from this release. Percentages show the published outline. Short practice exams approximate the weighting.')+
+    domainReport(s)+links([bankSources.cissp[0]])+entry('study:cissp','CISSP practice','Every new sitting covers all eight domains.')+
+    '<h3>Applied defence</h3>'+hint('Pass with 16/20 overall. Earn certificates for each area where you meet the target below.')+
+    '<div class="domain-list">'+[...activeStandards(s.frameworks),activeMethod(s.frameworks),'ai','pqc'].map(k=>'<div><strong>'+skillNames[k]+'</strong><small>'+(s.skillsEarned[k]?'Earned · '+when(s.skillsEarned[k].issued):['ai','pqc'].includes(k)?'Target · 5 of 6':'Target · 4 of 4')+'</small></div>').join('')+'</div>'+
+    entry('study:applied','Applied defence exam',waiting(s)?'Available after the board decision':'Assess your chosen approach.',waiting(s))+entry('frameworks','Standards & architecture',describe(s.frameworks)))
+  }else if(t==='recall'){recallScreen(s)}else if(t==='profile'){
    modal('Player profile',nav()+label('Week '+s.week+' · '+days(s)+' days played')+hint('Use invented details. Saved only in this browser and printed on your simulation documents.')+profileForm(s.profile)+hint('Daily play opens the next shift at local midnight. Change pace any time. A full campaign has 18 shifts.')+CTA('saveprofile','Save profile')+back('records','View current résumé'))
   }else if(t==='academy'){
-   modal('Qualifications',nav()+label('Practice exams')+hint('20 questions per sitting. Pass with 16 correct. Each exam mixes three difficulty tiers and saves after each answer. These are game awards only.')+
+   modal('Qualifications',nav()+entry('competencies','CISSP & competencies',Object.keys(s.skillsEarned).length+' earned · View eight domains and assessment targets')+label('Practice exams')+hint('20 questions per sitting. Pass with 16 correct. Each exam mixes three difficulty tiers and saves after each answer. These are game awards only.')+
     (s.recall.length||s.retained?entry('recall','Recall practice · '+s.retained+' cleared',due(s).length?due(s).length+' ready to revisit in rounds of up to three.':s.recall.length?'More questions will return as you finish assignments.':'You’ve cleared all your missed questions.',!due(s).length):'')+
     (s.exam?entry('exam','Resume '+nice(s.exam.key),s.exam.picks.length+' of 20 complete'):'')+
-    Object.entries(credentials).map(([k,v])=>entry('study:'+k,nice(k)+' · '+v,banks[k].length+' questions'+(s.certificates[k]?' · Passed '+s.certificates[k].score+'/20':k===fit.cert?' · Aligned with your path':''))).join('')+
+    Object.entries(credentials).map(([k,v])=>entry('study:'+k,nice(k)+' · '+v,k==='applied'&&waiting(s)?'Available after the board decision':(k==='applied'?'Your chosen approach':banks[k].length+' questions')+(s.certificates[k]?' · Passed '+s.certificates[k].score+'/20':k===fit.cert?' · Aligned with your path':''),k==='applied'&&waiting(s))).join('')+
     hint('CISP is an independent generalist practice track. CISSP has a separate syllabus. The level 3 vacancy requires '+nice(fit.cert)+'. Other panels also weigh experience and relationships.')+(s.examRecords.length?entry('examresult','Last result','Review your answers and explanations'):''))
   }else if(t==='study'){
    modal(nice(subject)+' practice',label(credentials[subject])+hint('Five foundation questions, nine applied decisions and six advanced judgements. Choose the best answer. Your first selection is final. Feedback follows the exam.')+
-    '<div class="source-list">'+links(bankSources[subject])+'</div>'+
+    (subject==='applied'?'<label class="field">Standard to assess<select id="exam-focus">'+s.frameworks.standards.map(k=>'<option value="'+k+'">'+subjects[k]+'</option>').join('')+'</select></label>'+hint('Four questions each on your selected standard and '+methodName(s.frameworks.method)+'. Six each on AI and quantum. Pass overall and score 4/4 on a framework or at least 5/6 on an emerging topic for the matching competency certificate.'):subject==='cissp'?hint('All eight CISSP domains are represented. A 20-item exercise approximates the published weights.'): '')+
+    '<details class="fw-read"><summary>Study references</summary><div class="source-list">'+links(subject==='applied'?[...new Set([...activeStandards(s.frameworks),'sabsa',activeMethod(s.frameworks),'ai','pqc'])].map(k=>sources[k]).concat(further):[...bankSources[subject].filter(([,u])=>!u.includes('nist.gov')), ...activeStandards(s.frameworks).map(k=>sources[k])])+'</div></details>'+
     (s.exam?CTA('exam','Resume '+nice(s.exam.key))+btn('discard','Abandon current attempt','textbtn'):CTA('beginexam',s.certificates[subject]?'Take a fresh exam':'Begin exam'))+back('academy','All qualifications'))
   }else if(t==='discard'){
    modal('End this attempt?',hint('This clears the unfinished exam. Previous passes and career progress are retained.')+CTA('abandon','End attempt')+back('exam','Return to exam'))
   }else if(t==='exam'){
    if(!s.exam){show('academy');return true}
    const e=s.exam,q=examQuestion(s),i=e.picks.length
-   modal(nice(e.key)+'  /  '+(i+1)+' of 20','<progress aria-label="Questions answered" value="'+i+'" max="20"></progress>'+interview(q.id,'Tier '+q.tier+' · '+q.domain)+'<p class="examq">'+h(q.q)+'</p>'+
+   modal(nice(e.key)+'  /  '+(i+1)+' of 20','<progress aria-label="Questions answered" value="'+i+'" max="20"></progress>'+interview(q.id,'Tier '+q.tier+' · '+(e.key==='cissp'?domainLabel(studyDomain(q)):q.domain+' · CISSP D'+studyDomain(q)))+'<p class="examq">'+h(q.q)+'</p>'+
     '<div class="responses">'+e.orders[i].map((k,n)=>btn('exampick:'+n,'<kbd>'+String.fromCharCode(65+n)+'</kbd>'+h(q.choices[k]),'response')).join('')+'</div>'+back('academy','Save and leave exam'))
    speakDialog(q.id)
   }else if(t==='examresult'){
@@ -96,7 +127,7 @@ export function officeUI(ui){
    const feedback=(improvement>0?'Up '+improvement+' since your previous attempt. ':'')+
     (missed?missed+' to revisit. Try a short recall round when you’re ready.':'All twenty correct. You covered every difficulty tier.')
    modal(nice(e.key)+'  /  '+e.score+' of 20',label(e.score>=16?'Practice exam passed':'More study needed')+hint(feedback)+(missed&&due(s).length?back('recall','Start recall practice'):'')+(e.score>=16?entry('records','Get your certificate','Download a simulation PDF'):entry('study:'+e.key,'Study and retry','Read the references or draw a new exam'))+
-   reviewExam(e).map(({q,chosen},i)=>'<div class="log"><span class="mono">'+(i+1)+' · '+(chosen===0?'Correct':'Review')+'</span><strong>'+h(q.q)+'</strong>'+(chosen===0?'':'<p>Your choice · '+h(q.choices[chosen])+'</p>')+'<p class="amber">'+h(q.choices[0])+'</p><p>'+h(q.why)+'</p></div>').join(''))
+   resultSummary(e)+entry('competencies','View competency progress','CISSP domains and applied skills')+reviewExam(e).map(({q,chosen},i)=>'<div class="log"><span class="mono">'+(i+1)+' · '+(chosen===0?'Correct':'Review')+' · CISSP D'+studyDomain(q)+'</span><strong>'+h(q.q)+'</strong>'+(chosen===0?'':'<p>Your choice · '+h(q.choices[chosen])+'</p>')+'<p class="amber">'+h(q.choices[0])+'</p><p>'+h(q.why)+'</p>'+(q.topic?links([sources[q.topic]]):'')+'</div>').join(''))
   }else if(t==='network'){
    modal('Professional network',nav()+label('Relationships')+Object.entries(contacts).map(([k,name])=>'<div class="social"><span>'+name+'</span><progress max="10" value="'+s.friends[k]+'"></progress><b>'+s.friends[k]+'/10</b></div>').join('')+
     hint('Friendship and sponsorship influence the hiring panel. Professional groups strengthen related connections at events.')+'<h3>Events</h3>'+
@@ -136,14 +167,14 @@ export function officeUI(ui){
    if(cards[cursor]?.result){cursor++;show('recall')}
    return true
   }
-  if(['profile','academy','network','records','mentor','exam','examresult','discard'].includes(a)){if(a==='mentor'){pending=[];notice='';mentorText=''}show(a);return true}
+  if(['profile','academy','network','records','competencies','mentor','exam','examresult','discard'].includes(a)){if(a==='mentor'){pending=[];notice='';mentorText=''}show(a);return true}
   if(a==='saveprofile'){
     for(const k of ['name','team','company'])s.profile[k]=clean(el('#profile-'+k).value)||s.profile[k]
     s.profile.pace=el('#pace').value==='daily'?'daily':'self'
     if(s.profile.pace==='self'&&s.phase==='rest')s.phase='case'
     close();render();toast('Profile saved in this browser')
-  }else if(a==='study'){subject=v;show('study')}
-  else if(a==='beginexam'&&!s.exam){examSet(s,subject);save();show('exam')}
+  }else if(a==='study'){if(v==='applied'&&waiting(s))return true;subject=v;show('study')}
+  else if(a==='beginexam'&&!s.exam){examSet(s,subject,el('#exam-focus')?.value);save();show('exam')}
   else if(a==='abandon'){s.exam=null;save();show('academy')}
   else if(a==='exampick'){
    const had=!!s.certificates[s.exam?.key],r=examPick(s,n)

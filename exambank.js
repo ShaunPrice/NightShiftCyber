@@ -1,3 +1,5 @@
+import {applied} from './applied.js'
+import {sources,further} from './frameworks.js'
 // Original practice cases. No official test items, pass scores or endorsement.
 // Related topics supply distractors with the same function and level of detail.
 // Each case supports four distinct tasks: recognise, decide, verify and challenge.
@@ -6,12 +8,13 @@ const controls = ['NIST SP 800-53 Rev. 5 • Security and privacy controls','htt
 const response = ['NIST SP 800-61 Rev. 3 • Incident response','https://csrc.nist.gov/pubs/sp/800/61/r3/final']
 const ai = ['NIST AI Risk Management Framework','https://www.nist.gov/itl/ai-risk-management-framework']
 export const bankSources = {
+ applied:[...Object.values(sources),...further],
  cism:[['ISACA • CISM exam content outline','https://www.isaca.org/credentialing/cism/cism-exam-content-outline'],csf,response,ai],
  cissp:[['ISC2 • CISSP exam outline','https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline'],controls,response,ai],
  cisp:[['NIST • NICE workforce framework','https://www.nist.gov/publications/workforce-framework-cybersecurity-nice-framework'],csf,controls,response,ai],
  sabsa:[['The SABSA Institute • Method and frameworks','https://sabsa.org/home/'],['The SABSA Institute • Certification programme','https://sabsa.org/certification/certification-programme/'],['SABSA • Service architecture case study','https://sabsa.org/sabsa-at-work-a-sabsa-reference-model-for-anything-as-a-service/'],ai]
 }
-export const banks={cism:[],cissp:[],cisp:[],sabsa:[]}
+export const banks={cism:[],cissp:[],cisp:[],sabsa:[],applied}
 const lower=s=>/^[A-Z]{2}/.test(s)?s:s.charAt(0).toLowerCase()+s.slice(1)
 function group(track,code,domain,rows){
  const a=rows.trim().split('\n').map(line=>line.trim().split('|'))

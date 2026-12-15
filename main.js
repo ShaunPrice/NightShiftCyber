@@ -1,3 +1,6 @@
+import {subjects} from './applied.js'
+import {sources,baseline,describe,pendingFrameworks,caseDomain,studyDomain,methodName,activeMethod,activeStandards,guidanceFor} from './frameworks.js'
+import {chooser,selection,syncChooser,reference,boardPrompt} from './framework-ui.js'
 import {getActor} from './people.js'
 import {flag,due} from './learning.js'
 import {parseSave,seal,openBackup} from './storage.js'
@@ -8,7 +11,7 @@ import {topics} from './mentor.js'
 import {speakerMap} from './speakers.js'
 import {TowerControl,Volume2,AudioLines,Settings,Maximize,Minimize,MapPin,Clock3,Monitor,Radar,Route,Network,Users,BookOpen,ShieldCheck,Check,Cpu,X,CircleCheck,FileSearch,BriefcaseBusiness,ShieldHalf,Mic,Headphones,Globe,Server,Boxes,BatteryCharging,CalendarDays,Landmark,LayoutGrid,BadgeCheck,UserRound,RotateCcw,Lock,Activity,GraduationCap,Minus,Plus,TriangleAlert,ListChecks,Layers,Radio,Award,BrainCircuit,BookOpenText,ChartNoAxesCombined,VolumeX,Pause,Play,Eye,EyeOff,History,Save,Briefcase,Info,ChevronLeft,MousePointer2,RefreshCw,SlidersHorizontal} from 'lucide'
 import {options,wake,volume,fx,stopVoice,voice,syncVoice,awaitingGesture} from './sound.js'
-import {paths,levels,fields,ranks,stats,activities,activityBlock,labs,checkLab,role,key,index,current,clip,fresh,effectsText,eventDelta,followUp,activity,assess,decide,proceed,blockers,promote,transferCost,transfer} from './game.js'
+import {apply,paths,levels,fields,ranks,stats,activities,activityBlock,labs,checkLab,role,key,index,current,clip,fresh,effectsText,eventDelta,followUp,activity,assess,decide,proceed,blockers,promote,transferCost,transfer} from './game.js'
 import {createRoom} from './scene.js'
 
 const el=q=>document.querySelector(q), header=el('#top'),main=el('#main'),footer=el('#foot'),dlg=el('#dialog'),root=document.body,roomEl=el('#room')
@@ -16,7 +19,7 @@ const h=t=>String(t??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceA
 const pad=i=>String(i).padStart(2,'0')
 const pathIcons={...Object.fromEntries(Object.keys(firms).map(k=>[k,Landmark])),mssp:TowerControl,soc:Radar,test:ShieldCheck,design:Layers,arch:Boxes,enterprise:Network,audit:FileSearch,ciso:BriefcaseBusiness}
 const statIcons={trust:ShieldCheck,energy:BatteryCharging,network:Users,skill:GraduationCap}
-const reader={cism:0,cissp:4,cisp:2,sabsa:5}
+const reader={applied:0,cism:0,cissp:4,cisp:2,sabsa:5}
 const questionClip=id=>id.includes(':')?id.replace(':','-'):'q-'+id
 function actorFor(file,name=''){
  if(file==='welcome'||file==='pathway')return 0
@@ -73,6 +76,8 @@ function toolbar(){
  tool('sound',options.sound?Volume2:VolumeX,options.sound?'Mute sound':'Enable sound')+
  tool('settings',Settings,'Settings')+(document.fullscreenEnabled?tool('fullscreen',document.fullscreenElement?Minimize:Maximize,'Toggle fullscreen'):'')+'</div>'
 }
+let draft=baseline()
+const awaitingBoard=s=>s&&!sim&&pendingFrameworks(s)
 let group='internal'
 const groups={internal:'In-house',consult:'Consulting',service:'MSSP'}
 const membership=k=>Object.hasOwn(firms,k)?'consult':k==='mssp'?'service':'internal'
@@ -186,14 +191,15 @@ const links=sources=>(sources||[]).filter(([,url])=>/^https:\/\//.test(url)).map
 const office=officeUI({el,h,btn,CTA,entry:(...args)=>entry(...args),modal,show,close,save,render,toast,fx,label,hint,get:()=>sim?null:state,links,interview,speakDialog})
 function projectUI(){
  const s=state,a=s.assignment,q=task(s),res=a.result
- const source=q.sources?'<div class="resource">'+links(q.sources)+'<small>Training only · Sources checked 12 Dec 2026</small></div>':''
- const markers=Array.from({length:4},(_,i)=>'<i class="'+(i<a.pos||i===a.pos&&res?.chosen===0?'solved':i===a.pos?'this':'')+'"></i>').join('')
- const row='<div class="speaker"><span>'+h(q.tag)+' · '+(a.pos+1)+' / 4</span>'+(!res?voiceBtn():'')+'</div><div class="markers" aria-hidden="true">'+markers+'</div>'
+ const source=q.sources?'<div class="resource">'+links(q.sources)+'<small>Training reference</small></div>':''
+ const total=a.ids.length
+ const markers=Array.from({length:total},(_,i)=>'<i class="'+(i<a.pos||i===a.pos&&res?.chosen===0?'solved':i===a.pos?'this':'')+'"></i>').join('')
+ const row='<div class="speaker"><span>'+h(q.tag)+' · '+(a.pos+1)+' / '+total+'</span>'+(!res?voiceBtn():'')+'</div><div class="markers" aria-hidden="true">'+markers+'</div>'
  if(res){
    const good=res.chosen===0
-   const last=good&&a.pos===3,improved=good&&a.retried
-   const note=last?(a.misses?'You worked through all four decisions. Revisit any corrections in Recall.':'Four right on the first try. Next, weigh a workplace decision.'):(improved?'You corrected this decision. Try it from memory in a later shift.':good?'You have cleared '+(a.pos+1)+' of 4 decisions.':'Use the feedback to make another choice. You keep the decisions you’ve cleared.')
-   return row+head(last?'Assignment complete':improved?'Correction made':good?'Correct':'Review the evidence')+'<p class="answer">'+h(q.options[res.chosen][0])+'</p><p class="brief">'+h(q.options[res.chosen][1])+'</p>'+source+(sim?'':hint(note))+CTA('tasknext',good?a.pos===3?'Finish assignment':'Next question':'Retry question')
+   const last=good&&a.pos===total-1,improved=good&&a.retried
+   const note=last?(a.misses?'You worked through all decisions. Revisit any corrections in Recall.':'All correct on the first try. Next, weigh a workplace decision.'):(improved?'You corrected this decision. Try it from memory in a later shift.':good?'You have cleared '+(a.pos+1)+' of '+total+' decisions.':'Use the feedback to make another choice. You keep the decisions you’ve cleared.')
+   return row+head(last?'Assignment complete':improved?'Correction made':good?'Correct':'Review the evidence')+'<p class="answer">'+h(q.options[res.chosen][0])+'</p><p class="brief">'+h(q.options[res.chosen][1])+'</p>'+applicationNote(s,studyDomain(q),q.subject)+source+(sim?'':hint(note))+CTA('tasknext',good?a.pos===total-1?'Finish assignment':'Next question':'Retry question')
  }
  return row+head(q.title)+'<p class="brief">'+h(q.brief)+'</p>'+(q.evidence?'<div class="evidence">'+h(q.evidence)+'</div>':'')+source+'<div class="responses">'+a.orders[a.pos].map((j,i)=>btn('taskpick:'+i,keycap(i+1)+'<span>'+h(q.options[j][0])+'</span>','response')).join('')+'</div>'
 }
@@ -205,10 +211,19 @@ function offDuty(){
  const s=state
  return label('Shift complete')+head('Off duty')+'<p class="brief">Your next shift opens at local midnight. Your progress is saved. You can study for qualifications, meet colleagues or download your latest records.</p>'+reviewInvite(s)+office.nav()+hint('Switch to self-paced in Profile to continue immediately.')+CTA('profile','Manage profile')
 }
+function frameworkLine(s){
+ if(!['case','assignment'].includes(s.phase)||awaitingBoard(s))return ''
+ const q=s.phase==='assignment'?task(s):null
+ const d=q?studyDomain(q):caseDomain(clip(s)),f=s.frameworks
+ const focus=activeStandards(f).map(k=>subjects[k]).join(' + ')||'Foundations'
+ return btn('frameworkGuide',icon(BookOpen,15)+'<span>'+focus+' · '+methodName(activeMethod(f))+' · CISSP D'+d+'</span>'+icon(ChevronLeft,14),'fw-line')
+}
 function desk(){
  const s=state,isEvent=s.phase==='event',isLab=!isEvent&&s.step===3,c=current(s)
  let body=''
- if(s.phase==='assignment')body=projectUI()
+ if(s.needsFrameworks&&!sim)body=label('Career update')+head('Choose your frameworks')+hint('Your saved shift and exams are intact. Set your organisation’s approach once to continue.')+CTA('frameworks','Choose frameworks')
+ else if(awaitingBoard(s))body=label('Board decision')+head('Set the direction')+'<p class="brief">You now own the decision you deferred at the start. Confirm a lasting approach for your organisation.</p>'+hint(describe(s.frameworks))+CTA('mandate','Review board decision')
+ else if(s.phase==='assignment')body=projectUI()
  else if(s.phase==='rest')body=offDuty()
  else if(s.phase==='review'||s.phase==='won')body=review()
  else if(s.feedback)body=feedback(c)
@@ -228,14 +243,19 @@ function desk(){
     }).join('')+'</div>'
    }
  }
- if(!sim&&s.phase==='case'&&!s.feedback&&!isLab)body+=reviewInvite(s)
- main.innerHTML='<section class="station '+(s.phase==='assignment'?'project':'')+'">'+statusLine()+'<article class="decision">'+body+'</article></section>'+hud()
+ if(!sim&&!awaitingBoard(s)&&s.phase==='case'&&!s.feedback&&!isLab)body+=reviewInvite(s)
+ main.innerHTML='<section class="station '+(s.phase==='assignment'?'project':'')+'">'+statusLine()+frameworkLine(s)+'<article class="decision">'+body+'</article></section>'+hud()
  footer.innerHTML='<div class="stats">'+statbar(s)+'</div><div class="foot-actions">'+(sim?'<span class="mono amber">Practice only</span>':btn('academy',icon(Award,17)+' Exams','flat')+btn('plan',icon(GraduationCap,18)+' Development','flat')+btn('journal',icon(History,18)+' Log','flat'))+'</div>'
+}
+function applicationNote(s,d,topic){
+ const f=s.frameworks
+ const k=topic&&[...activeStandards(f),'sabsa',activeMethod(f)].includes(topic)?topic:activeStandards(f)[0]||'sabsa'
+ return '<div class="fw-note-inline"><b>'+subjects[k]+' · CISSP D'+d+'</b>'+guidanceFor(k,d)+'</div>'
 }
 function feedback(c){
  const s=state,f=s.feedback,event=s.phase==='event'
  return '<div class="verdict '+(f.ok?'':'wrong')+'">'+icon(f.ok?CircleCheck:TriangleAlert,29)+' '+(event?'Decision made':f.ok?'Challenge passed':'Try again')+'</div>'+head(c.title)+'<p class="answer">'+h(f.choice)+'</p><p class="brief">'+h(f.why)+'</p>'+(f.consequence?'<div class="evidence">'+icon(Clock3,19)+h(f.consequence)+'</div>':'')+
- '<div class="delta">'+(sim?'Practice · Career unchanged':h(f.delta))+'</div>'+CTA('proceed',sim?(f.ok?'Choose another challenge':'Retry challenge'):!f.ok?'Retry challenge':event?(s.step===3?'Performance review':'Back to work'):s.step===3&&![3,5].includes(s.level)?'Performance review':'Continue')
+ (event?'':applicationNote(s,caseDomain(clip(s))))+'<div class="delta">'+(sim?'Practice · Career unchanged':h(f.delta))+'</div>'+CTA('proceed',sim?(f.ok?'Choose another challenge':'Retry challenge'):!f.ok?'Retry challenge':event?(s.step===3?'Performance review':'Back to work'):s.step===3&&![3,5].includes(s.level)?'Performance review':'Continue')
 }
 function review(){
  const s=state,won=s.phase==='won',issue=blockers(s)[0],last=s.level===6,f=shortlist(s)
@@ -294,6 +314,26 @@ const entry=(act,name,desc,disabled=false)=>btn(act,'<div><strong>'+h(name)+'</s
 function show(which){
  panel=which
  const s=state
+ if(which==='frameworkGuide'){
+   const q=s.phase==='assignment'?task(s):null
+   modal('Decision guide',reference(s.frameworks,q?studyDomain(q):caseDomain(clip(s)),q?.subject,links)+btn('frameworks','Organisation standards','textbtn')+(sim?'':btn('competencies','CISSP & competencies','textbtn')))
+   return
+ }
+ if(which==='frameworks'||which==='mandate'){
+   const f=s?.frameworks||draft,board=which==='mandate'
+   if(s&&!s.needsFrameworks&&(!board||!awaitingBoard(s))){
+    modal('Standards & architecture',label('Career settings')+hint('These choices stay with your career, including promotions and transfers. To use a different standard, back up your progress before starting a new career.')+
+      (awaitingBoard(s)?CTA('mandate','Review board decision'):'')+reference(f,null,null,links))
+    return
+   }
+   modal(board?'Board decision':'Standards & architecture',
+    (board?boardPrompt(f):hint((s?'Choose once · ':'Initial choices · ')+describe(f)))+
+    chooser(f,board)+
+    (board?'':hint('Random choices are drawn once. The level 5 option defers the choice until leadership.'))+
+    CTA('setFrameworks',board?'Approve approach':'Save choices')+
+    '<details class="fw-read"><summary>Compare frameworks</summary>'+reference({standards:['csf','iso','rmf','aims','eight','ism','safe','togaf','local'],method:'sabsa'},null,null,links)+'</details>')
+   syncChooser();return
+ }
  if(office.view(which))return
  if(which==='backup'||which==='restore'){
    const restoring=which==='restore'
@@ -305,6 +345,7 @@ function show(which){
    modal(restoring?'Restore progress':'Encrypted backup',crypto.subtle?content:hint('Use an up-to-date browser with a secure connection for backups.'))
  }else if(which==='settings'){
   modal('Settings',Object.entries({sound:'All sound',speech:'Read questions aloud',effects:'Interface and feedback sounds',motion:'Character and scene motion'}).map(([k,t])=>btn('toggle:'+k,t+'<i></i>','switch','role="switch" aria-checked="'+options[k]+'"')).join('')+
+  entry('frameworks','Standards & architecture',s?.needsFrameworks?'Choose your approach':describe(s?.frameworks||draft))+
   (career&&!sim?entry('backup','Back up progress','Create a password-protected campaign file'):'')+entry('restore','Restore progress','Open a saved campaign on this device')+
   entry('guide','Field guide','Rules, controls and training sources')+
   entry('override','Level override','Practise any level without affecting your career')+
@@ -313,16 +354,18 @@ function show(which){
  }else if(which==='new'){
   modal('Start again?', '<p>Your current career and its activity log will be cleared from this browser.</p><div class="actions">'+btn('close','Cancel','secondary')+CTA('erase','Clear career')+'</div>')
  }else if(which==='guide'){
-  modal('Field guide','<p>The game follows fictional employees, clients and service providers in Sydney. Complete three shifts, their four-question assignments and one practical exercise per level. Level 6 uses Australian company and cyber law, plus cloud documentation for technical careers. Examine each clue, then choose a response. A missed decision costs time and requires another attempt.</p>'+
+  modal('Field guide','<p>The game follows fictional employees, clients and service providers in Sydney. Complete three shifts, their six-question assignments and one practical exercise per level. Level 6 uses Australian company and cyber law, plus cloud documentation for technical careers. Examine each clue, then choose a response. A missed decision costs time and requires another attempt.</p>'+
    '<p>Workplace and life choices have trade-offs. Use Development to build skills, make connections or recover energy. Your promotion panel considers competence, relationships and team trust. The level 3 vacancy requires a path qualification. Other appointments are competitive and can be earned through experience. Skill needs rise after automation. A freeze can delay moves. The mentor accepts one question per topic and three per level, across all paths. Choose a topic before submitting.</p>'+
    '<p>The first two levels are shared. Switching specialities later begins at level 3 or resumes a saved post. Use Level override for unscored practice at any level.</p>'+
    '<p>Drag the 3D view to look around. In practical exercises, select items directly on the 3D monitor or use the case panel. Use number keys to choose, Enter to continue and Esc to close a window. Progress stays on this browser. Events include bereavement, illness and job loss.</p>'+
    '<h3>Training references</h3><p>Scenarios and workplace rules are fictional. Follow your organisation’s incident plan in real situations.</p>'+
-   [['NIST · Incident response','https://csrc.nist.gov/Projects/incident-response'],['ASD · Business email compromise','https://www.cyber.gov.au/publication/protecting-against-business-email-compromise'],['ASD · AI data security','https://www.cyber.gov.au/publication/ai-data-security'],['ASD · Securing AI testing environments','https://www.cyber.gov.au/publication/securing-ai-testing-environments'],['OWASP · Excessive agency','https://genai.owasp.org/llmrisk/llm062025-excessive-agency/']].map(([t,url])=>'<a href="'+url+'" rel="noopener noreferrer" target="_blank">'+t+'</a>').join('')+
+   '<p>Open the blue study guide above a decision for your organisation’s terminology. CISSP D1 to D8 are study domains. Your employer’s approach stays fixed when you change jobs. See Exams for your competency targets.</p>'+
+   links(activeStandards(s?.frameworks||draft).map(k=>sources[k]))+
+   [['ASD · Business email compromise','https://www.cyber.gov.au/publication/protecting-against-business-email-compromise'],['ASD · AI data security','https://www.cyber.gov.au/publication/ai-data-security'],['ASD · Securing AI testing environments','https://www.cyber.gov.au/publication/securing-ai-testing-environments'],['OWASP · Excessive agency','https://genai.owasp.org/llmrisk/llm062025-excessive-agency/']].map(([t,url])=>'<a href="'+url+'" rel="noopener noreferrer" target="_blank">'+t+'</a>').join('')+
    hint('Original scenarios with synthetic voices generated using Kokoro. Built with Three.js, Lucide and Barlow.'))
  }else if(which==='career'){
   const holds=Object.entries({travel:'Conference travel',talk:'Public speaking',freeze:'Hiring and promotion'}).filter(([k])=>s.holds[k]>s.week).map(([k,v])=>v+' paused until week '+Number(s.holds[k])+'.')
-  modal('Career record',office.nav()+label(paths[s.path][0])+'<h3>'+h(role(s))+'</h3>'+hint('Week '+h(s.week)+' · '+s.market+(s.ai?' · AI triage':'')+(s.offshore?' · Offshore nights':''))+
+  modal('Career record',office.nav()+entry('competencies','CISSP & competencies',describe(s.frameworks))+label(paths[s.path][0])+'<h3>'+h(role(s))+'</h3>'+hint('Week '+h(s.week)+' · '+s.market+(s.ai?' · AI triage':'')+(s.offshore?' · Offshore nights':''))+
    '<div class="ladder">'+levels.map((t,i)=>{
     const passed=s.earned.includes((i<2?'core':s.path)+'-'+(i+1))
     return '<div class="'+(s.level===i+1?'amber':'')+'">'+pad(i+1)+' <b>'+h(i<2?t:paths[s.path][i])+'</b> '+(passed?icon(CircleCheck,17):s.level===i+1?'Current':i+1<s.level?'Placement':icon(Lock,15))+'</div>'
@@ -369,6 +412,7 @@ function openingAudio({detail:{phase}}){
 }
 document.addEventListener('briefing',openingAudio)
 function narrate(manual=false){
+ if(!dlg.open&&awaitingBoard(state))return
  let file
  if(dlg.open)file=dialogFile
  else if(!state)file=page==='level'?'welcome':'pathway'
@@ -410,7 +454,8 @@ function setSelected(act,value){
 }
 function showSetup(){
  panel='create'
- modal('Start your career',label(h(paths[path][0]))+'<label class="field">Player alias<input id="alias" placeholder="Operator" autocomplete="off" maxlength="42"></label><label class="field">Schedule<select id="setup-pace"><option value="daily">Daily · '+((7-ranks[rank][2])*3)+' shifts</option><option value="self">Self-paced · no wait</option></select></label>'+hint('Each shift includes a case, a four-question assignment and a workplace decision. Daily play unlocks the next shift at local midnight. You can switch pace at any time.')+hint('Use a fictional alias. Progress and your résumé stay in this browser.')+CTA('start','Begin first shift'))
+ modal('Start your career',label(h(paths[path][0]))+'<div class="start-pair"><label class="field">Player alias<input id="alias" placeholder="Operator" autocomplete="off" maxlength="42"></label><label class="field">Schedule<select id="setup-pace"><option value="daily">Daily · '+((7-ranks[rank][2])*3)+' shifts</option><option value="self">Self-paced · no wait</option></select></label></div>'+chooser(draft)+hint('Daily shifts unlock at local midnight. Change pace in Profile.')+hint('Use a fictional alias. Progress and your résumé stay in this browser.')+CTA('start','Begin first shift'))
+ syncChooser()
 }
 let pendingRestore=null
 async function manageSave(a){
@@ -467,6 +512,19 @@ function action(a){
  if(act==='restoreNow'&&pendingRestore){
   state=career=pendingRestore;sim=null;page='play';wide=false;close();clearLab();cam=hostView();render(true);return
  }
+ if(['frameworkGuide','frameworks','mandate'].includes(act)){show(act);return}
+ if(act==='setFrameworks'){
+   const board=panel==='mandate',f=s?.frameworks||draft
+   if(s&&!s.needsFrameworks&&(!board||!awaitingBoard(s)))return
+   const chosen=selection(f,board,!!s?.needsFrameworks,!s)
+   if(!chosen)return
+   if(!s){draft=chosen;close();toast('Choices set for this session');return}
+   delete s.needsFrameworks
+   s.frameworks=chosen
+   if(!sim)apply(s,board?{weeks:2}:{},board?'Board decision':'Updated frameworks',describe(chosen))
+   close();render(true);toast(board?'Transition complete · 2 weeks':'Frameworks saved');return
+ }
+ if(s?.needsFrameworks&&!sim&&!['new','erase','settings','guide'].includes(act)){show('frameworks');return}
  if(office.act(act,val))return
  if(act==='taskpick'){assessTask(s,n)
    if(s.assignment.result.chosen!==0){
@@ -498,7 +556,7 @@ function action(a){
  if(act==='moveNow'){close();transfer(s,switchPath);clearLab();cam=0;render(true);return}
  if(act==='practice'){
    pickPath=el('#pickPath').value;pickLevel=+el('#pickLevel').value;pickStep=+el('#pickStep').value;close()
-   state=sim=fresh(pickPath,pickLevel);state.step=pickStep>=4?pickStep-4:pickStep;if(pickStep>=4)assignment(state)
+   state=sim=fresh(pickPath,pickLevel);state.frameworks=structuredClone(career?.frameworks||draft);state.step=pickStep>=4?pickStep-4:pickStep;if(pickStep>=4)assignment(state)
    page='play';wide=false;clearLab();cam=0;render(true);return
  }
  if(act==='erase'||act==='return'){
@@ -513,8 +571,9 @@ function action(a){
      showSetup()
      return
    }
+   const f=selection(draft,false,true);if(!f)return
    const profile={name:clean(el('#alias').value)||'Operator',team:'Night crew',company:group==='internal'?'The mutual':group==='consult'?'Advisory practice':'Managed services',pace:el('#setup-pace').value==='daily'?'daily':'self'}
-   close();state=career=fresh(path,ranks[rank][2]);state.profile=profile;page='play';fx('next');clearLab();render(true);return
+   close();state=career=fresh(path,ranks[rank][2]);state.profile=profile;state.frameworks=f;page='play';fx('next');clearLab();render(true);return
  }
  if(!s)return
  if(act==='respond'&&!s.feedback){
@@ -558,6 +617,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('click',e=>{
  if(!e.target.closest('button,a,input,select,textarea')&&awaitingGesture()){wake();narrate()}
 })
+document.addEventListener('change',e=>{if(['policy','delivery','mix'].includes(e.target.id))syncChooser()})
 document.addEventListener('input',e=>{
  if(e.target.id==='dial'){
    dial=e.target.value.replace(/\D/g,'').slice(0,3);e.target.value=dial;updateTerminal()
