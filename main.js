@@ -1,5 +1,5 @@
 import {subjects} from './applied.js'
-import {responseText,narration} from './terminology.js'
+import {narration} from './terminology.js'
 import {sources,baseline,describe,pendingFrameworks,caseDomain,studyDomain,methodName,activeMethod,activeStandards} from './frameworks.js'
 import {chooser,selection,syncChooser,reference,boardPrompt} from './framework-ui.js'
 import {getActor} from './people.js'
@@ -7,11 +7,10 @@ import {flag,due} from './learning.js'
 import {parseSave,seal,openBackup} from './storage.js'
 import {officeUI,recordAwards,clean} from './office.js'
 import {firms,enrich,shortlist,task,assessTask,advanceTask,assignment,restDue,specialism} from './season.js'
-import {afterAssignment} from './game.js'
 import {speakerMap} from './speakers.js'
 import {TowerControl,Volume2,AudioLines,Settings,Maximize,Minimize,MapPin,Clock3,Monitor,Radar,Route,Network,Users,BookOpen,ShieldCheck,Check,Cpu,X,CircleCheck,FileSearch,BriefcaseBusiness,ShieldHalf,Mic,Headphones,Globe,Server,Boxes,BatteryCharging,CalendarDays,Landmark,LayoutGrid,BadgeCheck,UserRound,RotateCcw,Lock,Activity,GraduationCap,Minus,Plus,TriangleAlert,ListChecks,Layers,Radio,Award,BrainCircuit,BookOpenText,ChartNoAxesCombined,VolumeX,Pause,Play,Eye,EyeOff,History,Save,Briefcase,Info,ChevronLeft,MousePointer2,RefreshCw,SlidersHorizontal} from 'lucide'
 import {options,wake,volume,fx,stopVoice,voice,syncVoice,awaitingGesture} from './sound.js'
-import {apply,paths,levels,fields,ranks,stats,activities,activityBlock,labs,checkLab,role,key,index,current,clip,fresh,effectsText,eventDelta,followUp,activity,assess,decide,proceed,blockers,promote,transferCost,transfer} from './game.js'
+import {legacyChoice,afterAssignment,apply,paths,levels,fields,ranks,stats,activities,activityBlock,checkLab,role,key,index,current,clip,fresh,effectsText,eventDelta,followUp,activity,assess,decide,proceed,blockers,promote,transferCost,transfer} from './game.js'
 import {createRoom} from './scene.js'
 
 const el=q=>document.querySelector(q), header=el('#top'),main=el('#main'),footer=el('#foot'),dlg=el('#dialog'),root=document.body,roomEl=el('#room')
@@ -23,7 +22,7 @@ const reader={applied:0,cism:0,cissp:4,cisp:2,sabsa:5}
 const questionClip=id=>id.includes(':')?id.replace(':','-'):'q-'+id
 function actorFor(file,name=''){
  if(file==='welcome'||file==='pathway')return 0
- if(file==='mel')return 1
+ if(file?.startsWith('q-call-'))return 1
  if(file.startsWith('q-'))return reader[file.split('-')[1]]??0
  return getActor(name,cam===5,speakerMap[file])
 }
@@ -134,9 +133,9 @@ document.addEventListener('briefing',e=>{
  const {talking,viseme,phase,file}=e.detail
  if(!dlg.open&&!atLab())person(talking,viseme)
  if(phase==='failed'&&!dlg.open)toast('Audio unavailable. Select Retry audio to try again.')
- if(file==='mel'||atLab()){
+ if(file?.startsWith('q-call-')||atLab()){
   const face=el('.lab-voice .portrait')
-  if(face){face.dataset.portrait=file==='mel'?'1':speakerInfo().actor;faces()}
+  if(face){face.dataset.portrait=file?.startsWith('q-call-')?'1':speakerInfo().actor;faces()}
  }
 })
 function hostView(){
@@ -188,11 +187,10 @@ function statusLine(){
  return '<div class="job"><div>'+roleTxt()+'</div>'+btn('override',sim?'Change practice':'Level override','link')+'</div><div class="progress">'+fields.map((f,i)=>'<div class="'+(done||(!sim&&i<s.step)||(i===s.step&&(s.phase==='event'||s.feedback?.ok))?'done':s.step===i?'now':'')+'"><i></i>'+f+'</div>').join('')+'</div>'
 }
 const links=sources=>(sources||[]).filter(([,url])=>/^https:\/\//.test(url)).map(([t,url])=>'<a href="'+h(url)+'" rel="noopener noreferrer" referrerpolicy="no-referrer" target="_blank">'+h(t)+'</a>').join('')
-const cueText=c=>c.cue?'<span class="fw-cue">'+h(c.cue)+' </span>':''
 const stem=c=>'<div class="fw-stem">'+h(c.title)+' · '+h(c.design?c.record.split(' · ').at(-1):c.record)+'</div>'
-const responseLabel=(c,i,text,exam=false)=>'aria-label="'+h((exam?String.fromCharCode(65+i):i+1)+' · '+responseText(c,text))+'"'
+const responseLabel=(i,text,exam=false)=>'aria-label="'+h((exam?String.fromCharCode(65+i):i+1)+' · '+text)+'"'
 const applicationNote=(c,d)=>'<div class="fw-note-inline"><b>'+h(c.title)+' · CISSP D'+d+'</b>'+h(c.why)+'</div>'
-const office=officeUI({el,h,btn,CTA,entry:(...args)=>entry(...args),modal,show,close,save,render,toast,fx,label,hint,get:()=>sim?null:state,links,interview,speakDialog,cueText,stem,responseLabel,applicationNote})
+const office=officeUI({el,h,btn,CTA,entry:(...args)=>entry(...args),modal,show,close,save,render,toast,fx,label,hint,get:()=>sim?null:state,links,interview,speakDialog,stem,responseLabel,applicationNote})
 function projectUI(){
  const s=state,a=s.assignment,q=task(s),res=a.result
  const source=q.sources?'<div class="resource">'+links(q.sources)+'<small>Training reference</small></div>':''
@@ -203,9 +201,9 @@ function projectUI(){
    const good=res.chosen===0
    const last=good&&a.pos===total-1,improved=good&&a.retried
    const note=last?(a.misses?'You worked through all decisions. Revisit any corrections in Recall.':'All correct on the first try. Next, weigh a workplace decision.'):(improved?'You corrected this decision. Try it from memory in a later shift.':good?'You have cleared '+(a.pos+1)+' of '+total+' decisions.':'Use the feedback to make another choice. You keep the decisions you’ve cleared.')
-   return row+head(last?'Assignment complete':improved?'Correction made':good?'Correct':'Review the evidence')+'<p class="answer">'+h(responseText(q.context,q.options[res.chosen][0]))+'</p><p class="brief">'+h(q.options[res.chosen][1])+'</p>'+applicationNote(q.context,studyDomain(q))+source+(sim?'':hint(note))+CTA('tasknext',good?a.pos===total-1?'Finish assignment':'Next question':'Retry question')
+   return row+head(last?'Assignment complete':improved?'Correction made':good?'Correct':'Review the evidence')+'<p class="answer">'+h(q.options[res.chosen][0])+'</p><p class="brief">'+h(q.options[res.chosen][1])+'</p>'+applicationNote(q.context,studyDomain(q))+source+(sim?'':hint(note))+CTA('tasknext',good?a.pos===total-1?'Finish assignment':'Next question':'Retry question')
  }
- return row+head(q.title)+'<p class="brief">'+cueText(q.context)+h(q.brief)+'</p>'+(q.evidence?'<div class="evidence">'+h(q.evidence)+'</div>':'')+source+stem(q.context)+'<div class="responses">'+a.orders[a.pos].map((j,i)=>btn('taskpick:'+i,keycap(i+1)+'<span>'+h(q.options[j][0])+'</span>','response',responseLabel(q.context,i,q.options[j][0]))).join('')+'</div>'
+ return row+head(q.title)+'<p class="brief">'+h(q.brief)+'</p>'+(q.evidence?'<div class="evidence">'+h(q.evidence)+'</div>':'')+source+stem(q.context)+'<div class="responses">'+a.orders[a.pos].map((j,i)=>btn('taskpick:'+i,keycap(i+1)+'<span>'+h(q.options[j][0])+'</span>','response',responseLabel(i,q.options[j][0]))).join('')+'</div>'
 }
 function reviewInvite(s){
  const count=due(s).length
@@ -236,14 +234,14 @@ function desk(){
    const sender=isLab?'Meridian · Training room':c.from
    body=(isLab?'<div class="lab-voice">'+portrait(speakerInfo().actor)+'<div>':'')+
    '<div class="speaker"><span>'+icon(isLab?Cpu:isEvent?UserRound:Headphones,17)+h(sender)+'</span>'+voiceBtn()+'</div>'+
-   head(c.title)+(isLab?'</div></div>':'')+'<p class="brief">'+(c.context?cueText(c.context):'')+h(c.brief)+'</p>'
+   head(c.title)+(isLab?'</div></div>':'')+'<p class="brief">'+h(c.brief)+'</p>'
    if(isLab)body+=stem(c.context)+'<div id="lab">'+labUI()+'</div>'
    else{
     if(isEvent&&followUp(s))body+='<div class="evidence">'+icon(History,18)+h(followUp(s)[0])+'</div>'
     if(!isEvent)body+='<div class="evidence">'+icon(FileSearch,19)+'<div><b>Evidence</b>'+h(c.evidence)+'</div></div>'
     body+=(c.context?stem(c.context):'')+'<div class="responses">'+(isEvent?c.choices.map((_,i)=>i):s.order).map((a,i)=>{
       const item=(isEvent?c.choices:c.options)[a]
-      return btn('respond:'+i,keycap(i+1)+'<span>'+h(item[0])+(isEvent?'<small>'+effectsText(eventDelta(s,i))+'</small>':'')+'</span>','response',isEvent?'':responseLabel(c.context,i,item[0]))
+      return btn('respond:'+i,keycap(i+1)+'<span>'+h(item[0])+(isEvent?'<small>'+effectsText(eventDelta(s,i))+'</small>':'')+'</span>','response',isEvent?'':responseLabel(i,item[0]))
     }).join('')+'</div>'
    }
  }
@@ -251,9 +249,17 @@ function desk(){
  main.innerHTML='<section class="station '+(s.phase==='assignment'?'project':'')+'">'+statusLine()+frameworkLine(s)+'<article class="decision">'+body+'</article></section>'+hud()
  footer.innerHTML='<div class="stats">'+statbar(s)+'</div><div class="foot-actions">'+(sim?'<span class="mono amber">Practice only</span>':btn('academy',icon(Award,17)+' Exams','flat')+btn('plan',icon(GraduationCap,18)+' Development','flat')+btn('journal',icon(History,18)+' Log','flat'))+'</div>'
 }
+// A player may resume the feedback screen from an older release.
+function activeFeedback(s,c){
+ const f=s.feedback
+ const index=s.phase==='event'?s.decisions[c.id]:s.step===3?null:legacyChoice(s,f.choice)
+ const answer=(c.options||c.choices)?.[index]
+ return answer?{...f,choice:answer[0],why:answer[1]}:f
+}
 function feedback(c){
- const s=state,f=s.feedback,event=s.phase==='event'
- return '<div class="verdict '+(f.ok?'':'wrong')+'">'+icon(f.ok?CircleCheck:TriangleAlert,29)+' '+(event?'Decision made':f.ok?'Challenge passed':'Try again')+'</div>'+head(c.title)+'<p class="answer">'+h(c.context?responseText(c.context,f.choice):f.choice)+'</p><p class="brief">'+h(f.why)+'</p>'+(f.consequence?'<div class="evidence">'+icon(Clock3,19)+h(f.consequence)+'</div>':'')+
+ const s=state,event=s.phase==='event'
+ const f=activeFeedback(s,c)
+ return '<div class="verdict '+(f.ok?'':'wrong')+'">'+icon(f.ok?CircleCheck:TriangleAlert,29)+' '+(event?'Decision made':f.ok?'Challenge passed':'Try again')+'</div>'+head(c.title)+'<p class="answer">'+h(f.choice)+'</p><p class="brief">'+h(f.why)+'</p>'+(f.consequence?'<div class="evidence">'+icon(Clock3,19)+h(f.consequence)+'</div>':'')+
  (c.context?applicationNote(c.context,caseDomain(clip(s))):'')+'<div class="delta">'+(sim?'Practice · Career unchanged':h(f.delta))+'</div>'+CTA('proceed',sim?(f.ok?'Choose another challenge':'Retry challenge'):!f.ok?'Retry challenge':event?(s.step===3?'Performance review':'Back to work'):s.step===3&&![3,5].includes(s.level)?'Performance review':'Continue')
 }
 function review(){
@@ -268,7 +274,7 @@ function review(){
  CTA(won?'transfer':!issue&&!last&&f.need?'study:'+f.cert:'promote',won?'Switch career path':issue?'Resolve requirement':last?'Complete career':f.need?'Open '+f.cert.toUpperCase()+' exam':f.pass?'Accept promotion':'Take rotation')+office.nav()
 }
 function labUI(){
- const l=state.level,c=labs[l-1],v=labValue
+ const l=state.level,c=current(state),v=labValue
  let result='<p class="labhint">'+h(c.hint)+'</p>',enabled=false
  if(l===1){
    result+=c.items.map(([a,b],i)=>btn('record:'+i,icon(records.includes(i)?BookOpen:BookOpenText,17)+'<span>'+h(a)+(records.includes(i)?'<small>'+h(b)+'</small>':'')+'</span>','response record')).join('')+
@@ -595,7 +601,7 @@ function action(a){
  }
  if(act==='record'){
    if(!records.includes(n))records.push(n)
-   if(n===0)voice('mel')
+   if(n===0)voice(current(s).callerFile)
  }else if(act==='resetlab'){clearLab()}
  else if(act==='lab'){
   if(labValue.includes(n))labValue.splice(labValue.indexOf(n),1)

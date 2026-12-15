@@ -1,4 +1,3 @@
-import {responseText} from './terminology.js'
 import {subjects} from './applied.js'
 import {skillNames,skillSummary,skillProgress,domains,domainLabel,studyDomain,weights,methodName,sources,skillTests,activeStandards,activeMethod,describe,further} from './frameworks.js'
 import {flag,round,recallPick,due} from './learning.js'
@@ -36,8 +35,8 @@ export function docData(s,r){
  experience:[{week:s.week,title:role(s),detail:'Current role • '+paths[s.path][0]},...log.slice(0,24).map(e=>({week:e.week,title:e.what,detail:e.notes||paths[e.path][0]}))]}
 }
 export function officeUI(ui){
- const {el,h,btn,CTA,entry,modal,show,close,save,render,toast,fx,label,hint,get,links,interview,speakDialog,cueText,stem,responseLabel,applicationNote}=ui
- let cards=[],cursor=0
+ const {el,h,btn,CTA,entry,modal,show,close,save,render,toast,fx,label,hint,get,links,interview,speakDialog,stem,responseLabel,applicationNote}=ui
+ let cards=[],cursor=0,mentorTopic=0
  let subject='cism',pending=[],notice='',mentorText='',downloading=false
  const nav=()=>'<div class="office-nav">'+[['profile','Profile'],['academy','Exams'],['network','Network'],['records','Documents']].map(([id,t])=>btn(id,t,'office-tab')).join('')+'</div>'
  const back=(action,title)=>btn(action,title,'textbtn')
@@ -56,14 +55,14 @@ export function officeUI(ui){
   const {q,result}=card
   const title='Recall  /  '+(cursor+1)+' of '+cards.length
   if(!result){
-   modal(title,interview(q.id,q.title+' · CISSP D'+studyDomain(q))+'<p class="examq">'+cueText(q.context)+h(q.brief)+'</p>'+(q.evidence?hint(h(q.evidence)):'')+
-    stem(q.context)+'<div class="responses">'+card.order.map((j,i)=>btn('recallpick:'+i,'<kbd>'+String.fromCharCode(65+i)+'</kbd>'+h(q.options[j][0]),'response',responseLabel(q.context,i,q.options[j][0],true))).join('')+'</div>'+
+   modal(title,interview(q.id,q.title+' · CISSP D'+studyDomain(q))+'<p class="examq">'+h(q.brief)+'</p>'+(q.evidence?hint(h(q.evidence)):'')+
+    stem(q.context)+'<div class="responses">'+card.order.map((j,i)=>btn('recallpick:'+i,'<kbd>'+String.fromCharCode(65+i)+'</kbd>'+h(q.options[j][0]),'response',responseLabel(i,q.options[j][0],true))).join('')+'</div>'+
     hint('Try from memory. This round won’t affect scores or promotions.'))
    speakDialog(q.context)
   }else{
    const ok=result.pick===0
    modal(title,label(result.cleared?'Recalled twice':ok?'You remembered':'Another look')+
-    '<p class="examq">'+cueText(q.context)+h(q.brief)+'</p><p class="answer">'+h(responseText(q.context,q.options[0][0]))+'</p>'+(ok?'':hint('Your choice · '+h(responseText(q.context,q.options[result.pick][0]))))+'<p>'+h(q.options[result.pick][1])+'</p>'+(!ok&&q.id.includes(':')?'<p>'+h(q.options[0][1])+'</p>':'')+applicationNote(q.context,studyDomain(q))+
+    '<p class="examq">'+h(q.brief)+'</p><p class="answer">'+h(q.options[0][0])+'</p>'+(ok?'':hint('Your choice · '+h(q.options[result.pick][0])))+'<p>'+h(q.options[result.pick][1])+'</p>'+(!ok&&q.id.includes(':')?'<p>'+h(q.options[0][1])+'</p>':'')+applicationNote(q.context,studyDomain(q))+
     (q.sources?'<div class="source-list">'+links(q.sources)+'</div>':'')+
     hint(result.cleared?'You’ve cleared this question.':ok?'You’ll see this after two more assignments.':'We’ll revisit this after another assignment.')+
     CTA('recallnext',cursor+1===cards.length?'See progress':'Next question'))
@@ -117,8 +116,8 @@ export function officeUI(ui){
   }else if(t==='exam'){
    if(!s.exam){show('academy');return true}
    const e=s.exam,q=examQuestion(s),i=e.picks.length
-   modal(nice(e.key)+'  /  '+(i+1)+' of 20','<progress aria-label="Questions answered" value="'+i+'" max="20"></progress>'+interview(q.id,'Tier '+q.tier+' · '+(e.key==='cissp'?domainLabel(studyDomain(q)):q.domain+' · CISSP D'+studyDomain(q)))+'<p class="examq">'+cueText(q.context)+h(q.q)+'</p>'+
-    stem(q.context)+'<div class="responses">'+e.orders[i].map((k,n)=>btn('exampick:'+n,'<kbd>'+String.fromCharCode(65+n)+'</kbd>'+h(q.choices[k]),'response',responseLabel(q.context,n,q.choices[k],true))).join('')+'</div>'+back('academy','Save and leave exam'))
+   modal(nice(e.key)+'  /  '+(i+1)+' of 20','<progress aria-label="Questions answered" value="'+i+'" max="20"></progress>'+interview(q.id,'Tier '+q.tier+' · '+(e.key==='cissp'?domainLabel(studyDomain(q)):q.domain+' · CISSP D'+studyDomain(q)))+'<p class="examq">'+h(q.q)+'</p>'+
+    stem(q.context)+'<div class="responses">'+e.orders[i].map((k,n)=>btn('exampick:'+n,'<kbd>'+String.fromCharCode(65+n)+'</kbd>'+h(q.choices[k]),'response',responseLabel(n,q.choices[k],true))).join('')+'</div>'+back('academy','Save and leave exam'))
    speakDialog(q.context)
   }else if(t==='examresult'){
    const e=s.examRecords[0];if(!e)return false
@@ -128,7 +127,7 @@ export function officeUI(ui){
    const feedback=(improvement>0?'Up '+improvement+' since your previous attempt. ':'')+
     (missed?missed+' to revisit. Try a short recall round when you’re ready.':'All twenty correct. You covered every difficulty tier.')
    modal(nice(e.key)+'  /  '+e.score+' of 20',label(e.score>=16?'Practice exam passed':'More study needed')+hint(feedback)+(missed&&due(s).length?back('recall','Start recall practice'):'')+(e.score>=16?entry('records','Get your certificate','Download a simulation PDF'):entry('study:'+e.key,'Study and retry','Read the references or draw a new exam'))+
-   resultSummary(s,e)+entry('competencies','View competency progress','CISSP domains and applied skills')+reviewExam(s,e).map(({q,chosen},i)=>'<div class="log"><span class="mono">'+(i+1)+' · '+(chosen===0?'Correct':'Review')+' · CISSP D'+studyDomain(q)+'</span><strong>'+cueText(q.context)+h(q.q)+'</strong>'+(chosen===0?'':'<p>Your choice · '+h(responseText(q.context,q.choices[chosen]))+'</p>')+'<p class="amber">'+h(responseText(q.context,q.choices[0]))+'</p><p>'+h(q.reasons[chosen])+'</p>'+applicationNote(q.context,studyDomain(q))+'<details><summary>Compare alternatives</summary>'+e.orders[i].filter(n=>n!==0&&n!==chosen).map(n=>'<p><b>'+h(responseText(q.context,q.choices[n]))+'</b> '+h(q.contrasts[n])+'</p>').join('')+'</details>'+(q.topic?links([sources[q.topic]]):'')+'</div>').join(''))
+   resultSummary(s,e)+entry('competencies','View competency progress','CISSP domains and applied skills')+reviewExam(s,e).map(({q,chosen},i)=>'<div class="log"><span class="mono">'+(i+1)+' · '+(chosen===0?'Correct':'Review')+' · CISSP D'+studyDomain(q)+'</span><strong>'+h(q.q)+'</strong>'+(chosen===0?'':'<p>Your choice · '+h(q.choices[chosen])+'</p>')+'<p class="amber">'+h(q.choices[0])+'</p><p>'+h(q.reasons[chosen])+'</p>'+applicationNote(q.context,studyDomain(q))+'<details><summary>Compare alternatives</summary>'+e.orders[i].filter(n=>n!==0&&n!==chosen).map(n=>'<p><b>'+h(q.choices[n])+'</b> '+h(q.contrasts[n])+'</p>').join('')+'</details>'+(q.topic?links([sources[q.topic]]):'')+'</div>').join(''))
   }else if(t==='network'){
    modal('Professional network',nav()+label('Relationships')+Object.entries(contacts).map(([k,name])=>'<div class="social"><span>'+name+'</span><progress max="10" value="'+s.friends[k]+'"></progress><b>'+s.friends[k]+'/10</b></div>').join('')+
     hint('Friendship and sponsorship influence the hiring panel. Professional groups strengthen related connections at events.')+'<h3>Events</h3>'+
@@ -138,19 +137,24 @@ export function officeUI(ui){
    modal('Documents',nav()+label(h(s.profile.name)+' · '+h(s.profile.team))+hint('Generate personal PDFs with your current profile. All records are fictional simulation documents.')+
    [...documents(s),...s.awards].map((r,i)=>entry('pdf:'+i,r.title,'PDF · '+(r.kind==='resume'?'Updated now':when(r.issued)))).join('')+
    '<h3>Award criteria</h3>'+hint('Team award • Pass one level, build 75 trust and reach 2 friendship with a shift colleague.')+hint('Company award • Pass three levels, reach 75 skill and hold a practice certificate.'))
+  }else if(t==='mentorReply'){
+   const reply=mentorAnswer(s.frameworks,mentorTopic)
+   modal('Your mentor',interview('mentor-'+mentorTopic,reply.id)+hint(h(describe(s.frameworks)))+
+    reply.script.map(line=>'<p class="examq">'+h(line)+'</p>').join('')+
+    back('mentor','Back to mentor history'))
+   speakDialog(reply)
   }else if(t==='mentor'){
    const prev=s.mentoring[s.level]||[], left=3-prev.length,used=Object.values(s.mentoring).flat()
    modal('Ask your mentor',label('Level '+s.level+' · '+left+' questions left')+
-   hint('Advice follows your current career settings. One answer per topic for your entire career, up to three per level. A local model suggests topics. Confirm one to use a question. Only the topic is saved.')+
+   hint(h(describe(s.frameworks)))+hint('Advice follows your current career settings. One answer per topic for your entire career, up to three per level. A local model suggests topics. Confirm one to use a question. Only the topic is saved.')+
    (left>0?'<label class="field">Ask about a work decision<textarea id="mentorentry" maxlength="240" rows="3" placeholder="How can I verify a suspicious voice note?">'+h(mentorText)+'</textarea></label>'+
    btn('match','Find a topic','flat')+
    (notice?hint(h(notice)):'')+
    pending.map(i=>entry('ask:'+i,topics[i].id,used.includes(i)?'Already asked':'Use one question',used.includes(i))).join('')+
    '<details><summary>Browse all topics</summary>'+topics.map(({id},i)=>entry('ask:'+i,id,used.includes(i)?'Already asked':'Use one question',used.includes(i))).join('')+'</details>':'')+
    used.slice().reverse().map(i=>{
-    const {id,answer,notes}=mentorAnswer(s.frameworks,i)
-    return '<div class="log"><strong>'+h(id)+'</strong><p>'+h(answer)+'</p>'+
-     notes.map(([name,text])=>'<div class="fw-note-inline"><b>'+h(name)+'</b>'+h(text)+'</div>').join('')+'</div>'
+    const {id,answer}=mentorAnswer(s.frameworks,i)
+    return '<div class="log"><strong>'+h(id)+'</strong><p>'+h(answer)+'</p>'+btn('hear:'+i,'Replay answer','textbtn')+'</div>'
    }).join('')+hint('Answers come from a reviewed library. Use primary sources for legal or technical decisions. Do not enter sensitive information.'))
   }else return false
   return true
@@ -205,10 +209,13 @@ export function officeUI(ui){
    mentorText=el('#mentorentry').value.trim().slice(0,240);pending=suggest(mentorText)
    notice=pending.length?'Select the single topic that best matches your question.':'No confident match. Try different wording or browse topics.'
    show('mentor')
-  }else if(a==='ask'){
-   let prev=s.mentoring[s.level]??=[]
-   if(askOnce(s,n)){save();fx('good')}
-   pending=[];notice='';mentorText='';show('mentor')
+  }else if(a==='ask'||a==='hear'){
+   if(a==='ask'){
+    if(!askOnce(s,n))return true
+    save();fx('good')
+   }else if(!Object.values(s.mentoring).flat().includes(n))return true
+   mentorTopic=n
+   pending=[];notice='';mentorText='';show('mentorReply')
   }else return false
   return true
  }

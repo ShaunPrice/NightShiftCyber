@@ -1,8 +1,9 @@
 import {caseGoal} from './case-goals.js'
 import {subjects} from './applied.js'
 import {activeMethod,activeStandards,methods,standards,methodName} from './frameworks.js'
-import {instructions} from './briefings.js'
-import actors from './narrators.json' with {type:'json'}
+import {dialogue,needs} from './dialogue.js'
+import lines from './answer-lines.json' with {type:'json'}
+import {alternative} from './answers.js'
 
 // Review focus for every original case, in source order. The four variants
 // of an exam case share a focus but ask for different kinds of evidence.
@@ -107,10 +108,7 @@ export function context(f,id,selected,goal=caseGoal(id)){
  const relevant=ai&&choices.includes('aims')?'aims':mitigation&&choices.includes('eight')?'eight':choices.find(k=>!['aims','eight'].includes(k))||choices[0]
  const key=direct?group:choices.includes(selected)?selected:relevant
  const scope=key==='aims'&&!ai?'general':key==='eight'&&!mitigation?'broader':key||'base'
- const voice=design?method:mode>=5?key:scope
- const cue=voice&&instructions[voice]?.[mode]
  const file=fileFor(id)
- const audio=cue?'q-cue-'+voice+'-'+mode+'-'+actors[file]:null
  const [csf,iso,rmf,aims,ism,attribute]=lenses[code]
  const lens={csf,iso,rmf,aims,ism,eight:'Maturity evidence for '+mitigation,broader:'Beyond the eight mitigations · local policy',general:'Outside AI management · local policy',base:'Workplace foundations'}[scope]
  const [review]=approach[method]
@@ -131,28 +129,26 @@ export function context(f,id,selected,goal=caseGoal(id)){
  const question=design?approach[method][1]:objective
  const link=design?' Connect the SABSA view of '+attribute+' to this decision.':''
  const why=frame+lens+'.'+link+' '+(goal?question+goal+'?':prompts[code])
- return {key,method,code,scope,title,record,cue:cue||'',audio,file,why,design}
+ return {key,method,code,scope,title,record,file,why,design}
 }
 
-export const narration=c=>c.audio?[c.audio,c.file]:c.file
-// All alternatives complete one shared answer stem. Keep it on screen once,
-// and attach it to each button for screen readers and to individual records.
-export const responseText=(c,choice)=>c.record+' · '+choice
+export const narration=c=>c.speech
+
 export function examCopy(f,q,selected){
  const c=context(f,q.id,selected,q.goals[0])
- const contrasts=q.goals.map((goal,i)=>{
-  if(!i)return ''
-  const kind=q.id.split('-').pop()
-  // The distractor is valid for a different objective from the same family.
-  const subject={
-   iso:'the ISMS',csf:'the Target Profile',rmf:'the system owner',ism:'the system security plan',
-   aims:'the AI management system',eight:'the maturity assessment',general:'business policy',
-   broader:'the wider security programme',base:'the team',togaf:'the target architecture',
-   safe:'the delivery team',local:'the internal design review',sabsa:'the business owner'
-  }[c.design?c.method:c.scope]
-  const intent={concept:'This concept fits',decision:'This action supports',evidence:'This observation would help verify',challenge:'This finding would call into question'}[kind]
-  return intent+' a different objective for '+subject+' — to '+goal+'.'
- })
- const reasons=contrasts.map(text=>text?text+' '+q.why:q.why)
- return {...q,context:c,reasons,contrasts}
+ const {text,context:resolved}=dialogue(c,q.fact,q.kind)
+ const choices=q.alternatives.map(row=>alternative(c,q.kind,row))
+ const target=q.alternatives[0]
+ const subject=c.design?({
+  sabsa:'the SABSA business attribute',togaf:'the target architecture',
+  safe:'the system demo',local:'the internal design decision'
+ })[c.method]+' linked to '+needs[c.scope]:needs[c.scope]
+ const contrasts=q.alternatives.map(({goal},i)=>i?'That option aims to '+goal+'. The decision here is how to '+target.goal+'.':'')
+ const why=target.reason+'. '+({
+  concept:'The practice that fits '+subject+' here is “'+target.term+'”.',
+  decision:'To support '+subject+', verify that '+lines[target.goal][1]+'.',
+  evidence:'The observation tests whether the team can '+target.goal+'. Keep it as evidence for '+subject+'.',
+  challenge:'This weakness calls the evidence for '+subject+' into question. Recheck whether the team can '+target.goal+'.'
+ })[q.kind]
+ return {...q,q:text,choices,why,context:resolved,contrasts,reasons:contrasts.map(a=>a?a+' '+why:why)}
 }

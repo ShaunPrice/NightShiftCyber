@@ -1,4 +1,5 @@
-import {eventGoals} from './case-goals.js'
+import {workplace} from './workplace-dialogue.js'
+import {practical} from './practical.js'
 import {context} from './terminology.js'
 import {workplaces} from './workplaces.js'
 import {additional,enrich,assignment,retireShift,inCampaign,shortlist,stamp} from './season.js'
@@ -56,10 +57,10 @@ export const role=s=>s.level<=2?['Staff member','Cyber trainee'][s.level-1]:path
 export const key=s=>s.level<3?'core':s.path
 export const index=s=>(s.level<3?s.level-1:s.level-3)*3+s.step
 export function current(s){
- if(s.phase==='event')return eventGoals[s.event]?{...events[s.event],context:context(s.frameworks,clip(s))}:events[s.event]
+ if(s.phase==='event')return workplace(s.frameworks,clip(s),events[s.event])
  const c=s.step===3?labs[s.level-1]:cases[key(s)][index(s)]
  if(!c||s.phase!=='case')return c
- return {...c,context:context(s.frameworks,clip(s))}
+ return s.step===3?practical(context(s.frameworks,clip(s)),c,s.level):workplace(s.frameworks,clip(s),c)
 }
 export const clip=s=>s.phase==='event'?'events-'+s.event:s.step===3?'lab-'+s.level:key(s)+'-'+index(s)
 export function fresh(path,level){
@@ -140,9 +141,9 @@ export function eventDelta(s,i){
  return d
 }
 export function decide(s,i){
- const e=events[s.event], [choice,why]=e.choices[i]
+ const e=current(s), [choice,why]=e.choices[i]
  const d=eventDelta(s,i),note=followUp(s)?.[0]||''
- const delta=apply(s,d,e.title,[current(s).context?.title,choice,why,note].filter(Boolean).join(' '))
+ const delta=apply(s,d,e.title,[e.context?.title,choice,why,note].filter(Boolean).join(' '))
  s.decisions??={}
  s.decisions[e.id]=i
  const consequence=trigger(s,e.id)
@@ -222,4 +223,8 @@ export function transfer(s,p){
  }
  s.path=p
  apply(s,{weeks,energy:-4,skill:2},'Transferred · '+paths[p][0],'Cross-training and onboarding')
+}
+
+export function legacyChoice(s,text){
+ return cases[key(s)][index(s)].options.findIndex(([value])=>value===text)
 }

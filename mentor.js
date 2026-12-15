@@ -1,6 +1,6 @@
+import {actions} from './mentor-actions.js'
 import advice from './mentor-guidance.json' with {type:'json'}
-import {activeMethod,activeStandards,methodName} from './frameworks.js'
-import {subjects} from './applied.js'
+import {activeMethod,activeStandards} from './frameworks.js'
 
 import data from './mentor-data.json' with {type:'json'}
 export const topics=data.topics
@@ -60,11 +60,14 @@ const designTopics={
 export function mentorAnswer(f,i){
  const [id,...rest]=advice[i]
  if(topics[i].id!==id||rest.length!==6)throw Error('Mentor topic mismatch')
- const notes=activeStandards(f).map(k=>[subjects[k],advice[i][columns.indexOf(k)]])
+ const script=[],speech=[]
+ const say=(key,text)=>{script.push(text);speech.push('q-mentor-'+key+'-'+i)}
+ for(const k of activeStandards(f))say(k,advice[i][columns.indexOf(k)])
+ say('work',actions[i])
  if(Object.hasOwn(designTopics,i)){
   const m=activeMethod(f)
-  const evidence={sabsa:'Agree on a measurable business attribute and ask its owner to verify',togaf:'Trace the SABSA requirement into the target architecture. At the conformance review, verify',safe:'Carry the SABSA requirement into the backlog. Use the system demo to show',local:'Attach a test to the internal decision record. Check the SABSA requirement by confirming'}
-  notes.push([methodName(m),evidence[m]+' that '+designTopics[i]+'.'])
+  const evidence={sabsa:'Agree on a measurable SABSA attribute and ask its owner to verify',togaf:'Trace the SABSA requirement into the target architecture. At the conformance review, verify',safe:'Carry the SABSA requirement into the backlog. Use the system demo to show',local:'Attach a test to the internal decision record. Check the SABSA requirement by confirming'}
+  say(m,evidence[m]+' that '+designTopics[i]+'.')
  }
- return {id,answer:topics[i].answer,notes}
+ return {id,answer:script.join(' '),script,speech}
 }

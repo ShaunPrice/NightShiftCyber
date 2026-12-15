@@ -5,18 +5,15 @@ export const subjects={
  sabsa:'SABSA',togaf:'TOGAF',safe:'SAFe',local:'Internal architecture',ai:'AI security',pqc:'Quantum readiness'
 }
 export const applied=[]
+import {makeItem} from './items.js'
 function cases(topic,rows){
  const data=rows.trim().split('\n').map(r=>r.split('|'))
- data.forEach(([domain,term,goal,scene,action,proof,limit,why],i)=>{
-  const add=(tier,kind,col,q)=>{
-   const others=data.filter(r=>r!==data[i])
-   const rows=[data[i],...[0,1,2].map(j=>others[(i+col+j)%others.length])]
-   applied.push({id:'applied-'+topic+'-'+(i+1)+'-'+kind,topic,cissp:Number(domain),domain:subjects[topic],tier,q,why:why+'.',choices:rows.map(r=>r[col]),goals:rows.map(r=>r[2])})
+ data.forEach((row,i)=>{
+  for(const [task,col] of [['concept',1],['decision',4],['evidence',5],['challenge',6]]){
+   const others=data.filter((_,n)=>n!==i)
+   const choices=[row,...[0,1,2].map(j=>others[(i+col+j)%others.length])].map(r=>r.slice(1))
+   applied.push({...makeItem('applied-'+topic+'-'+(i+1)+'-'+task,subjects[topic],task,choices),topic,cissp:Number(row[0])})
   }
-  add(1,'concept',1,'Which concept best fits the need to '+goal+'?')
-  add(2,'decision',4,scene+'. Which action best addresses the gap?')
-  add(2,'evidence',5,scene+'. What would give the strongest evidence of improvement?')
-  add(3,'challenge',6,'The team wants to '+goal+'. Which finding most directly undermines that objective?')
  })
 }
 cases('iso',`

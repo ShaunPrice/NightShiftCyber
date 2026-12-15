@@ -15,47 +15,18 @@ export const bankSources = {
  sabsa:[['The SABSA Institute • Method and frameworks','https://sabsa.org/home/'],['The SABSA Institute • Certification programme','https://sabsa.org/certification/certification-programme/'],['SABSA • Service architecture case study','https://sabsa.org/sabsa-at-work-a-sabsa-reference-model-for-anything-as-a-service/'],ai]
 }
 export const banks={cism:[],cissp:[],cisp:[],sabsa:[],applied}
-const lower=s=>/^[A-Z]{2}/.test(s)?s:s.charAt(0).toLowerCase()+s.slice(1)
+// Keep canonical facts separate from the dialogue the player sees.
+// The choice indices and case IDs are also used by old encrypted saves.
+import {makeItem} from './items.js'
 function group(track,code,domain,rows){
  const a=rows.trim().split('\n').map(line=>line.trim().split('|'))
- if(a.length<5||a.some(row=>row.length!==7||row.some(field=>!field)))throw Error('Invalid practice case '+code)
- a.forEach(([name,aim,problem,action,proof,catchpoint,reason],i)=>{
-  const add=(tier,task,col,q,why)=>{
-   const others=a.filter((row,index)=>index!==i)
-   const start=(i*3+col)%others.length
-   const rows=[a[i],...[0,1,2].map(j=>others[(start+j)%others.length])]
-   const choices=rows.map(r=>r[col]),goals=rows.map(r=>r[1])
-   banks[track].push({id:track+'-'+code+'-'+(i+1)+'-'+task,domain,tier,q,choices,goals,why})
+ if(a.length!==7||a.some(row=>row.length!==7||row.some(field=>!field)))throw Error('Invalid practice case '+code)
+ a.forEach((row,i)=>{
+  for(const [task,col] of [['concept',0],['decision',3],['evidence',4],['challenge',5]]){
+   const others=a.filter((_,n)=>n!==i)
+   const choices=[row,...[0,1,2].map(j=>others[(i*3+col+j)%others.length])]
+   banks[track].push(makeItem(track+'-'+code+'-'+(i+1)+'-'+task,domain,task,choices))
   }
-  add(1,'concept',0,[
-   'Which concept most directly addresses the need to '+aim+'?',
-   'The brief is to '+aim+'. Which term best matches that purpose?',
-   'Which of these would you use to '+aim+'?'
-  ][i%3],reason+'. The purpose of '+lower(name)+' is to '+aim+'.')
-  add(2,'decision',3,problem+'. '+[
-   'What should the lead do to address this specific gap?',
-   'Which intervention deals with the underlying problem?',
-   'Which recommendation would you prioritise for this case?',
-   'What action would most directly change this outcome?'
-  ][i%4],reason+'. The immediate goal is to '+aim+'.')
-  add(2,'evidence',4,[
-   'A review team recommends that staff '+lower(action)+'. Which result would best demonstrate progress?',
-   'The agreed action is “'+action+'.” What evidence would you request to check its effect?',
-   'Your team has agreed to '+lower(action)+'. Which observation would most directly support its success?',
-   'You must verify completion of this action. “'+action+'.” Which observation would you put in the assurance report?',
-   'How would you recognise improvement after a decision to '+lower(action)+'?'
-  ][(i+code.length)%5],proof+'. The goal is to '+aim+'. '+reason+'.')
-  const claim='“'+proof+'.”'
-  const objective=lower(name)
-  add(3,'challenge',5,[
-   'A sponsor wants to close a finding on '+objective+'. The review notes '+claim+' Which additional fact most directly weakens the case for closure?',
-   'The risk committee has accepted this statement about '+objective+'. '+claim+' Which discovery would most directly justify revisiting its decision?',
-   'A report concludes '+claim+' Before relying on this to '+aim+', which limitation should you raise?',
-   'The original concern was that '+lower(problem)+'. The project now reports '+claim+' Which fact most directly challenges the proposed sign-off?',
-   'The business case assumes the team can '+aim+'. It cites one result. '+claim+' Which new observation casts the most doubt on that assumption?',
-   'An assessor records the following conclusion about '+objective+'. '+claim+' Which qualification most directly affects the reliability of that conclusion?',
-   'A service owner cites this evidence to defend the current approach to '+objective+'. '+claim+' Which fact gives the strongest reason to challenge that defence?'
-  ][(i+code.length+code.charCodeAt(0))%7],catchpoint+'. '+reason+'. The remaining question is whether the organisation can '+aim+'.')
  })
 }
 const gov='Information security governance',risk='Information security risk management',prog='Information security program',ir='Incident management'

@@ -23,7 +23,7 @@ assert.equal(Object.values(cases).flat().length,174)
 assert.equal(events.length,20)
 events.forEach((e,i)=>{audio('events-'+i);assert.equal(e.choices.length,3)})
 const clips=readdirSync('assets/audio').filter(f=>f.endsWith('.mp3')).map(f=>f.slice(0,-4))
-assert.equal(clips.filter(k=>!k.startsWith('q-cue-')).length,1360)
+assert(!clips.some(k=>k.startsWith('q-cue-')))
 assert.deepEqual(new Set(clips),new Set(Object.keys(articulation)))
 for(const k of clips){
  const line=articulation[k]
@@ -32,7 +32,7 @@ for(const k of clips){
 }
 for(let actor=0;actor<8;actor++)assert(existsSync('assets/presenters/'+actor+'.webp'))
 for(const q of Object.values(banks).flat())audio('q-'+q.id)
-for(const f of ['welcome','pathway','mel'])audio(f)
+for(const f of ['welcome','pathway'])audio(f)
 
 const sol=['318',[2,0],[1,3,2,0],[3,1],[2,3,1],[3,2,0]],fail=['381',[2,1],[0,1,2,3],[1,2,3],[2,2,2],[1,3,4]]
 sol.forEach((a,i)=>{assert(checkLab(i+1,a));assert(!checkLab(i+1,fail[i]))})
@@ -74,7 +74,7 @@ for(const path of Object.keys(paths))for(const [,,level] of ranks)for(let choice
   }
   const c=current(s)
   assert(c?.title)
-  audio(clip(s))
+  for(const file of c.context?.speech||[clip(s)])audio(file)
   if(s.phase==='event'){seen.add(c.id);decide(s,choice);proceed(s);continue}
   let old=clip(s)
   promote(s);assert.equal(clip(s),old)
@@ -116,8 +116,8 @@ assert(askOnce(limited,1));assert(!askOnce(limited,1));assert(askOnce(limited,2)
 limited.level=4;assert(!askOnce(limited,1));assert(askOnce(limited,4))
 const start=shortlist(limited).score;meet(limited,3,apply);assert(shortlist(limited).score>start)
 for(const k of Object.keys(credentials)){
- const bank=banks[k];assert.equal(bank.length,224);assert.equal(new Set(bank.map(q=>q.q)).size,224)
- for(const q of bank)assert.equal(new Set(q.choices).size,4)
+ const bank=banks[k];assert.equal(bank.length,224);assert.equal(new Set(bank.map(q=>q.fact)).size,224)
+ for(const q of bank)assert.equal(new Set(q.alternatives.map(a=>a.term)).size,4)
  let d=fresh('soc',3)
  for(let n of [15,16,20]){
   examSet(d,k)

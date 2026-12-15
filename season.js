@@ -1,6 +1,8 @@
 import {initFrameworks,studyDomain,topicsForShift,studyTopics,focusSlots,recordSkills,sources} from './frameworks.js'
 import {context,examCopy} from './terminology.js'
 import {banks} from './exambank.js'
+import {dialogue,needs} from './dialogue.js'
+import {enquiries,researchChoices} from './research-dialogue.js'
 import {research} from './research.js'
 
 export const firms={
@@ -139,7 +141,13 @@ export function assignment(s){
 }
 export function task(s,selected){
  const a=s.assignment,id=a.ids[a.pos], [k,i]=id.split(':')
- if(k==='law'||k==='cloud')return {...research[k][i],id,context:context(s.frameworks,id),tag:k==='law'?'Australian law':'Cloud architecture'}
+ if(k==='law'||k==='cloud'){
+  const source=research[k][i], c=context(s.frameworks,id)
+  const {text,context:resolved}=dialogue(c,enquiries[k][i],k)
+  const choices=researchChoices(c,k,i)
+  const options=choices.map((value,j)=>[value,source.options[j][1]+' '+(k==='law'?'Check the governing instrument before updating ':'Verify the service evidence before revising ')+needs[c.scope]+'.'])
+  return {...source,id,brief:text,options,context:resolved,tag:k==='law'?'Australian law':'Cloud architecture'}
+ }
  const q=examCopy(s.frameworks,item(id),selected)
  return {id,context:q.context,cissp:studyDomain(q),subject:q.topic,sources:q.topic?[sources[q.topic]]:undefined,tag:q.topic?'Applied defence':'Applied practice',title:q.domain,brief:q.q,options:q.choices.map((v,i)=>[v,q.reasons[i]]),evidence:'',topic:k.split('-')[0].toUpperCase()}
 }

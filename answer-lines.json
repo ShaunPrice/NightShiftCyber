@@ -1,0 +1,1402 @@
+{
+  "link spending to business direction": [
+    "rebuild the roadmap so it is grounded in the wholesale strategy",
+    "every funded initiative traces to a strategic objective still in force",
+    "the alignments rely on objectives from last year that have been dropped"
+  ],
+  "establish who can authorise contentious choices": [
+    "approve a delegation matrix that sets escalation thresholds",
+    "sampled decisions were made at the required authority level",
+    "people may approve their own decisions beyond the limit the board delegated"
+  ],
+  "mobilise cross-business support for change": [
+    "secure an executive champion who has authority over resources",
+    "business heads have committed specific named staff to the overhaul",
+    "line managers can pull back the promised capacity on their own"
+  ],
+  "translate external commitments into assigned duties": [
+    "assign each active contractual duty to an accountable owner",
+    "each renewed obligation is assigned an owner and a due date",
+    "contracts that extend automatically are missed by the contract review feed"
+  ],
+  "define a committee’s purpose and remit": [
+    "agree the council's remit and which matters remain reserved",
+    "decisions taken at meetings remain inside the ratified remit",
+    "the council silently delegates decisions that the board has reserved for itself"
+  ],
+  "understand the unwritten rules that shape behaviour": [
+    "drop punitive incentives and recognise people who disclose issues early",
+    "anonymous surveys show staff feel more confident about reporting",
+    "contractors fear reprisal and are unable to respond to the survey"
+  ],
+  "keep local designs consistent with shared principles": [
+    "require designs to align with one shared target architecture",
+    "identity designs are becoming more alike according to integration reviews",
+    "approved exceptions now apply to most of the acquired business units"
+  ],
+  "justify investment against alternatives": [
+    "compare options on whole-life cost and the harm each one avoids",
+    "investment papers weigh benefits against realistic alternative options",
+    "the favoured proposal leaves out five years of support fees"
+  ],
+  "define broad willingness to take risk for value": [
+    "ask the board to set which risk types and scale are acceptable",
+    "directors have approved limits connected to the strategic returns they expect",
+    "the statement does not cover the new market being considered"
+  ],
+  "resolve contradictions between levels of guidance": [
+    "bring lower-level instructions into line with the binding policy",
+    "local procedures put the approved corporate rules into effect",
+    "staff continue to follow a regional handbook that was never revised"
+  ],
+  "define the future capability the business needs": [
+    "agree the future capabilities together with business leaders",
+    "sponsors approve a capability model built around outcomes",
+    "the future model draws solely on the incumbent vendor's product catalogue"
+  ],
+  "sequence dependencies on the way to a goal": [
+    "resequence delivery milestones so prerequisites come first",
+    "milestones are ordered according to an agreed dependency sequence",
+    "critical prerequisites rely on a workstream that has no funding"
+  ],
+  "give leaders an impartial view of performance": [
+    "arrange for scrutiny by people independent of the delivery reporting line",
+    "reviewers send their findings straight to the oversight members",
+    "the delivery lead can block unfavourable findings before they are submitted"
+  ],
+  "verify promised value after investment": [
+    "measure actual gains against the original baseline and the forecast",
+    "the savings measured are in line with the approved forecast",
+    "the baseline includes a retired service unconnected to the rollout"
+  ],
+  "estimate exposure before safeguards": [
+    "model the outage without counting any mitigating measures",
+    "loss estimates separate out the scenario with no protection",
+    "the calculation takes for granted that existing failover will work"
+  ],
+  "estimate what remains after treatment": [
+    "work out the remaining impact again based on verified protections and exclusions",
+    "exposure after treatment is quantified for every service",
+    "the estimate gives credit for controls that are merely on order"
+  ],
+  "understand combined exposure across units": [
+    "model one shared shock hitting all affected divisions",
+    "portfolio forecasts account for losses occurring at the same time",
+    "the model treats failures as independent even though they share a provider"
+  ],
+  "notice changes outside the current register": [
+    "revisit scenarios whenever credible new capabilities emerge",
+    "the revised scenarios capture recent changes in external capabilities",
+    "new evidence is recorded but cannot prompt a reassessment until next year"
+  ],
+  "compare existing protection with requirements": [
+    "check the controls actually in place against the outcomes required",
+    "each unmet requirement is linked to a remediation owner",
+    "the comparison counts planned controls as if they were already operating"
+  ],
+  "rank uncertainty when reliable financial inputs are scarce": [
+    "rate risks on agreed likelihood and impact bands and document the reasoning",
+    "reviewers give comparable ratings for the benchmark scenarios",
+    "each division interprets high impact in its own different way"
+  ],
+  "identify which uncertain inputs could reverse a decision": [
+    "test frequency and impact estimates across plausible ranges",
+    "the recommendation identifies points at which the decision would reverse",
+    "the range leaves out severe outcomes that are credible"
+  ],
+  "remove an exposure by ending the activity": [
+    "cancel the venture and unwind everything that depends on it",
+    "the business no longer carries out the activity creating the exposure",
+    "a legacy reseller still carries out the same processing"
+  ],
+  "allocate part of a potential loss to another party": [
+    "negotiate coverage that states exclusions and limits clearly",
+    "an endorsed agreement provides cover for the specified loss event",
+    "a sublimit leaves most of the forecast cost uncovered"
+  ],
+  "reduce the likelihood or impact of loss": [
+    "introduce independent verification for payments of high value",
+    "matched samples of transactions show errors have fallen",
+    "the sample leaves out the period of peak volume"
+  ],
+  "retain a tolerable exposure by explicit decision": [
+    "get written approval to retain the risk from the delegated owner",
+    "a signed decision captures the retained exposure and its review date",
+    "the person who signed has no delegation for this type of loss"
+  ],
+  "refer exposure beyond delegated tolerance": [
+    "pass the decision up to the authorised enterprise forum",
+    "the correct higher authority reviewed the exposure in question",
+    "the forum lacked a quorum to make the binding decision"
+  ],
+  "give early warning that exposure is increasing": [
+    "monitor the share of overdue privilege reviews against a trigger",
+    "management receives timely alerts as thresholds are approached",
+    "late data turns up after the chance to intervene has passed"
+  ],
+  "ensure agreed remediation actually has an accountable lead": [
+    "appoint a single accountable delivery lead with agreed milestones",
+    "a named individual tracks and reports progress against each due date",
+    "the named owner has no authority to obtain delivery resources"
+  ],
+  "set handling according to sensitivity": [
+    "set out sensitivity tiers and the handling rules for each",
+    "sampled files are handled according to their assigned protection tier",
+    "derived datasets no longer carry the original restrictions"
+  ],
+  "choose proportionate safeguards": [
+    "weigh each candidate measure by its expected risk reduction and its cost",
+    "the measures chosen address the priority loss scenarios",
+    "one critical scenario was left out of the comparison"
+  ],
+  "match future skills to expected workload": [
+    "forecast review demand and close the gap in skills",
+    "qualified staff coverage meets the forecast level of demand",
+    "the forecast assumes there will be no absences or turnover"
+  ],
+  "tailor learning to specific responsibilities": [
+    "build hands-on exercises tailored to each job family",
+    "assessments for each role show better task performance",
+    "the answers were handed out before the assessment took place"
+  ],
+  "fund continuing operations alongside delivery": [
+    "set aside recurring operating funds before starting procurement",
+    "the approved allocations cover the entire period of support",
+    "the allocation assumes maintenance costs nothing once the warranty ends"
+  ],
+  "control temporary departures from mandatory rules": [
+    "require compensating measures and an expiry date for each waiver",
+    "every active waiver shows a review that was completed on time",
+    "approvals are renewed automatically without any reassessment"
+  ],
+  "introduce controls with manageable disruption": [
+    "run a pilot at representative sites with rollback criteria",
+    "results from the pilot support a staged release approach",
+    "the pilot sites do not process any payroll transactions"
+  ],
+  "assess a provider before engagement": [
+    "assess the relevant safeguards before the contract is awarded",
+    "assessment before award confirms the provider has the required controls",
+    "the evidence relates to a different line of service"
+  ],
+  "manage downstream service dependencies": [
+    "require downstream processors to be disclosed and assured",
+    "the approved partners that process data are shown on the service maps",
+    "temporary transcription firms are missing from the list"
+  ],
+  "preserve control when changing suppliers": [
+    "rehearse exporting and transferring data before the contract expires",
+    "a replacement provider can read the records that were transferred",
+    "only recent records have been successfully transferred so far"
+  ],
+  "detect degradation between formal reviews": [
+    "introduce health checks that escalate when thresholds are crossed",
+    "alerts from failed checks quickly reach the responsible operator",
+    "the checks only work while the failing component remains online"
+  ],
+  "show whether delivery meets agreed service targets": [
+    "measure how resolution performance compares with agreed commitments",
+    "reports show what proportion was resolved within target",
+    "reopened tickets are dropped from the denominator"
+  ],
+  "tailor messages to interested parties": [
+    "match the decisions each audience makes to suitable reporting formats",
+    "recipients can tell what action is required of them",
+    "regional decision makers are never sent the briefing"
+  ],
+  "prevent unresolved findings from disappearing": [
+    "keep a central register until remediation has been verified",
+    "closed issues carry evidence that retesting was successful",
+    "the retesting did not cover the production population that was affected"
+  ],
+  "establish how disruption harms operations over time": [
+    "quantify with business owners how harm grows over time",
+    "recovery priorities are set according to the agreed loss curves",
+    "the analysis disregards the cut-off times for settlement"
+  ],
+  "maintain essential functions during disruption": [
+    "agree fallback business procedures that will actually work",
+    "critical requests keep flowing during a simulated outage",
+    "the fallback depends on the sign-in service that is unavailable"
+  ],
+  "restore technical services after disruption": [
+    "document and rehearse a restoration ordered by dependency",
+    "services that were rebuilt meet their agreed recovery commitments",
+    "timing only begins once infrastructure has been provisioned"
+  ],
+  "assign response urgency consistently": [
+    "define shared severity criteria that are based on impact",
+    "independent responders rate comparable cases the same way",
+    "the criteria disregard how many customers are affected"
+  ],
+  "clarify operational authority in a crisis": [
+    "appoint a controller and set out the line of succession",
+    "teams follow a single documented chain for decisions",
+    "no deputy stands in when the controller is absent overnight"
+  ],
+  "explore decisions safely through discussion": [
+    "run a facilitated scenario where the decision prompts change as it unfolds",
+    "participants resolve the escalation dilemmas presented in the simulation",
+    "the facilitator hands over every decision ahead of time"
+  ],
+  "prepare for time-sensitive external reporting": [
+    "keep up reporting triggers and contacts that counsel has reviewed",
+    "drills reach the right recipients within the required timeframes",
+    "the contact list leaves out one of the affected jurisdictions"
+  ],
+  "distinguish urgent incidents from routine events": [
+    "assess credibility and business impact when reports arrive",
+    "incidents with high impact are given priority attention",
+    "cases closed automatically never reach the reviewed queue"
+  ],
+  "limit ongoing harm while preserving response options": [
+    "apply targeted restrictions as set out in the response plan",
+    "unauthorised transfers stop across the monitored channels",
+    "a second integration keeps carrying out the same transfers"
+  ],
+  "retain reliable information for investigation": [
+    "protect the original records and log access and custody",
+    "investigators can confirm integrity and the handling history",
+    "the preserved records only start after the first suspected event"
+  ],
+  "remove the confirmed cause before normal service": [
+    "fix the source configuration and every affected copy",
+    "affected assets now match the corrected baseline when checked",
+    "the defect remains present in the deployment template"
+  ],
+  "decide when business use can safely resume": [
+    "require integrity checks and business approval before release",
+    "the responsible owners sign off reconciled service results",
+    "pending transactions were left out of the reconciliation"
+  ],
+  "provide coordinated updates during uncertainty": [
+    "send verified facts through an authorised spokesperson",
+    "each public update keeps known facts apart from estimates",
+    "every update depends on an assessment that has been withdrawn"
+  ],
+  "turn response lessons into lasting change": [
+    "assign corrective actions and rehearse the revised process",
+    "follow-up exercises show that handovers are working better",
+    "the exercise leaves out the offshore team that was involved"
+  ],
+  "prevent unauthorised disclosure": [
+    "restrict who can read it to approved groups",
+    "access tests block readers who are not authorised",
+    "a public preview still exposes the figures"
+  ],
+  "prevent undetected unauthorised changes": [
+    "check approved content against the records that were submitted",
+    "invoices that were altered fail the verification check",
+    "the account number is not included in the comparison"
+  ],
+  "keep authorised services accessible when needed": [
+    "provide backup processing capacity that has been proven through testing",
+    "transactions keep running through a simulated equipment fault",
+    "a single power feed supplies both of the units"
+  ],
+  "attribute actions to responsible identities": [
+    "insist on personal identities and activity trails that are protected",
+    "recorded changes can be traced to named operators",
+    "all automated changes show up under one generic user"
+  ],
+  "investigate relevant risks before commitment": [
+    "assess the target's exposures before giving approval",
+    "acquisition decisions take verified inherited risks into account",
+    "the assessment leaves out subsidiaries acquired recently"
+  ],
+  "handle conflicting professional duties responsibly": [
+    "declare the conflict and ask for an independent reassignment",
+    "a reviewer with no conflict decides on the bid",
+    "the original reviewer continues to set the scoring criteria"
+  ],
+  "prevent one person completing conflicting critical functions": [
+    "keep initiation of payments separate from their approval",
+    "each payment is cleared by different authorised individuals",
+    "both identities are in the hands of the same individual"
+  ],
+  "assign authority over business use": [
+    "appoint an accountable decision maker from the business",
+    "decisions about use carry documented approval from the owner",
+    "the named owner can administer storage yet has no decision authority"
+  ],
+  "collect only what an approved purpose requires": [
+    "remove fields that are not needed for registration",
+    "registration collects only the attributes that are necessary",
+    "optional tracking continues to collect identity documents"
+  ],
+  "define how long records should survive": [
+    "define disposal periods by record type and any applicable holds",
+    "eligible records are removed from storage on schedule",
+    "archives were not included in the schedule"
+  ],
+  "prevent recovery from retired storage": [
+    "apply sanitisation suited to the media and verify it worked",
+    "records of disposal confirm each drive was successfully treated",
+    "several serial numbers relate to replacement disks"
+  ],
+  "separate direct identifiers from analytical records": [
+    "replace identifiers and keep the mapping restricted separately",
+    "analysts can link visits without seeing any direct identifiers",
+    "those same analysts are able to download the lookup table"
+  ],
+  "trace how information changes across systems": [
+    "record the source fields and the history of transformations",
+    "a sampled feature can be traced back to its original collection",
+    "an undocumented enrichment alters values further downstream"
+  ],
+  "control where information is stored": [
+    "limit where data is stored and check where replicas sit",
+    "the inventory confirms active datasets sit in approved locations",
+    "disaster recovery copies are held outside the approved regions"
+  ],
+  "preserve restrictions when a dependency fails": [
+    "block protected actions whenever permission cannot be confirmed",
+    "outage trials refuse transfers that have not been verified",
+    "a timeout path still approves instructions sitting in the queue"
+  ],
+  "retain protection after one safeguard fails": [
+    "add independent safeguards at the application and data layers",
+    "secondary controls stop prohibited access during a drill",
+    "every layer depends on the same compromised decision source"
+  ],
+  "check permission on every protected access": [
+    "check authorisation again for every protected request",
+    "links that were valid before no longer work after revocation",
+    "a cached copy gets around the current permissions"
+  ],
+  "reduce unnecessary system capabilities": [
+    "turn off components that fall outside its required purpose",
+    "the verified baseline includes only the functions that are required",
+    "an update brings back modules that are not used"
+  ],
+  "protect cryptographic material throughout its lifecycle": [
+    "control how keys are generated, stored, recovered and retired",
+    "lifecycle records track each key whether active or retired",
+    "recovery copies that are not tracked remain with former staff"
+  ],
+  "verify message origin and detect modification": [
+    "sign each release and check it using trusted publisher keys",
+    "unauthorised changes cause release verification to fail",
+    "the verifier will accept any signing identity at all"
+  ],
+  "prevent workloads interfering across trust boundaries": [
+    "keep execution and storage contexts separate for each tenant",
+    "tests attempting modification across tenants are refused",
+    "one shared background worker disregards tenant context"
+  ],
+  "separate traffic between zones with different exposure": [
+    "put guests in their own separate restricted zone",
+    "guest traffic is unable to reach protected business services",
+    "the zones are linked by a secondary wireless bridge"
+  ],
+  "protect information while crossing untrusted links": [
+    "require transport that is both authenticated and encrypted",
+    "sampled connections keep payloads confidential while in transit",
+    "the final hop transmits the same payload in clear text"
+  ],
+  "allow both services to verify their counterpart": [
+    "require both peers to check each other's unique credential",
+    "each peer refuses identities it does not trust",
+    "every partner uses one shared client credential"
+  ],
+  "check device eligibility before granting connectivity": [
+    "check identity and device posture when devices connect",
+    "unapproved devices are given only restricted connectivity",
+    "the wired estate skips the eligibility checks"
+  ],
+  "maintain communication after a carrier outage": [
+    "arrange independent network paths that follow diverse routes",
+    "traffic keeps flowing when the primary circuit is lost",
+    "the same failed exchange carries both of the paths"
+  ],
+  "verify authenticity of signed name resolution data": [
+    "turn on validation against a trusted DNSSEC chain",
+    "answers that carry invalid signatures are rejected",
+    "the fallback resolver has validation switched off"
+  ],
+  "restrict unapproved external destinations": [
+    "restrict egress to destinations with a justified service need",
+    "attempts to reach unapproved outbound destinations are denied",
+    "workloads can still use an unrestricted proxy"
+  ],
+  "establish who an applicant is before enrolment": [
+    "confirm identity evidence by checking it with trusted sources",
+    "sampled enrolments tie applicants to evidence that was verified",
+    "the evidence is never linked to the person who presents it"
+  ],
+  "require distinct kinds of authentication evidence": [
+    "insist on independent factors that come from separate categories",
+    "logins need both a possession factor and a knowledge factor",
+    "account recovery accepts a single weak shared secret"
+  ],
+  "accept identity assertions across an agreed trust boundary": [
+    "set up trusted issuer relationships with explicit validation of claims",
+    "partner users sign in through approved external issuers",
+    "assertions intended for unrelated recipients are accepted"
+  ],
+  "assign permissions through job functions": [
+    "define a standard set of permissions for cashiers",
+    "what cashiers can access agrees with the approved job profile",
+    "direct grants quietly add to the standard profile"
+  ],
+  "make access decisions using contextual properties": [
+    "assess properties of the subject and resource when each decision is made",
+    "tests show decisions change as relevant properties change",
+    "clearance data is drawn from a self-description users can edit"
+  ],
+  "limit the duration of elevated privileges": [
+    "grant temporary elevation only for approved work windows",
+    "elevated permissions lapse once the authorised work ends",
+    "privileged sessions carry on indefinitely after the grant expires"
+  ],
+  "withdraw access when a relationship ends": [
+    "trigger coordinated removal of accounts and sessions when someone leaves",
+    "checks on departing staff confirm their access is gone from connected applications",
+    "local accounts sit outside the termination feed"
+  ],
+  "set boundaries for authorised review": [
+    "record which systems are permitted, their owners and what is excluded",
+    "review activity stays within the signed boundaries",
+    "the signatory has no authority over one listed partner system"
+  ],
+  "make findings relevant to the intended population": [
+    "select a sample that spans locations and risk categories",
+    "the selection reflects the relevant population of operations",
+    "outsourced processing falls outside the sampling frame"
+  ],
+  "verify that a control worked over time": [
+    "inspect real decisions made over several review cycles",
+    "completed reviews show corrective action was taken on time",
+    "only successful cases were kept for inspection"
+  ],
+  "assess whether a proposed control could meet its objective": [
+    "compare the workflow logic with the independence that is required",
+    "the workflow specification enforces approval by an independent party",
+    "delegation rules let approval be routed back to the requester"
+  ],
+  "verify a claim through independent sources": [
+    "verify reported outcomes by comparing them with customer records",
+    "independent timestamps match what the supplier claims",
+    "both reports come from a single supplier file that can be edited"
+  ],
+  "detect loss of previously verified behaviour after change": [
+    "rerun the relevant privacy cases that previously passed",
+    "historical safeguards continue to pass after the release",
+    "the suite does not include the affected integration"
+  ],
+  "confirm a specific reported weakness has been corrected": [
+    "rerun the original authorised control test once the fix is delivered",
+    "the requirement that failed now passes under comparable conditions",
+    "the follow-up looked at a different environment"
+  ],
+  "prevent unreviewed modifications to live services": [
+    "require emergency change records and a timely retrospective review",
+    "every live modification can be matched to an authorised change record",
+    "automatic configuration changes are not being logged"
+  ],
+  "maintain a known approved system state": [
+    "check the actual settings against baselines held under version control",
+    "reconciliations show the fleet uses approved settings",
+    "servers that are disconnected are left out without any notice"
+  ],
+  "reconstruct a reliable order of events across hosts": [
+    "set clocks from trusted time sources and keep watch for drift",
+    "records across systems agree within the accepted timing error",
+    "a collector replaces source times on messages that arrive late"
+  ],
+  "document who handled an exhibit and when": [
+    "log every transfer of the item and each secure handover",
+    "each handover ties one custodian to a recipient who is documented",
+    "an overnight loan has no record of being returned"
+  ],
+  "set a target duration for restoration": [
+    "agree a deadline for resuming the service after disruption",
+    "the measured recovery time meets the agreed target",
+    "the timer stops before users are able to transact"
+  ],
+  "bound the age of recoverable data": [
+    "set an acceptable rollback point and match protection frequency to it",
+    "restored records fall within the approved window for data loss",
+    "the test leaves out delayed replication during peak load"
+  ],
+  "detect inappropriate entry to restricted facilities": [
+    "watch controlled entrances and investigate any anomalies",
+    "unapproved entries raise alerts that are then investigated",
+    "the side entrances are not monitored at all"
+  ],
+  "anticipate misuse and trust failures during design": [
+    "review the data flows and find assumptions that are violated",
+    "design changes respond to the documented misuse scenarios",
+    "the model does not consider third-party callbacks"
+  ],
+  "inspect implementation decisions before integration": [
+    "require someone independent to examine changes to sensitive code",
+    "recorded reviews cover significant changes before they are merged",
+    "an approved patch is swapped out after it was reviewed"
+  ],
+  "identify products that contain a particular component": [
+    "produce a versioned software bill of materials",
+    "each release can be traced to the component versions it includes",
+    "the inventory does not list nested dependencies"
+  ],
+  "demonstrate where a release came from": [
+    "capture and check the identity of the source, the builder and the artefact",
+    "deployment digests match build records that are authenticated",
+    "any project is able to issue equivalent build attestations"
+  ],
+  "keep production credentials outside source and distribution packages": [
+    "pull narrowly scoped credentials from a managed store for secrets",
+    "released packages do not contain any embedded credentials",
+    "build logs still expose the values that were retrieved"
+  ],
+  "make initial installations safe without manual hardening": [
+    "begin deployments with visibility set to private",
+    "new installations limit content to approved viewers",
+    "public visibility is still picked by the automated installer"
+  ],
+  "block distribution when mandatory security conditions fail": [
+    "make approval of a release depend on the required checks",
+    "failing builds are unable to move through the release pipeline",
+    "a manual promotion path skips the mandatory checks"
+  ],
+  "confirm a sensitive request outside the originating conversation": [
+    "ring a known number taken from the approved directory",
+    "staff confirm payment changes using a separate trusted channel",
+    "the callback numbers came from the original messages"
+  ],
+  "respond safely to an unexpected sign-in approval": [
+    "decline the unexpected request and report it straight away",
+    "approvals that were not requested are refused and investigated",
+    "staff eventually give in and accept after repeated prompts"
+  ],
+  "encourage early disclosure of mistakes": [
+    "provide a private route for incidents with supportive follow-up",
+    "staff report mistakes quickly through the designated channel",
+    "reports are visible in a staff feed with no restrictions"
+  ],
+  "prevent entry based on appearance alone": [
+    "send the visitor to reception for authorisation",
+    "visitors are admitted only once the sponsor has confirmed",
+    "visitors without an escort can skip reception at shift change"
+  ],
+  "limit casual viewing of sensitive work": [
+    "turn screens away and hide details that are not needed",
+    "a walk-through reveals no customer information on display",
+    "positions in the queue shift during busy periods"
+  ],
+  "avoid sending material to a similarly named contact": [
+    "confirm the complete address of every recipient before sending",
+    "sampled messages were delivered to the intended recipients",
+    "distribution lists contain hidden members outside the organisation"
+  ],
+  "distinguish genuine assistance from unsolicited instructions": [
+    "raise a ticket through the known service desk",
+    "each support action can be tied to a verified service request",
+    "requests are taken from callers who have not been authenticated"
+  ],
+  "maintain distinct strong credentials across services": [
+    "offer an approved vault that generates unique passwords",
+    "reuse checks find a different credential for each service",
+    "several accounts still use shared fallback passwords"
+  ],
+  "use a sign-in credential bound to the intended online service": [
+    "enable approved public key authentication bound to the origin",
+    "sign-in tests succeed only at the registered service",
+    "the same account still allows a weak password-only fallback"
+  ],
+  "end active access after a device is lost": [
+    "cancel all active sessions through the account service",
+    "existing sessions on the lost device no longer work",
+    "a connected app keeps its own separate long-lived session"
+  ],
+  "retain emergency access if a second factor is unavailable": [
+    "store approved one-time backup codes somewhere safe and separate",
+    "a supervised recovery works without the original phone",
+    "the only copy is kept on that same phone"
+  ],
+  "check whether existing permissions are still justified": [
+    "ask managers to review entitlements and remove outdated ones",
+    "present membership lines up with active business responsibilities",
+    "access inherited through groups was left out of the review"
+  ],
+  "keep powerful rights out of everyday activity": [
+    "keep an elevated identity solely for authorised administration",
+    "everyday browsing takes place under standard accounts",
+    "standard accounts are still able to perform every administrative action"
+  ],
+  "protect unattended signed-in workstations": [
+    "turn on automatic locking and lock the screen when stepping away",
+    "unattended devices need fresh authentication before use",
+    "a meeting application stops the screen locking for hours"
+  ],
+  "retain access to vendor security fixes": [
+    "plan a migration to a release that is still maintained",
+    "the inventory verifies that versions in use are supported",
+    "an essential plug-in is already out of support"
+  ],
+  "confirm a required fix reached actual devices": [
+    "confirm the installed version and whether the update completed",
+    "endpoints report that the corrected version is running",
+    "the inventory was gathered before the rollout happened"
+  ],
+  "protect stored information on a powered-off lost laptop": [
+    "mandate centrally managed encryption of the whole disk with secure key recovery",
+    "storage cannot be read offline without the right key",
+    "the recovery keys are kept attached to the laptop bags"
+  ],
+  "limit execution to authorised software": [
+    "enforce a maintained list of applications that may run",
+    "software that has not been approved is stopped from executing",
+    "users can grant their own exceptions with no review"
+  ],
+  "identify equipment that needs protection": [
+    "match assigned assets against enrolment records and return records",
+    "sampled devices show a current owner and status",
+    "off-site loan pools are never added to the register"
+  ],
+  "protect connections to internal services while travelling": [
+    "connect through the managed and authenticated remote access service",
+    "remote work connects through the protected access path",
+    "an older entry point still accepts sessions with no protection"
+  ],
+  "control use of portable storage": [
+    "allow portable media only on authorised managed devices",
+    "drives that are not registered cannot be used on managed machines",
+    "machines in meeting rooms are exempt from the restrictions"
+  ],
+  "prevent reuse beyond the approved reason for collection": [
+    "test the new purpose against the authorised uses before sharing anything",
+    "approved processing aligns with the purposes that were documented",
+    "the review overlooks secondary analytics carried out by a supplier"
+  ],
+  "remove sensitive details from a shared copy": [
+    "strip out restricted content and check the exported version",
+    "no restricted passages can be retrieved from the released file",
+    "the review covered visible pages but did not inspect attachments"
+  ],
+  "limit collaboration to intended recipients": [
+    "give named collaborators only the permissions they actually need",
+    "unauthorised visitors are unable to open the shared material",
+    "an inherited public link has not been switched off"
+  ],
+  "prevent information recovery from unwanted paper": [
+    "arrange locked collection and confidential destruction that is verified",
+    "paper handed over reconciles with the receipts for destruction",
+    "cleaners take away overflow before it is collected"
+  ],
+  "remove hidden contextual information before release": [
+    "inspect the document properties and remove any unneeded history",
+    "exported properties hold only information meant to be public",
+    "a copy with tracked changes is bundled with the publication"
+  ],
+  "stop inaccurate personal records driving further decisions": [
+    "fix the authoritative source and reconcile copies further downstream",
+    "statements issued afterwards use the address that was verified as current",
+    "a nightly import puts the outdated value back"
+  ],
+  "exercise software without copying live customer records": [
+    "generate made-up records covering the test conditions that are needed",
+    "training exercises run without using direct extracts from production",
+    "rare examples recreate real records that can be identified"
+  ],
+  "keep sensitive prompts within authorised processing arrangements": [
+    "shift permitted tasks onto a reviewed service whose data terms are suitable",
+    "work records show restricted prompts remain inside approved channels",
+    "the approved interface sends content to an unreviewed provider"
+  ],
+  "distinguish supported claims from invented model output": [
+    "verify each material claim by consulting the original records",
+    "sampled findings link to genuine supporting passages",
+    "the references are real but contradict the claims"
+  ],
+  "prevent external content changing an assistant’s assigned task": [
+    "handle retrieved text as untrusted data while holding firm task boundaries",
+    "approved tests show adversarial content is unable to change authorised actions",
+    "attachments are processed by a secondary agent with fewer restrictions"
+  ],
+  "reserve consequential actions for an informed person": [
+    "have a reviewer confirm the precise refund amount before it is paid",
+    "payments match the proposed actions that were independently reviewed",
+    "someone can change the amount once sign-off is given"
+  ],
+  "limit which systems an assistant can affect": [
+    "strip out capabilities it does not need and narrow its service identity",
+    "the assistant is only able to carry out its assigned tasks",
+    "a delegated helper keeps broad administrative permissions"
+  ],
+  "notice deteriorating model quality after release": [
+    "compare performance with fresh labelled cases as time passes",
+    "trend reports show recall falling on current cases",
+    "labels are only applied to alerts escalated automatically"
+  ],
+  "restore a prior safe release after a regression": [
+    "roll back under change control to the most recent validated configuration",
+    "behaviour after restoration meets the original acceptance checks",
+    "the prior version now consumes input data that is incompatible with it"
+  ],
+  "give responders actionable initial facts": [
+    "report the time, affected asset and symptoms observed through the incident channel",
+    "tickets hold enough context for an investigation to begin",
+    "reported times across countries do not state which local time zone applies"
+  ],
+  "reach the right responder for an urgent case": [
+    "use the approved urgent contact and confirm it was received",
+    "time-critical reports reach the duty officer quickly",
+    "alerts after hours are sent to a mailbox nobody watches"
+  ],
+  "limit spread from a device showing confirmed malicious activity": [
+    "follow the authorised isolation procedure and let responders know",
+    "the affected device no longer touches shared records",
+    "another network connection to the device is still live"
+  ],
+  "establish a defensible sequence of actions": [
+    "merge the timestamped records into one reconciled chronology",
+    "the sequence agrees with events recorded independently",
+    "a discrepancy between clocks has still not been resolved"
+  ],
+  "give affected people consistent verified instructions": [
+    "share approved guidance for customers and the routes for updates",
+    "support channels give the same verified next steps",
+    "an out-of-date automated reply conflicts with what staff advise"
+  ],
+  "preserve responsibility during a change of responders": [
+    "document outstanding tasks and obtain clear acceptance of each one",
+    "each unresolved action has an owner who received it",
+    "the listed recipients cannot access the cases assigned to them"
+  ],
+  "ensure an incident meets agreed completion conditions": [
+    "confirm recovery, remaining impact and required follow-up before closing",
+    "closure records show every required check was completed",
+    "the checks leave out customers newly found to be affected"
+  ],
+  "retain recoverable data after primary storage failure": [
+    "place protected copies within an independent failure domain",
+    "a copy remains intact if the primary platform is lost",
+    "both stores share one administrator credential that can destroy data"
+  ],
+  "establish whether saved information can be put back into use": [
+    "recreate a representative service during a rehearsal kept in isolation",
+    "recovered files open and reconcile with the expected totals",
+    "the rehearsal relies on a key that would be unavailable during disruption"
+  ],
+  "return to an earlier state after accidental edits": [
+    "keep historical revisions and make sure they are protected",
+    "an earlier correct revision can still be recovered",
+    "revisions expire before errors are usually noticed"
+  ],
+  "reach essential personnel without normal collaboration tools": [
+    "test an alternative call tree that is kept up to date",
+    "duty staff acknowledge an exercise run over an alternate channel",
+    "the tree's only copy is stored in the unavailable platform"
+  ],
+  "maintain urgent work while automation is offline": [
+    "follow the approved offline procedure using numbered records",
+    "essential requests keep going with references that can be traced",
+    "paper capacity lasts only the first hour of a day-long outage"
+  ],
+  "prevent missing or duplicate transactions after service returns": [
+    "match temporary records with restored transactions before posting them",
+    "each valid request corresponds to exactly one completed order",
+    "cancelled requests were left out of the comparison"
+  ],
+  "expose dependencies through a realistic team exercise": [
+    "run a joint drill that includes realistic service interruptions",
+    "teams achieve the agreed objectives during the drill",
+    "participants get unplanned help from specialists who would normally be unavailable"
+  ],
+  "clarify who handles a shared cloud duty": [
+    "document who is responsible for each shared service task",
+    "every task has an agreed party who is accountable",
+    "the provider rejects responsibilities set out only in an internal memo"
+  ],
+  "distinguish observation from inference": [
+    "distinguish what is confirmed from hypotheses and questions still open",
+    "reports show the evidence behind each material conclusion",
+    "an automated summary reports guesses as if they were confirmed events"
+  ],
+  "prepare affected users before introducing a new safeguard": [
+    "send targeted instructions and support arrangements before the release",
+    "users complete the new workflow in a readiness check",
+    "night shift staff did not receive any of the briefings"
+  ],
+  "allow legitimate participation despite different user needs": [
+    "provide an accessible route that offers the same level of protection",
+    "affected users can complete verification on their own",
+    "the alternative quietly leaves out an essential verification step"
+  ],
+  "obtain competent advice when work exceeds authority": [
+    "pause the decision and seek advice from the authorised owner",
+    "the decision goes to a qualified reviewer with delegated authority",
+    "the reviewer's authority does not extend to this export category"
+  ],
+  "retain operational skills during staff changes": [
+    "pair up a successor and have them demonstrate the task",
+    "a successor carries out the procedure without assistance",
+    "the departing colleague continues to provide an undocumented key"
+  ],
+  "close an identified competence gap through learning": [
+    "set practical learning goals together and plan supervised exercises",
+    "learners show they can do the required task in a realistic assessment",
+    "the exercise does not test judgement in ambiguous cases"
+  ],
+  "identify the force behind a proposed change": [
+    "find out why the organisation needs this change now",
+    "the sponsor connects the initiative to a shift in an external market",
+    "the market assumption had been disproved before approval was given"
+  ],
+  "identify what creates value for stakeholders": [
+    "describe the valuable resources, both tangible and intangible",
+    "the scope covers reputation and critical information",
+    "the valuation overlooks the partner brand that a failure would expose"
+  ],
+  "show how work produces a valuable outcome": [
+    "map the activities and hand-offs from request through to delivery",
+    "stakeholders confirm the operating model from end to end",
+    "the model ends before the outsourced delivery stage"
+  ],
+  "represent interests affected by architecture decisions": [
+    "identify the groups affected and draw out their concerns",
+    "design inputs cover both customer and operational perspectives",
+    "users who rely on assisted service were not included"
+  ],
+  "establish where business activity occurs": [
+    "map where the business operates and the regional constraints that apply",
+    "the design scope takes account of local operating locations",
+    "remote processing sites do not appear on the map"
+  ],
+  "capture when activities and commitments matter": [
+    "work out the business calendars, deadlines and busiest periods",
+    "service expectations treat the critical periods differently from others",
+    "the calendar does not include extensions at month end"
+  ],
+  "set the boundaries of design responsibility": [
+    "settle the business boundary and state the exclusions explicitly",
+    "sponsors approve the capabilities and interfaces that are covered",
+    "an integration that was excluded delivers a required business outcome"
+  ],
+  "establish the business situation before proposing security concepts": [
+    "record business assets, motivations and the context in which it operates",
+    "business representatives recognise the environment they operate in",
+    "the model covers nothing beyond the technology platforms"
+  ],
+  "describe the intended security strategy in business terms": [
+    "set out guiding security concepts along with the objectives for control",
+    "sponsors are able to explain the intended protection strategy",
+    "the strategy cannot be linked to any business need"
+  ],
+  "express required security services independent of technology": [
+    "model how services behave and interact in abstract terms",
+    "service definitions stay valid when technologies are replaced",
+    "the model relies on proprietary semantics that are not documented"
+  ],
+  "select types of mechanisms to realise logical services": [
+    "select suitable mechanisms to protect data in transport",
+    "the designed mechanisms fulfil the logical service contract required",
+    "a chosen mechanism protects only half the required route"
+  ],
+  "specify concrete products and configuration details": [
+    "specify the implementations, versions and configurations that are compatible",
+    "components as installed agree with the approved build specifications",
+    "the specification points to a library that is unsupported"
+  ],
+  "sustain and measure protection throughout operation": [
+    "assign responsibilities for service operation, maintenance and performance",
+    "operational reviews show the service performance is managed",
+    "responsibility for maintenance stops at project handover"
+  ],
+  "connect decisions across abstraction levels": [
+    "trace its mechanism and service back to the requirement behind them",
+    "a reviewer can follow an unbroken chain from component to purpose",
+    "the links point to a service objective that has been superseded"
+  ],
+  "express desired qualities in stakeholder vocabulary": [
+    "find out what qualities give the service its value for users",
+    "stakeholders name relevant qualities without reference to products",
+    "the list holds nothing but vendor feature labels"
+  ],
+  "give a selected quality a precise contextual meaning": [
+    "agree a plain-language meaning that suits this business context",
+    "both groups interpret the quality the same way in examples",
+    "one regional team applies a definition that conflicts"
+  ],
+  "resolve competing qualities according to business importance": [
+    "ask sponsors to rank competing qualities for the affected journey",
+    "the trade-off selected reflects the priorities that were agreed",
+    "the ranking leaves out a mandatory verification constraint"
+  ],
+  "specify how achievement of a business quality is measured": [
+    "define the population measured, the event boundaries and the formula",
+    "independent analysts arrive at the same indicator value",
+    "the calculation leaves out requests that are still waiting"
+  ],
+  "set a required value for an agreed indicator": [
+    "settle on a threshold and the period of measurement with the owner",
+    "a defined result leads to a clear pass or review decision",
+    "the threshold was set purely for current technical convenience"
+  ],
+  "assign accountability for a desired business quality": [
+    "appoint a business owner empowered to settle quality questions",
+    "a nominated sponsor examines results and signs off on trade-offs",
+    "the sponsor has no influence over any affected service"
+  ],
+  "combine relevant business qualities into an agreed requirements view": [
+    "bring together definitions, importance and measures around the business need",
+    "an approved profile informs comparisons between alternative designs",
+    "nobody updates the profile once the service changes purpose"
+  ],
+  "identify value security could make possible": [
+    "estimate the extra reach that trustworthy verification makes possible",
+    "the proposal records customer benefits that can be achieved",
+    "projected uptake counts customers who cannot use the new channel"
+  ],
+  "describe how uncertainty could damage an objective": [
+    "link plausible events to affected assets and business outcomes",
+    "stakeholders confirm that the sequence of harm is credible",
+    "the chain relies on an operational dependency that is impossible"
+  ],
+  "locate responsibility for a business risk decision": [
+    "identify which business authority is accountable for the exposure",
+    "the decision rests with the business owner who is accountable",
+    "the owner's mandate does not cover in-scope partner losses"
+  ],
+  "state the protective result required from an architecture": [
+    "define the outcome that must be maintained against the adverse scenario",
+    "the proposed design has a clearly stated protective aim",
+    "the stated aim leaves out the most severe consequence"
+  ],
+  "plan how safeguards will support a desired activity": [
+    "design proportionate trust services that let approved partners take part",
+    "eligible partners transact under the trust conditions that were agreed",
+    "the arrangement relies on manual approvals that cannot operate at scale"
+  ],
+  "compare alternative designs by business outcomes and uncertainty": [
+    "assess each option's benefits, residual exposures and lifecycle costs",
+    "the decision record compares feasible alternatives using common criteria",
+    "only one of the options includes its long-term support cost"
+  ],
+  "check the risk left by the selected architecture": [
+    "reassess the remaining scenarios while allowing for service limitations",
+    "accepted remaining risks are tied to the proposed design",
+    "the analysis assumes the new service will always be available"
+  ],
+  "state an enduring rule for design choices": [
+    "record the guiding rule together with its rationale and implications",
+    "design reviews apply a shared principle in a consistent way",
+    "the rule clashes with an external obligation that is binding"
+  ],
+  "identify who can issue binding direction": [
+    "clarify who holds the mandate to approve policy for this scope",
+    "published directives can be traced to an authorised decision body",
+    "the body's mandate had lapsed before approval was given"
+  ],
+  "translate broad intent into progressively specific rules": [
+    "work out local rules that remain true to the enterprise intent",
+    "operational instructions can be traced to higher-level policy",
+    "a local interpretation overturns the parent requirement"
+  ],
+  "manage a justified departure from an architectural rule": [
+    "record the alternative safeguards, who decided and when it expires",
+    "a time-limited departure is backed by documented compensating measures",
+    "nobody has ever tested the temporary alternative"
+  ],
+  "review proposed changes against established architecture": [
+    "set proportionate decision checkpoints before any commitment is made",
+    "material designs are reviewed while other options are still available",
+    "costly commitments are buried in preliminary agreements"
+  ],
+  "preserve why a particular trade-off was approved": [
+    "write down the assumptions, alternatives and reasoning that shaped the choice",
+    "a successor is able to reconstruct the original reasoning",
+    "the record leaves out the assumption behind most of the cost"
+  ],
+  "revise direction in light of operational experience": [
+    "feed trends in exceptions into a formal review of policy",
+    "recurring issues result in supported revisions to policy",
+    "only exceptions with low impact are passed to the review"
+  ],
+  "group activities under common security policy and authority": [
+    "draw boundaries around a common set of rules and accountability",
+    "assets are mapped to a governing authority and a coherent policy set",
+    "one included subsidiary operates under incompatible authority rules"
+  ],
+  "express reliance between independent parties": [
+    "state which claims are relied on and for which purposes",
+    "receiving services enforce the reliance conditions that were agreed",
+    "claims meant for training also authorise live transfers"
+  ],
+  "mediate exchanges between differently governed environments": [
+    "design a controlled interchange that applies the constraints of both domains",
+    "transfers between domains meet the agreed release and admission rules",
+    "batch transfers go through an alternate path with no mediation"
+  ],
+  "ensure participants interpret identifiers consistently": [
+    "qualify identifiers with the authoritative context in which they were issued",
+    "identities stay distinct across the participating organisations",
+    "an export loses the issuer field during reconciliation"
+  ],
+  "bound actions performed on another party’s behalf": [
+    "explicitly represent the delegator, the permitted scope and the expiry",
+    "actions taken under delegation stay inside the approved task limits",
+    "a downstream helper is able to extend its own delegation"
+  ],
+  "terminate reliance when an agreement ends": [
+    "define responsibilities for propagating revocation and ending sessions",
+    "relying parties quickly stop accepting authority that has been withdrawn",
+    "offline verifiers keep accepting stale trust data with no time limit"
+  ],
+  "coordinate responsibilities for a jointly managed environment": [
+    "agree joint oversight, decision rights and how escalation will work",
+    "both parties confirm who owns the shared responsibilities",
+    "the agreement never allocates responsibility for disputed decisions"
+  ],
+  "describe a capability by its expected behaviour": [
+    "define the service's inputs, outputs and behaviour when it fails",
+    "consumers agree on the observable behaviour in normal and exceptional cases",
+    "the specification does not say how incomplete requests are handled"
+  ],
+  "combine capabilities into an end-to-end protective result": [
+    "link identification, authorisation and enforcement of transactions together",
+    "the full payment journey enforces the intended decision",
+    "a retry path settles payments without any authorisation"
+  ],
+  "identify hidden reliance between supporting capabilities": [
+    "trace the upstream and shared services that support it",
+    "a dependency map reveals points of failure that are shared",
+    "both providers depend on an identity platform that is not documented"
+  ],
+  "apply an existing security capability to another suitable consumer": [
+    "assess how well the shared service fits each consumer's requirements",
+    "additional consumers achieve their objectives using the common design",
+    "one consumer needs a higher level of identity assurance"
+  ],
+  "define how parties request and exchange security decisions": [
+    "spell out explicit message meanings and how errors are returned",
+    "every consumer deals with refusals and uncertainty in the same way",
+    "one older interface interprets an unknown result as success"
+  ],
+  "place security responsibilities where they can be enforced": [
+    "allocate decision and enforcement functions to locations where they can work",
+    "sites enforce policy under the connectivity conditions they expect",
+    "local rules cannot be refreshed before they expire"
+  ],
+  "establish confidence in a capability’s claimed properties": [
+    "specify the relevant tests and the independent evidence to support them",
+    "reviewers confirm segregation against the agreed criteria",
+    "the assessment does not cover the shared administration plane"
+  ],
+  "formalise expected performance between provider and consumer": [
+    "agree measurable commitments for the business and the reporting terms",
+    "both parties accept a defined obligation for service performance",
+    "the agreed clock does not count queue delays that customers can see"
+  ],
+  "observe whether live protection continues to function": [
+    "gather live indicators and send exceptions to responders",
+    "service failures prompt operational action without delay",
+    "the monitor misses the overnight settlement periods"
+  ],
+  "evaluate delivered value against the attributes profile": [
+    "measure observed business results against the agreed quality targets",
+    "outcome measures show progress against what stakeholders expect",
+    "the average reported hides harm to a priority group"
+  ],
+  "ensure protection keeps pace with future demand": [
+    "forecast the workload and test it against planned service capacity",
+    "projected peak volumes satisfy the required performance targets",
+    "forecasts assume demand is spread evenly across time"
+  ],
+  "identify requirements affected by a proposed modification": [
+    "follow the proposed change through to dependent services and business objectives",
+    "the affected requirements are reassessed in a targeted way",
+    "the assessment overlooks changes in how the model's output behaves"
+  ],
+  "withdraw a capability without abandoning dependent users": [
+    "migrate consumers and check remaining dependencies before withdrawing it",
+    "dependent workflows succeed once the migration is complete",
+    "an annual workflow that runs rarely still calls the old service"
+  ],
+  "turn measured shortcomings into verified service improvements": [
+    "assign improvements and measure the outcomes again after implementation",
+    "later reviews confirm that the original gap has become smaller",
+    "the team altered how the metric was defined between reviews"
+  ],
+  "define which services and dependencies the security management system covers": [
+    "map the service interfaces and justify where the management boundary sits",
+    "an approved boundary covers external support dependencies",
+    "the scope leaves out a team that can access in-scope records"
+  ],
+  "explain which security controls are necessary and why": [
+    "record control choices, their implementation status and why any are excluded",
+    "a sampled risk traces to justified choices to include or exclude controls",
+    "the register leaves out exclusions without giving any explanation"
+  ],
+  "independently check whether the management system works as planned": [
+    "assign an impartial reviewer who samples against set criteria",
+    "independent samples show how the process satisfies the audit criteria",
+    "reviewers approve processes that they alone operate"
+  ],
+  "prevent a recurring management failure by addressing its cause": [
+    "find the cause, change the process and check it worked",
+    "later onboarding samples show the failure no longer recurs",
+    "tickets are closed after a reset without dealing with the repeat cause"
+  ],
+  "establish cybersecurity decision rights and risk expectations": [
+    "set the direction for risk and assign accountable decision makers",
+    "a supplier decision follows a documented path for authority and escalation",
+    "no one owns the decision once exposure goes beyond tolerance"
+  ],
+  "compare current security outcomes with desired outcomes": [
+    "compare the Current and Target Profiles and rank the gaps by priority",
+    "a funded roadmap ties the observed shortfalls to target outcomes",
+    "the target just copies the current profile and ignores business needs"
+  ],
+  "discover possible attacks by analysing abnormal activity": [
+    "correlate login signals and send anomalies to analysts",
+    "a simulated anomalous login is detected within the agreed time",
+    "logs are gathered but nobody ever reviews them for unusual patterns"
+  ],
+  "restore affected services following an incident": [
+    "restore a trusted service and report on recovery progress",
+    "business owners confirm that restored transactions meet recovery targets",
+    "a technical restart is called a success even though transactions failed"
+  ],
+  "establish the impact of losing confidentiality, integrity or availability": [
+    "judge the potential harm to operations and people for each security objective",
+    "an approved impact record justifies the rating given to each security objective",
+    "every system is given the same impact rating with no analysis"
+  ],
+  "tailor an appropriate set of controls to system risks": [
+    "tailor the control set and record inheritance and responsibility",
+    "a control plan allocates responsibility for both inherited and system controls",
+    "a copied baseline does not assign responsibilities for shared controls"
+  ],
+  "establish whether implemented controls deliver the intended results": [
+    "check implementation and results against the objectives of the assessment",
+    "repeatable tests show the controls are operating as intended",
+    "the assessment holds planned designs with no evidence of operation"
+  ],
+  "obtain a formal decision on residual system risk": [
+    "send the risk package to the authorising official for a decision",
+    "a dated decision sets out the accepted risks and operating conditions",
+    "the project team offers a test report in place of risk acceptance"
+  ],
+  "define which AI activities and organisational roles fall under management": [
+    "identify the relevant uses of AI, the roles and the organisational boundaries",
+    "the approved scope covers both purchased and internally developed AI",
+    "third-party AI use is excluded with no thought given to organisational responsibility"
+  ],
+  "understand potential effects of an AI service on people and society": [
+    "assess the impacts on affected groups and plan how to mitigate them",
+    "an assessment captures the affected groups, the consequences and the responses",
+    "overall accuracy conceals serious effects on a minority group"
+  ],
+  "choose proportionate safeguards for identified AI risks": [
+    "assign owners and deadlines for treatment and decisions on residual risk",
+    "priority risks have actions in place and owners who are accountable",
+    "high exposures are rated but have no action or decision attached"
+  ],
+  "check whether the AI management system remains suitable and effective": [
+    "present changes and evidence of performance to leadership for review",
+    "leadership minutes record decisions on improvement and the follow-up",
+    "management is given dashboards but never assesses how effective the programme is"
+  ],
+  "restrict which software can execute on managed endpoints": [
+    "apply and maintain rules governing execution of authorised software",
+    "a controlled test stops an unapproved executable while allowing approved tools",
+    "users can run unapproved programs even though an inventory exists"
+  ],
+  "limit when and where privileged roles can be used": [
+    "keep privileged work separate and remove administrator rights that are unnecessary",
+    "a sample confirms everyday activity runs under unprivileged accounts",
+    "shared administrator rights are regularly used for email"
+  ],
+  "restore important data and settings after destructive events": [
+    "practise restoring from protected backups together with the service owner",
+    "a timed recovery brings back usable data and settings",
+    "logs of successful copies are the only proof that recovery is possible"
+  ],
+  "require authentication using distinct factor types": [
+    "require users to present a suitable independent authentication factor",
+    "login tests confirm two distinct factors across the services in scope",
+    "two knowledge secrets are treated as separate types of factor"
+  ],
+  "identify the system boundary and information needing protection": [
+    "document the system's scope, the sensitivity of its data and external connections",
+    "an owner confirms the boundary and the classified information flows",
+    "an integration that carries sensitive records is absent from the system model"
+  ],
+  "adapt security guidance to a specific operating context": [
+    "choose the controls that apply and document the context and risk decisions",
+    "each risk scenario links to applicable controls and decisions that are justified",
+    "controls were chosen just by copying an unrelated system"
+  ],
+  "establish whether selected ISM safeguards are working": [
+    "sample the real configuration and gather test results that can be repeated",
+    "independent evidence confirms the sampled safeguards achieve their objectives",
+    "a self-declaration nobody checked is accepted as proof of effectiveness"
+  ],
+  "identify changes in system posture after approval": [
+    "set triggers for monitoring changes and assign owners to review them",
+    "a material change leads to documented reassessment and escalation",
+    "an earlier approval is assumed to cover all later changes"
+  ],
+  "understand the business environment before designing safeguards": [
+    "talk with stakeholders to learn the business drivers, assets and constraints",
+    "business owners confirm the service's drivers and scope",
+    "a product name is the only requirement that was recorded"
+  ],
+  "express a stakeholder priority as a measurable quality": [
+    "agree a measurable quality target with the business owner responsible",
+    "the owner approves a defined measure, a target and a review interval",
+    "a vague aspiration is accepted without any means of measuring it"
+  ],
+  "describe security service behaviour independently of products": [
+    "set out which logical services and decisions the policy calls for",
+    "a service model lays out functions and interactions without naming products",
+    "swapping a single product invalidates the whole description of required behaviour"
+  ],
+  "maintain assurance that a live service meets business targets": [
+    "assign operational measures and an owner responsible for corrective action",
+    "live results are checked against agreed targets and exceptions are acted on",
+    "assurance ends at deployment even though the service keeps changing"
+  ],
+  "secure agreement on the purpose and scope of an architecture initiative": [
+    "settle the intended outcomes, main stakeholders and boundaries with the sponsor",
+    "a sponsor endorses both the vision and the scope of work",
+    "the sponsor never signed up to the intended business outcome"
+  ],
+  "identify differences between baseline and target architectures": [
+    "set existing capabilities against the desired ones and log the gaps",
+    "the comparison reveals capabilities that are missing or redundant",
+    "the target is written up without comparing it to current capability"
+  ],
+  "sequence transition work around business priorities and dependencies": [
+    "rank the work packages and plan transitions that can actually work",
+    "a migration plan schedules prerequisites before the releases that depend on them",
+    "the schedule takes no account of a critical prerequisite"
+  ],
+  "check that delivery adheres to agreed architecture": [
+    "review conformance and resolve any deviations through a formal process",
+    "a conformance review records the decision and who owns remediation",
+    "deviations go into production without being reviewed"
+  ],
+  "prepare technical foundations for near-term features": [
+    "build the minimum shared capability before the features that depend on it",
+    "a feature team builds a working slice on the new foundation",
+    "planned features rely on infrastructure that no one will deliver"
+  ],
+  "make architectural investment visible in a delivery backlog": [
+    "create a prioritised enabler with an expected outcome for learning",
+    "a finished exploration settles the uncertainty about the integration",
+    "the investigation is recorded only in an architect's private notes"
+  ],
+  "specify a common quality constraint across features": [
+    "agree a measurable limit on latency and an acceptance test",
+    "integrated tests confirm the agreed threshold is met at peak load",
+    "every team has its own interpretation of acceptable performance"
+  ],
+  "inspect integrated behaviour across a delivery train": [
+    "demonstrate the integrated approval journey working for stakeholders",
+    "stakeholders see an end-to-end result across the participating teams",
+    "only slides of individual components are presented"
+  ],
+  "preserve why an internal design choice was made": [
+    "capture the options weighed, the chosen decision, trade-offs and owner",
+    "a successor can explain why the competing options were turned down",
+    "the record holds a diagram but no rationale for the decision"
+  ],
+  "give teams a repeatable design for the same trust boundary": [
+    "publish a reviewed design that states its prerequisites and limits",
+    "two independent teams build the same verified boundary design",
+    "the example leaves out assumptions about who controls partner identities"
+  ],
+  "control temporary departures from an internal design rule": [
+    "get time-limited approval with compensating measures and a named owner",
+    "a review confirms the exception was removed or reconsidered as scheduled",
+    "an emergency waiver has neither an expiry date nor a named owner"
+  ],
+  "connect a business objective to a tested control": [
+    "connect objectives to requirements, design decisions and test records",
+    "a reviewer traces a business objective through to a test result",
+    "test reports cannot be connected to any stated business need"
+  ],
+  "stop untrusted documents from directing an assistant’s actions": [
+    "separate retrieved content from instructions and apply action policy outside the model",
+    "a controlled test shows document text is unable to authorise external actions",
+    "uploaded text is able to give the assistant permission to send records"
+  ],
+  "limit automated actions to the user’s delegated scope": [
+    "limit tool permissions to drafting and require separate approval for payments",
+    "authorisation tests show the agent is unable to approve or release funds",
+    "an agent picks up standing payment rights from an administrator"
+  ],
+  "trace model inputs to authorised and trustworthy sources": [
+    "quarantine the update and check its source history and integrity before reuse",
+    "a versioned record links the dataset to reviewed sources and approvals",
+    "records with no attribution enter the training pipeline unreviewed"
+  ],
+  "prevent an assistant from retrieving another team’s restricted documents": [
+    "filter retrieval using the requester's identity and current document permissions",
+    "tests across teams confirm unauthorised passages never reach the model",
+    "every search runs under an unrestricted service account with no filtering"
+  ],
+  "catch plausible but unsupported claims before a decision": [
+    "check claims against authoritative passages and escalate answers that lack support",
+    "independent samples show the citations back up every material claim",
+    "a citation is trusted purely because its title appears credible"
+  ],
+  "identify deteriorating model performance in live use": [
+    "track labelled outcomes over time and start a review at agreed thresholds",
+    "recent matched samples show error rates broken down by period and population",
+    "accuracy at launch is the only measure kept after deployment"
+  ],
+  "confirm a high-risk instruction despite a convincing synthetic voice": [
+    "contact the authorised person using a separate trusted channel to confirm",
+    "the approval record shows a callback to a directory-listed contact",
+    "verification relies on a contact number provided in the disputed message"
+  ],
+  "check the origin and integrity of a model release": [
+    "confirm the approved publisher and the signed release before deploying",
+    "the digest of the deployed model matches an authenticated release manifest",
+    "the integrity reference came solely from that same untrusted mirror"
+  ],
+  "prioritise data at risk from future decryption of captured traffic": [
+    "weigh confidentiality lifetime and migration lead time against the threat horizon",
+    "a risk register ranks long-lived data flows and their protection windows",
+    "planning only asks whether the traffic can be decrypted today"
+  ],
+  "locate dependencies on vulnerable public-key algorithms": [
+    "build a map of algorithms, protocols, certificates, owners and supplier dependencies",
+    "observed traffic and system inventories align with named cryptographic owners",
+    "the inventory covers only public websites and leaves out embedded clients"
+  ],
+  "establish a shared secret with a standardised lattice-based encapsulation mechanism": [
+    "assess the standardised key encapsulation mechanism inside an approved protocol",
+    "interoperability tests show both endpoints derive the same secret via the intended mechanism",
+    "the design uses a signature operation in place of establishing a shared secret"
+  ],
+  "provide standardised module-lattice digital signatures": [
+    "review the digital signature algorithm that FIPS 204 specifies",
+    "independent verifiers confirm the release using the chosen module-lattice signature",
+    "an encapsulation operation is being treated as a signature on software"
+  ],
+  "use a standardised stateless hash-based digital signature": [
+    "appraise the hash-based signature scheme set out in FIPS 205",
+    "verifiers accept a test signature that conforms to the stateless hash-based scheme",
+    "a design using only lattices is presented as satisfying the hash-based requirement"
+  ],
+  "replace cryptographic algorithms without redesigning the whole application": [
+    "define cryptographic interfaces that can be replaced and a controlled change process",
+    "a staged change of algorithm succeeds without business logic being rewritten",
+    "switching cryptographic providers means rewriting every business workflow"
+  ],
+  "find compatibility failures from larger keys and signatures": [
+    "exercise representative clients and intermediaries across message sizes and failure paths",
+    "end-to-end measurements include constrained links and legacy gateways",
+    "testing is limited to two modern endpoints on a local network"
+  ],
+  "obtain an accountable migration path for vendor-managed cryptography": [
+    "ask the supplier for supported versions, delivery milestones and contingency commitments",
+    "a supplier test release and a dated migration plan cover the deployed appliance",
+    "a generic quantum-safe marketing claim stands in for a product roadmap"
+  ]
+}

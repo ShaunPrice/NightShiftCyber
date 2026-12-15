@@ -1,0 +1,1166 @@
+{
+  "core-0": [
+    "A voice note that sounds exactly like our finance director asks me to pay a supplier into a new account before close.",
+    "Pause the payment and ring her on the staff directory number",
+    "Ring the number left in the voice note to confirm the invoice",
+    "Get another colleague to listen and confirm they recognise her voice"
+  ],
+  "core-1": [
+    "I accidentally pasted a customer complaint into a public AI chat and closed the window at once, and I’m still on probation.",
+    "Stop using the chat and report the exposure through the incident line",
+    "Ask the chat provider to delete it and report only if refused",
+    "Clear my browser history and raise it with a supervisor at review"
+  ],
+  "core-2": [
+    "My phone keeps asking me to approve a work sign-in while I’m watching TV, and the sign-in app looks genuine.",
+    "Deny every request and report them now through the official staff app",
+    "Dismiss the prompts and check for more once work starts tomorrow",
+    "Silence phone notifications and change the code that unlocks my phone"
+  ],
+  "core-3": [
+    "A trainee admits she typed her work password into a page linked from an email, and she’s embarrassed and wants it kept between us.",
+    "Thank her and help her ring the incident desk privately right now",
+    "Help her reset the password and watch for trouble before reporting",
+    "Have her explain the mistake to everyone before ringing the desk"
+  ],
+  "core-4": [
+    "The other office signs off in ten minutes and has sent me a private link to yesterday’s customer disputes for my shift tonight.",
+    "Hand each outstanding case to a confirmed owner in the approved queue",
+    "Email an encrypted copy of the whole dispute list to the shift mailbox",
+    "Expire the link tomorrow and obtain a read receipt from our team"
+  ],
+  "core-5": [
+    "An AI note taker could write up our backlog of calls, but it wants permission to read every page I visit.",
+    "Use the approved tool on eligible calls and review summaries before filing",
+    "Install the extension in a separate browser kept only for customer calls",
+    "Run the extension in private browsing and remove it at shift end"
+  ],
+  "soc-0": [
+    "The AI flagged a local login minutes after an overseas one on our treasurer’s account. She’s in a board meeting, so we must be discreet.",
+    "Reach her through a trusted contact and compare both sessions with network logs",
+    "Close it as a routing quirk since both events share one device name",
+    "Message the flagged account directly to ask whether both sessions were hers"
+  ],
+  "soc-1": [
+    "Shift change is close, and a customer file export has no matching ticket while the system owner still hasn’t replied.",
+    "Page the duty lead now and keep ownership until they acknowledge",
+    "Flag it urgent in the incoming queue with the original start time",
+    "Raise a fresh ticket for the incoming office with the full investigation attached"
+  ],
+  "soc-2": [
+    "The assistant says there were no unusual sign-ins during last night’s payment incident, but I’m not ready to rely on that yet.",
+    "Confirm collection health and compare original sign-in records directly",
+    "Lower the risk threshold and have the assistant rescore the whole night",
+    "Look at the previous three nights for similarly low alert volumes"
+  ],
+  "soc-3": [
+    "A departing analyst copied a large folder, and her manager wants the handover to call it theft for the next shift.",
+    "Record the observed transfer, restrict the case and verify its business purpose",
+    "Post likely theft in the team channel so the next shift moves quickly",
+    "Mark it authorised because of the archive task and quietly tell the manager"
+  ],
+  "soc-4": [
+    "We’ve confirmed malicious activity on several payroll workstations, salaries go out in half an hour, and I need to authorise a first response.",
+    "Isolate affected devices, keep the records and switch payroll to the standby team",
+    "Leave affected machines running under watch until the payment batch clears",
+    "Shut down every payroll service and rebuild the affected machines at once"
+  ],
+  "soc-5": [
+    "Our assistant labelled a suspicious mailbox safe, and its only reason was a reassurance quoted from the email itself.",
+    "Stop automatic closure and check independent records of the account’s activity",
+    "Have the assistant explain each decision in greater detail before closure",
+    "Close cases only when two separate models agree about the message"
+  ],
+  "soc-6": [
+    "Our senior responder was retrenched, so two new starters cover privileged account alerts tonight, and we must prepare before the day office signs off.",
+    "Set response deadlines with a named duty officer and practise escalating a live case",
+    "Hand both starters the senior playbook and book a retrospective for tomorrow",
+    "Send urgent approvals to the day office’s shared inbox marked high priority"
+  ],
+  "soc-7": [
+    "AI triage has halved our open cases, and our director wants to double its remit before hiring resumes, so I’m preparing for the review.",
+    "Sample closures by risk and compare misses against the previous workflow",
+    "Compare average handling time and how many escalations proved genuine",
+    "Have analysts rate ten summaries chosen by the automation supplier"
+  ],
+  "soc-8": [
+    "We disabled the compromised employee account, yet a linked scheduling assistant is still exporting records, so containment isn’t finished.",
+    "Suspend the application grant, halt its jobs and confirm the exports stop",
+    "Reset the employee password and end every personal device session again",
+    "Take the employee out of the scheduling team and review group membership"
+  ],
+  "soc-9": [
+    "Fraud and security are giving conflicting orders during a payment outage, and the offshore partner has stopped acting altogether.",
+    "Activate incident command and confirm every action on one shared timeline",
+    "Let the most senior person on each call set their team’s priorities",
+    "Ask the partner to merge both sets of instructions into one list"
+  ],
+  "soc-10": [
+    "A post-incident review blamed a missed alert on analyst fatigue, but I found six contradictory procedures, so we need real evidence of a fix.",
+    "Give one owner the procedure and rehearse the revision across every shift",
+    "Publish one revised procedure and gather signed acknowledgements from every analyst",
+    "Measure the change from last quarter’s attendance to this month’s completion rate"
+  ],
+  "soc-11": [
+    "Our cloud identity service failed and responders lost the incident console and call bridge together, so I’m choosing what to fund against a repeat.",
+    "Fund independent emergency access and calls, then test them in a mock outage",
+    "Copy both consoles to a second region under the same identity tenant",
+    "Buy another call platform linked to our normal single sign-on"
+  ],
+  "audit-0": [
+    "It’s been an awful month, so I’ve picked ten clean account openings for your identity review to save everyone time.",
+    "Draw my own sample from the full register after a short walkthrough",
+    "Accept the ten if a second manager confirms the documents are genuine",
+    "Have every branch nominate ten successful cases so samples stay consistent"
+  ],
+  "audit-1": [
+    "I have twelve folders of monthly access reviews, but two hold the same report, so we need to act before concluding anything.",
+    "Compare June decisions with access history and record any gaps",
+    "Have the owner sign a new June report based on today’s access list",
+    "Swap in two July samples so the planned number of tests holds"
+  ],
+  "audit-2": [
+    "Our AI draft says every privileged account has an owner, but three of its references point to tickets I can’t open.",
+    "Check ownership against original records across the entire register",
+    "Rerun the report with clickable links and demand confidence scores",
+    "Ask the employee directory administrator to sign off the ownership list"
+  ],
+  "audit-3": [
+    "The team whose controls you’ll assess wants you to approve its new AI review procedure today, and they’re offering you a steering group seat.",
+    "Give advice without approval authority and document the independence safeguards",
+    "Approve the procedure jointly with operations and disclose that in the final report",
+    "Chair the steering group for now and step away before fieldwork starts"
+  ],
+  "audit-4": [
+    "Our offshore provider says every critical alert met its deadline, but its report starts timing when an analyst accepts the case.",
+    "Measure from alert creation to response, including alerts never assigned",
+    "Check a sample of acceptance times against the provider’s staff roster",
+    "Compare weekend and weekday averages taken from the provider’s report"
+  ],
+  "audit-5": [
+    "The exceptions dashboard dropped from forty to zero the day we switched to a new reporting tool.",
+    "Reconcile the totals and search for every undated or overdue record",
+    "Check the displayed rows against the new tool’s reporting specification",
+    "Check that the replacement tool returns identical results on two successive exports"
+  ],
+  "audit-6": [
+    "My bonus depends on a clean review, and I’ve promised a fix, so I’d like this failure downgraded before tomorrow’s committee.",
+    "Apply the agreed criteria and record management’s response separately",
+    "Give a lower provisional rating and revisit it once the fix deploys",
+    "Report only the agreed action so the committee concentrates on progress"
+  ],
+  "audit-7": [
+    "The service assurance report looks clean but excludes the new AI transcription provider, and I’d like to use it to close our customer data review.",
+    "Map the excluded transfer and get evidence on processing, access and deletion",
+    "Accept the report once the main supplier confirms the subcontract is current",
+    "Widen the sample of calls handled by the primary provider alone"
+  ],
+  "audit-8": [
+    "Every AI refund decision has a matching approval, yet a few timestamps put approval after payment, so I want to test the gate.",
+    "Align the clocks and check approval timing and amount for each transaction",
+    "Match daily approved totals against daily payments in the settlement ledger",
+    "Confirm each approver held the correct role on the transaction date"
+  ],
+  "audit-9": [
+    "A sponsor wants our unresolved data loss finding taken out of the board pack, saying a closed session would be safer.",
+    "Send the evidence and the disagreement straight to the restricted committee channel",
+    "Hold off briefing any committee members until management agrees",
+    "Swap the finding for a general assurance statement in the restricted paper"
+  ],
+  "audit-10": [
+    "Our annual AI inventory doubled once procurement added expense claims, but we’d already sampled the registered tools, so our conclusion needs defending.",
+    "Rebuild the sample from several sources and disclose the coverage limits",
+    "Double the sample from the original register to match its growth",
+    "Push every expense-funded tool into next year’s planned review"
+  ],
+  "audit-11": [
+    "Management says every automated trading assistant can be stopped within sixty seconds, and I need the strongest evidence for that claim.",
+    "Witness shutdowns and time the final downstream action in every configuration",
+    "Inspect the shutdown specification and replay the dashboard recordings",
+    "Review control messages for fast acknowledgement from each central coordinator"
+  ],
+  "design-0": [
+    "Staff are approving the AI’s loan summaries without reading them, so we need something better at the moment they decide.",
+    "Show source, period and amount together and have staff confirm them",
+    "Add a general accuracy reminder before staff open each loan summary",
+    "Put a bigger confidence score beside the proposed monthly income"
+  ],
+  "design-1": [
+    "The new account recovery journey is due Friday, and an old support script still lets staff make exceptions for callers they know.",
+    "Offer the verified alternative check and log every exception for review",
+    "Accept a caller when two senior colleagues recognise the voice and sign together",
+    "Have a supervisor hear the recorded call before approving each recovery"
+  ],
+  "design-2": [
+    "Our meeting assistant writes notes for customer calls, and I’m choosing the sharing behaviour for the first release.",
+    "Keep notes private and check case membership every time they’re opened",
+    "Send notes to every invitee through a link that expires overnight",
+    "Hide the notes panel from guests but share a link with all attendees"
+  ],
+  "design-3": [
+    "Customers can read fraud alerts at our busy counter, and staff need to act fast without alarming anyone, so we’re trialling a design.",
+    "Show a neutral prompt with details and next steps on the staff-only screen",
+    "Shorten the alert and show just the customer’s surname on both screens",
+    "Move every alert into a private email digest sent at shift end"
+  ],
+  "design-4": [
+    "Claims officers compose decisions from AI drafts, and a draft survives after its original claim is deleted, so the release criteria need work.",
+    "Test expiry and preservation holds across every original claim and draft",
+    "Make agents clear their own drafts manually at the end of each shift",
+    "Hide the draft from search once the original leaves the interface"
+  ],
+  "design-5": [
+    "Our assistant drafts a refund, gets approval, then recalculates the amount before sending, and I’m designing how that final step behaves.",
+    "Demand fresh approval whenever the recipient or amount changes after review",
+    "Reuse the order’s approval and highlight the change on the next statement",
+    "Permit recalculation as long as it stays within the reviewer’s delegation limit"
+  ],
+  "design-6": [
+    "The risk warning looks clear to me, but a colleague using speech output hears two identical approval buttons.",
+    "Give each action a distinct spoken name and test with affected staff",
+    "Raise the colour contrast and add a visible warning between the buttons",
+    "Document where each button sits and train staff on a fixed key sequence"
+  ],
+  "design-7": [
+    "Staff dismiss nine in ten AI warnings, and the vendor wants a mandatory reason for each, but I want better decisions, not another ritual.",
+    "Pilot risk-based warnings and track misses alongside completion time",
+    "Demand a longer written reason for every dismissal and track completion",
+    "Switch off warnings for frequent users and compare their processing speed"
+  ],
+  "design-8": [
+    "The fraud check times out mid-transfer, and while we can take instructions, funds must stay put until the check passes.",
+    "Display a pending reference and block duplicate payments when customers retry",
+    "Display an immediate decline and retry quietly once the service returns",
+    "Display a successful submission and reconcile outstanding checks each evening"
+  ],
+  "design-9": [
+    "Managers call it human review, but the offshore team gets eight seconds per loan and can’t overturn the model.",
+    "Give reviewers evidence, decision authority, protected time and a safe escalation path",
+    "Record a reviewer’s name and require a signature before the timer runs out",
+    "Rotate reviewers more frequently and display the automated decision sooner"
+  ],
+  "design-10": [
+    "Another team wants to reuse our internal AI assistant for customer chat, saying the model has already passed review.",
+    "Reassess access and foreseeable harms, then test the whole customer journey",
+    "Reuse the earlier review and get customers to approve the new tone",
+    "Launch to a small public audience with a broader disclaimer"
+  ],
+  "design-11": [
+    "After a case switch, our assistant briefly shows the previous customer’s details, and the fix must work across every product sharing the design.",
+    "Tie each response to the authorised case and discard stale results",
+    "Blank the screen for two seconds whenever the active customer changes",
+    "Keep the previous customer’s name above the response until the new one loads"
+  ],
+  "arch-0": [
+    "A team built a handy AI rota planner, and its developer leaves Friday, so someone must take responsibility for what it can access.",
+    "Name an accountable service owner and give it a dedicated, scoped workload identity",
+    "Hand the developer’s account to the incoming team lead with a new password",
+    "Move the planner onto a shared team login with quarterly password changes"
+  ],
+  "arch-1": [
+    "Our document assistant reads supplier files and proposes payments, and we only have one design workshop to map it.",
+    "Trace supplier input through to payment and find where independent approval sits",
+    "Compare model accuracy against a set of previously approved invoices",
+    "List the encryption used on every connection between internal services"
+  ],
+  "arch-2": [
+    "Our assistant searches a document index shared across branches, but staff should only see their own clients.",
+    "Check each user’s current entitlements before the assistant retrieves any record",
+    "Fetch the best matches and instruct the assistant to hide other branches",
+    "Strip other branch names from the answer before it is displayed"
+  ],
+  "arch-3": [
+    "Our offshore support partner occasionally needs production diagnostics, and the product director wants a standing administrator account for them.",
+    "Issue a short diagnostic session to an approved individual and record their activity",
+    "Set up a shared administrator account and require a ticket for each use",
+    "Give permanent administrator rights only to the partner’s two most senior staff"
+  ],
+  "arch-4": [
+    "The AI supplier wants to switch the underlying model overnight while keeping the same interface, and I’m drafting our change plan.",
+    "Compare behaviour against our safety cases, stage the release and confirm rollback",
+    "Check the interface contract and compare median response times after migrating",
+    "Rely on the vendor’s evaluation and collect complaints through the first week"
+  ],
+  "arch-5": [
+    "Our claims assistant hands document checks to a helper, and I’m deciding whether it should inherit everything the main service can do.",
+    "Grant brief read access to that one attachment and log the delegation",
+    "Pass on the full service identity but cut the session to one minute",
+    "Let the helper read every claim but switch off letter sending"
+  ],
+  "arch-6": [
+    "Our cloud provider handles platform security, and the product team believes that includes reviewing who can query our private assistant.",
+    "Name an internal access reviewer and confirm the provider’s agreed role",
+    "Ask the provider to add user group checks to its standard patch report",
+    "Leave ownership open until the annual contract review sets a shared model"
+  ],
+  "arch-7": [
+    "The legacy lending service still needs an exception to our sign-in policy, its original sponsor has gone, and any extension needs firm conditions.",
+    "Get formal approval of the risk, identify the owner, verify safeguards and budget for an exit",
+    "Extend the same term on the strength of a clean incident history",
+    "Extend automatically until the replacement launches and check progress quarterly"
+  ],
+  "arch-8": [
+    "The authorisation service is unreachable, and we must keep the help centre useful without releasing any private records.",
+    "Keep public guidance available and hold private requests until checks resume",
+    "Let yesterday’s approved users view their previously opened records read-only",
+    "Let the model summarise private records but withhold links to the originals"
+  ],
+  "arch-9": [
+    "Two teams each want sole control of the emergency stop for our payment agents, but neither covers the whole day.",
+    "Let duty leads stop agents and require separate approval for any restart",
+    "Make both team heads approve every stop and every restart together",
+    "Let each duty lead stop and restart services during their own shift"
+  ],
+  "arch-10": [
+    "Our recovery test restored the files, but the assistant couldn’t recognise current permissions, so the recovery standard needs strengthening.",
+    "Reconcile access and versions, then test allowed and denied requests before reopening",
+    "Demand faster restoration of the largest index and sample answer quality",
+    "Restore everything to the oldest common point and reopen when counts match"
+  ],
+  "arch-11": [
+    "An agent retries an approved transfer when confirmation is delayed, and two payments have already gone through, so the next release needs protection.",
+    "Bind each approval to one transfer and block duplicates at settlement",
+    "Lengthen the agent’s timeout and have it remember successful transfers",
+    "Demand a valid signature on every message the queue delivers"
+  ],
+  "enterprise-0": [
+    "Finance, technology and procurement each gave me a different list of AI services, and I need the right people to reconcile them.",
+    "Bring all three teams together and have business owners confirm purpose and exposure",
+    "Rely on the procurement register and have finance verify the biggest contracts",
+    "Begin with sign-in records and let technology infer each business purpose"
+  ],
+  "enterprise-1": [
+    "We can only review one AI service this month, so I need to choose which leads the architecture review queue.",
+    "Start with the limits on refunds, who reviews the agent’s decisions and how to undo them",
+    "Review the writing aid first because the most staff use it",
+    "Start with the calendar service because it spans every division"
+  ],
+  "enterprise-2": [
+    "A departing contractor still has access to two acquired businesses, so our identity standard must work across every subsidiary.",
+    "Tie identities to the workforce register and confirm removal in each local system",
+    "Require identical usernames across companies and review the directory quarterly",
+    "Turn off group sign-in and let each subsidiary keep its current process"
+  ],
+  "enterprise-3": [
+    "Our regional architects reject a common AI standard because one branch can’t use the central platform, yet protection must stay consistent.",
+    "Set shared control outcomes and verify each regional implementation with evidence",
+    "Exempt the branch from the standard until a central platform is available",
+    "Force the central platform now and sort out hosting problems after migrating"
+  ],
+  "enterprise-4": [
+    "The savings plan moves overnight support to a new partner next quarter, and each wave of work needs a release milestone.",
+    "Verify access limits, rehearse handover and prove fallback before every wave",
+    "Use signed training attendance and the dates local contracts end",
+    "Hold each wave until the pilot team reports a favourable monthly cost"
+  ],
+  "enterprise-5": [
+    "The board wants an alternative to our AI provider during outages, and we’ve found two different brands.",
+    "Map shared dependencies and rehearse switching during a common outage",
+    "Compare each provider’s published uptime over the past two years",
+    "Negotiate separate service credits with both suppliers for long outages"
+  ],
+  "enterprise-6": [
+    "A subsidiary wants its own payment agent with broader privileges, and its director accepts the local risk, but it uses the group settlement account.",
+    "Take both treasury and subsidiary views on exposure to the group risk authority",
+    "Rely on the local director’s signature as the service operates in that subsidiary",
+    "Let platform engineering accept the risk after a technical review"
+  ],
+  "enterprise-7": [
+    "We have one year of funding to retire a legacy identity service, but nobody knows which overnight jobs depend on it.",
+    "Map dependencies over a full cycle and stage migration with tested rollback",
+    "Watch one quiet week of traffic and move every active application together",
+    "Keep trusting both services indefinitely and let applications move when they like"
+  ],
+  "enterprise-8": [
+    "A supplier offers one group-wide connector for every AI assistant, but no business unit should inherit another’s access.",
+    "Use scoped identities and enforce user and tenant access at the source",
+    "Use a single group identity and name the subsidiary in every model instruction",
+    "Split each subsidiary’s results into its own tab after group-wide retrieval"
+  ],
+  "enterprise-9": [
+    "The acquired firm wants full network trust on Monday, while sales only needs a joint customer status view, and I’m advising the executive sponsor.",
+    "Offer a limited status service and verify controls before trusting other services",
+    "Grant temporary broad trust with a signed pledge to assess both firms later",
+    "Delay all customer collaboration until every acquired platform has been replaced"
+  ],
+  "enterprise-10": [
+    "Our AI platform contract is up for renewal, and the supplier promises we can export every record, but I need proof we could leave.",
+    "Run a timed and costed trial migration that includes approvals and access rules",
+    "Check record counts from a sample export and secure an annual price cap",
+    "Negotiate a longer termination notice and pay for extra backup storage"
+  ],
+  "enterprise-11": [
+    "When our shared AI gateway slowed, retries used up the capacity settlement needed, so critical payments must be isolated.",
+    "Reserve separate settlement capacity and cap retries and demand from AI workloads",
+    "Scale the shared pool to double its previous peak and keep one queue",
+    "Put settlement first in the user interface and keep shared backend limits"
+  ],
+  "test-0": [
+    "A director just asked us to add a partner service to tomorrow’s assessment, saying she’ll sort out the paperwork later.",
+    "Keep the current scope until every relevant owner authorises changes in writing",
+    "Note the request in the meeting minutes and treat it as partner consent",
+    "Agree if our account manager confirms there is a commercial relationship"
+  ],
+  "test-1": [
+    "The service owner is reporting unexpected delays during our approved rehearsal, and we don’t know if they’re related.",
+    "Pause now, alert the response contact and log events pending owner clearance",
+    "Finish this exercise stage, then ask the owner to estimate impact",
+    "Get the internal assessment lead to approve continuing while operations investigates"
+  ],
+  "test-2": [
+    "A screenshot for the review shows a real customer address that should never have appeared in the lab.",
+    "Secure the original, report the exposure and prepare a redacted copy",
+    "Crop the screenshot and delete the original before anyone notices the address",
+    "Keep the full screenshot in the report and have reviewers acknowledge confidentiality"
+  ],
+  "test-3": [
+    "The assessment showed staff struggling with a confusing recovery procedure, and management wants individual names shown in the learning session.",
+    "Share anonymised decision patterns and send private coaching through the agreed channel",
+    "Publish staff initials and shift times so managers can tailor feedback",
+    "Show only the overall score and leave coaching to each manager"
+  ],
+  "test-4": [
+    "Halfway through our review, a new AI release has replaced the version named in our agreement, which puts the planned conclusion at risk.",
+    "Conclude only on the reviewed version and scope the new release separately",
+    "Carry the conclusion over if the vendor calls the update a minor release",
+    "Cover both versions under one product name with a clear date range"
+  ],
+  "test-5": [
+    "The lab will rehearse an AI assistant’s approval process, and I need to sign off the environment for the exercise.",
+    "Confirm the lab is isolated and use simulated payment services with fictional data",
+    "Add a practice banner and fictitious names to the live service",
+    "Use a separate interface backed by the live payment service in demo mode"
+  ],
+  "test-6": [
+    "A product manager disputes our high rating because the issue arose in a rehearsal, and we need to resolve it fairly.",
+    "Review the safeguard evidence together and separate observations from projected harm",
+    "Keep the original rating since every exercise assumes the worst case",
+    "Withdraw the finding because the environment was intentionally isolated"
+  ],
+  "test-7": [
+    "A remediation ticket is marked complete, and the owner’s evidence is a purchase order for a new control.",
+    "Look for independent evidence that the change meets agreed closure criteria",
+    "Accept the purchase order with confirmation of a planned installation date",
+    "Accept an updated policy naming the new control and its accountable owner"
+  ],
+  "test-8": [
+    "Two reviewers edited the only copy of last week’s exercise record, and now we disagree about the order of events.",
+    "Protect originals with source details and keep versioned comments separately",
+    "Keep one shared editable document and have the lead sign the final version",
+    "Give each reviewer their own editable copy and reconcile at publication"
+  ],
+  "test-9": [
+    "The firm that built our approval control has offered the only independent assurance report, and procurement says it saves six weeks.",
+    "Use the supplier’s expertise as input and appoint an independent reviewer to conclude",
+    "Accept an impartiality statement signed by the manager responsible for delivery",
+    "Accept the supplier’s report once procurement confirms the promised savings"
+  ],
+  "test-10": [
+    "We can afford four major reviews a year, yet our AI workflows change every fortnight, so assurance must stay meaningful between reviews.",
+    "Pair scheduled independent reviews with checks on every material change",
+    "Rotate reviews evenly across business units whatever happens to authority",
+    "Let version numbering decide whether a release needs independent review"
+  ],
+  "test-11": [
+    "The assistant refused an unauthorised request in our approved simulation, and the sponsor now wants a guarantee it will always refuse.",
+    "Report the observed result and require proof of independent permission enforcement",
+    "Promise this version will always refuse on the strength of repeated demonstrations",
+    "Accept the model’s explanation of its permission rules as proof of enforcement"
+  ],
+  "ciso-0": [
+    "A reporter says our AI chatbot exposed customer balances, and they’ll publish in ten minutes, so we need a responsible statement.",
+    "Coordinate a factual statement on the suspension, the investigation and next update",
+    "Say it concerns one customer and call the suspension routine maintenance",
+    "Repeat the reporter’s estimate of affected accounts labelled as preliminary"
+  ],
+  "ciso-1": [
+    "We may have sent customer statements to the wrong recipients, and the investigation could take days, so I’m deciding when to involve privacy and legal.",
+    "Begin the assessment now, log events and name a lead for notification decisions",
+    "Wait for the final affected list so the team gets one full briefing",
+    "Send a broad customer notice before confirming facts with the response team"
+  ],
+  "ciso-2": [
+    "We can fund one identity improvement first, and support agents handle account recovery while administrators can change payment controls.",
+    "Protect account recovery and roll out phishing-resistant sign-in to both groups",
+    "Shorten password expiry across every office and track completion monthly",
+    "Expand annual awareness training and measure confidence spotting fake sign-in pages"
+  ],
+  "ciso-3": [
+    "Finance wants AI to replace every junior analyst while our senior staff near retirement, and I owe the executive team a workforce plan.",
+    "Phase in automation and keep supervised rotations with measured proficiency",
+    "Cut the junior cohort and hire experienced incident leads as vacancies arise",
+    "Keep only staff who beat the assistant’s average case handling time"
+  ],
+  "ciso-4": [
+    "A provider offers a thirty per cent saving on overnight monitoring, and I need the right commitment before moving the work offshore.",
+    "Demand service outcomes, access limits, escalation roles and a tested exit",
+    "Negotiate tougher volume targets with penalties for every missed monthly goal",
+    "Hand all incident decisions to the provider in exchange for fixed response fees"
+  ],
+  "ciso-5": [
+    "We take backups every hour, and I’d like to tell the board an incident would cost us one hour of trading at most.",
+    "Report potential data loss and tested time to resume trading separately",
+    "Quote the forty-minute restore result since reconciliation belongs to operations",
+    "Cite the hourly backup schedule and add a margin for storage delays"
+  ],
+  "ciso-6": [
+    "The chief executive promised instant AI lending decisions at tomorrow’s conference, but a review found unresolved approval failures and I must advise her.",
+    "Offer a clearly labelled demonstration and escalate the outstanding launch risk",
+    "Release to a small group of real customers and brief the board afterwards",
+    "Ask the program sponsor to sign a temporary waiver before the presentation"
+  ],
+  "ciso-7": [
+    "Revenue has dropped sharply, and I need a credible cut to security spending that stays within the board’s outage tolerance.",
+    "Check for duplicated coverage and cost each option against recovery targets",
+    "Cut every team by the same percentage and let managers absorb the gap",
+    "Replace the recovery team with on-demand support at quoted hourly rates"
+  ],
+  "ciso-8": [
+    "The vendor says its AI risk score rose from 88 to 96, but the board wants proof our payment risk is falling.",
+    "Report verified losses, incident rates and coverage with suitable caveats",
+    "Present the eight-point score rise alongside projected savings from more adoption",
+    "Compare the raw count of warnings before and after the model update"
+  ],
+  "ciso-9": [
+    "Our incident commander is on compassionate leave during a nationwide outage, yet another executive keeps ringing them for decisions.",
+    "Activate the deputy, update every escalation route and protect the commander’s leave",
+    "Have the commander approve major decisions by text while the deputy coordinates",
+    "Put every major decision to an executive committee vote until the commander returns"
+  ],
+  "ciso-10": [
+    "Payments are restored after the incident, and every closed hour costs us, but settlement totals still don’t agree.",
+    "Keep automated release paused, use the manual route and set clear reopening checks",
+    "Reopen automated payments under a transaction cap and reconcile the gap overnight",
+    "Restore the busiest region first since it is losing the most revenue"
+  ],
+  "ciso-11": [
+    "A shared AI provider now supports fraud decisions, customer calls and incident triage, and directors want to know if we could lose all three together.",
+    "Rehearse simultaneous loss, prove independent fallback and fund gaps by customer impact",
+    "Repeat each local exercise monthly and report the combined success rates",
+    "Buy stronger availability guarantees and bigger penalties under the current contract"
+  ],
+  "strategy-0": [
+    "The client wants us on site first thing to brief the steering group, but our only merger-experienced analyst just finished an overnight incident shift.",
+    "Send the deputy and schedule a later call with the specialist",
+    "Have the analyst attend and give them a day to recover afterwards",
+    "Have the deputy deliver the entire technical assessment alone"
+  ],
+  "strategy-1": [
+    "The investment committee wants one number for securing the takeover, but our estimate leaves out overseas branches because the seller hasn’t supplied an inventory.",
+    "Present a cost range and request a branch inventory before commitment",
+    "Quote the known sites only and list exclusions in the appendix",
+    "Apply the dearest comparable site rate across all five branches"
+  ],
+  "strategy-2": [
+    "Our slide assistant suggested a chart from another assignment, and its headline fits perfectly, but that client is confidential.",
+    "Work from publicly released figures and flag what the search unexpectedly returned",
+    "Screenshot the chart and crop the company name out",
+    "Have the assistant redraw the chart in our house style"
+  ],
+  "strategy-3": [
+    "An offshore analyst found a flaw in our savings forecast, and the client lead wants local staff to present the correction without naming them.",
+    "Invite the analyst to present the finding alongside the client lead",
+    "Thank the analyst privately and let the client lead take the credit",
+    "Have the analyst challenge the lead live on the call without preparing"
+  ],
+  "strategy-4": [
+    "Both sides of a proposed merger are sending staff to a cyber workshop, and a director wants both full incident registers circulated beforehand.",
+    "Ask all teams to approve their own topics before combining them into one agenda",
+    "Keep both registers in a locked room with read-only access",
+    "Have the director forward the registers marked confidential"
+  ],
+  "strategy-5": [
+    "We promised faster response through automated triage, and a pilot halved average handling time, yet staff say urgent cases now wait longer.",
+    "Measure end-to-end urgent waiting times and missed cases across all shifts",
+    "Compare median closure times across each assistant version",
+    "Ask managers how much handling time they expect to save"
+  ],
+  "strategy-6": [
+    "Our engagement bonus depends on cutting the client’s workforce, and an independent reviewer believes those cuts would leave incident shifts uncovered.",
+    "Disclose the incentive and bring reviewed staffing options to the committee",
+    "Get sales to confirm the cuts before raising the bonus",
+    "Let delivery sign off once the bonus shifts to next quarter"
+  ],
+  "strategy-7": [
+    "A downturn has cut the transformation budget by a third, and we’re advising which security programs the executive sponsor should pause.",
+    "Map dependencies and price the risk of every workable sequence",
+    "Trim every program by a third so the burden is shared",
+    "Keep the projects that have spent the most to date"
+  ],
+  "strategy-8": [
+    "Our client plans to route all its security decisions through one AI service, and the board asks what happens during a week-long outage.",
+    "Rehearse a shift under supervision with a case export and an owner for every case",
+    "Estimate weekly interruptions from the service availability figure",
+    "Get procurement to confirm export rights in writing"
+  ],
+  "strategy-9": [
+    "A major client privately disputes our advice to keep a local response team, and a partner seeking re-election wants the dissent removed before the board session.",
+    "Present both options, the coverage gap and the client’s objection",
+    "Drop the disputed recommendation to protect the relationship",
+    "Send only our preferred option and direct questions to the client"
+  ],
+  "strategy-10": [
+    "Sales wants to guarantee lower cyber losses across a new advisory practice, but several clients lack a baseline and reporting quality varies.",
+    "Contract for measurable changes and disclose our assumptions about outcomes",
+    "Guarantee a percentage cut based on our largest engagement",
+    "Link payment to the number of incidents each client reports"
+  ],
+  "strategy-11": [
+    "Our practice wants an assistant that learns from every finished engagement, but clients agreed to different uses of their material.",
+    "Separate restricted work and index only approved material that can be revoked",
+    "Pool the reports after an automated step strips client names",
+    "Let partners search everything and review their queries each month"
+  ],
+  "assurance-0": [
+    "The payroll owner says every access request was approved and wants the test marked complete before she leaves for a family emergency.",
+    "Offer the deputy route and keep the test open",
+    "Accept the owner’s word and note the emergency",
+    "Drop the two requests and draw replacement samples"
+  ],
+  "assurance-1": [
+    "Our offshore team sampled the quarter’s last day using its local time, but the client reports in a different time zone.",
+    "Reconcile the reporting window and redraw the affected items",
+    "Add six random transactions from the following week",
+    "Keep the sample and mention both time zones in the report"
+  ],
+  "assurance-2": [
+    "The meeting assistant says the client turned on automatic deactivation for departing staff, but our interview notes say it’s only planned.",
+    "Check the dated settings and trace recent staff departures",
+    "Treat the most recent spoken statement as final confirmation",
+    "Ask a different assistant to pick between the conflicting sentences"
+  ],
+  "assurance-3": [
+    "A manager assigned to review identity governance designed that same process last year, and replacing him would cost a week.",
+    "Flag his earlier work and get independent staffing clearance",
+    "Leave him on the assignment and explain his involvement at the closing meeting",
+    "Ask the client sponsor to waive our internal review rule"
+  ],
+  "assurance-4": [
+    "The client’s central report shows every monthly review passed, but a branch manager says their system has never sent results to head office.",
+    "Reconcile every site and test the missing branch on its own",
+    "Expand the sample inside the largest reporting location",
+    "Reuse last quarter’s branch result for this period"
+  ],
+  "assurance-5": [
+    "The client gave us an export of privileged changes, but its AI assistant removed duplicates before delivery, so dropped changes are unknown.",
+    "Get source counts and reconcile the unique change identifiers",
+    "Hash the supplied export and keep that file as evidence",
+    "Review the biggest changes left after the merge"
+  ],
+  "assurance-6": [
+    "Our offshore reviewers log unusually few exceptions, and their service agreement rewards closing work without sending it back.",
+    "Arrange independent rechecks and protect confidential feedback from staff",
+    "Praise the rising closure rate and copy the incentive elsewhere",
+    "Set a minimum exception count for every reviewer straight away"
+  ],
+  "assurance-7": [
+    "The client wants a clean assurance letter for tomorrow’s financing meeting, but we can’t access records for a material business unit.",
+    "Raise the scope restriction now and report only the progress we can substantiate",
+    "Issue a clean draft and promise to finish testing later",
+    "Leave the unit out of the working papers and keep the original wording"
+  ],
+  "assurance-8": [
+    "A claims model changed during our review period, and management has supplied strong results for the current version only.",
+    "Split the population by version and test each period",
+    "Rerun every claim on the latest model and check agreement",
+    "Stretch the current sample back to the log’s first month"
+  ],
+  "assurance-9": [
+    "Our advisory division earns a referral fee when a client buys a control product, and that same client now wants independent assurance from us.",
+    "Hold the engagement while the ethics panel considers the disclosed fee",
+    "Move the work to a different office and keep accepting it",
+    "Take the fee off the audit quote and get the client’s signature"
+  ],
+  "assurance-10": [
+    "A network firm finished local testing in another language, and its summary leaves out unresolved findings, with the group deadline tomorrow.",
+    "Go through the original findings with our bilingual colleague before giving approval",
+    "Accept the summary since the local office followed our methodology",
+    "Add a generic overseas caveat and arrange translation later"
+  ],
+  "assurance-11": [
+    "A proposed review assistant would clear routine files without partner involvement, and the pilot agreed well overall but missed rare management overrides.",
+    "Use it to prioritise review and keep human sign-off with override checks",
+    "Approve automatic clearance whenever confidence beats the pilot average",
+    "Rotate monthly spot checks across files the tool already cleared"
+  ],
+  "integrator-0": [
+    "Our technician flew in for the weekend migration, but the client has no record of her induction, and I’m considering supervising her myself.",
+    "Send the authorised engineer and schedule induction for the other engineer",
+    "Sign her into the equipment room on my visitor allocation",
+    "Let her begin while the client checks the paperwork"
+  ],
+  "integrator-1": [
+    "The migration window closes in ninety minutes, we’re behind schedule and rollback takes an hour, so we need a stop point.",
+    "Make the rollback call now while recovery still fits the window",
+    "Complete the thirty-minute stage and decide after checking progress",
+    "Use the whole window and seek an extension if validation fails"
+  ],
+  "integrator-2": [
+    "An AI tool drafted our deployment template from an earlier project, and the preview lists an unfamiliar monitoring destination.",
+    "Fix the destination and verify the whole template in staging",
+    "Keep both destinations until support confirms they’re receiving data",
+    "Rename the monitoring resource to suit the current project"
+  ],
+  "integrator-3": [
+    "Our overseas team takes over Monday and knows the platform but has never handled a failed release, and some overlap remains.",
+    "Let the team taking over demonstrate recovery from a failed release",
+    "Record a walkthrough and move the local team onto its next contract",
+    "Have the local team carry out the recovery again for the client"
+  ],
+  "integrator-4": [
+    "A client sponsor wants another division added during rollout, saying procurement can catch up next month.",
+    "Scope the change and get both approvals before onboarding",
+    "Start loading records while the commercial amendment is drafted",
+    "Cover the hours from contingency and bring the division in"
+  ],
+  "integrator-5": [
+    "After a trial migration, support can see successful sign-ins but can’t explain who approved privileged changes in the new logging design.",
+    "Capture the human approval reference and trace one trial change end to end",
+    "Extend how long the existing automation logs are retained",
+    "Have support keep a weekly count of privileged changes"
+  ],
+  "integrator-6": [
+    "Sales promised the same recovery lead to two clients on back-to-back overseas cutovers, so any delay leaves the second without cover.",
+    "Brief a second lead and agree coverage arrangements with both clients",
+    "Book flexible flights and lean on remote support between sites",
+    "Promise overtime and leave the second briefing until delays happen"
+  ],
+  "integrator-7": [
+    "Three suppliers say their components passed testing, but nobody owns the customer journey across all three, so someone must accept the combined service.",
+    "Name an end-to-end owner and demand a joint recovery test",
+    "Gather separate acceptance letters from each of the three suppliers",
+    "Ask the largest supplier to certify the journey using its own logs"
+  ],
+  "integrator-8": [
+    "We manage several clients through one orchestration service, and during rehearsal a maintenance job selected two tenants instead of one.",
+    "Separate tenant permissions and test that mismatched jobs get stopped",
+    "Put the client name in every job title and reminder email",
+    "Require a report after each run listing every tenant affected"
+  ],
+  "integrator-9": [
+    "A restructure removes local engineers while several clients still rely on their specialist knowledge, and the savings target starts next quarter.",
+    "Pay for handover time and release each stage once we see the new team recover the service",
+    "Release the local engineers once they’ve uploaded their working notes",
+    "Move both older platforms first since they cost the most to support"
+  ],
+  "integrator-10": [
+    "The client wants a penalty for every delayed release, even when the delay comes from a credible security concern.",
+    "Agree documented safety stops with a prompt joint review",
+    "Accept the penalty and pass it straight on to delivery leaders",
+    "Strip every delivery target out of the contract"
+  ],
+  "integrator-11": [
+    "Our autonomous support agent can update every managed customer overnight, and a pilot error has already affected one test tenant.",
+    "Limit deployment through customer approval, small cohorts and tested recovery",
+    "Clear all devices once the pilot succeeds twice",
+    "Push the update to every tenant and hold activation reports until morning"
+  ],
+  "regional-0": [
+    "The technology manager at our new client coaches my local sports team, and he’s asked me to keep a missed access review between us.",
+    "Declare my relationship in confidence and put the issue on record",
+    "Ask the manager to finish the review before recording anything",
+    "Talk the issue over informally with another sports team member"
+  ],
+  "regional-1": [
+    "We finished a site visit after the last courier pickup, and the client has handed us signed paper records to protect overnight.",
+    "Log the records back into secure custody and rebook the collection",
+    "Seal the papers and leave them locked in the vehicle",
+    "Photograph the forms on a personal phone and hand back the originals"
+  ],
+  "regional-2": [
+    "A rural branch drops its connection several times a day, and staff want one shared offline login to keep serving customers.",
+    "Pilot limited offline access for named users and reconcile activity on reconnection",
+    "Set up one branch login and change its password daily",
+    "Have the manager record names against shared sessions on paper"
+  ],
+  "regional-3": [
+    "Our only incident specialist is about to start parental leave, three local customers expect weekend support, and I want to protect both.",
+    "Arrange approved cover from another office and rehearse the handoff",
+    "Ask the specialist to stay reachable for exceptional cases",
+    "Hand customers the neighbouring office’s number when leave starts"
+  ],
+  "regional-4": [
+    "A fixed-fee review has used most of its hours, and we’ve just found a second payroll service missing from the agreed inventory.",
+    "Explain the gap and agree either wider scope or a stated limitation",
+    "Assume the payroll controls match because both services share a manager",
+    "Keep the service off the inventory to protect the quoted fee"
+  ],
+  "regional-5": [
+    "An AI service translated our fraud warning into three languages, but a local employee says one version reverses the callback instruction.",
+    "Hold the affected translations for independent language review",
+    "Have the same service translate the notice back into English",
+    "Publish every version with an English disclaimer at the bottom"
+  ],
+  "regional-6": [
+    "A downturn has frozen hiring, and branch managers nominate only staff who can travel weekly for advanced training, but capability must keep growing.",
+    "Schedule protected study time in turns with remote exercises that assess performance",
+    "Give every place to those who can travel straight away",
+    "Send recordings to excluded staff and skip their practical assessment"
+  ],
+  "regional-7": [
+    "Several clients depend on the same regional communications link, and each recovery plan assumes the others will be available to help.",
+    "Practise a service failure together using a separate channel to stay in touch",
+    "Have each client update its supplier contact spreadsheet",
+    "Schedule separate drills while the regional link is working normally"
+  ],
+  "regional-8": [
+    "Three councils want to fund a shared AI help desk, but a trial returned one council’s staff details to another.",
+    "Apply council permissions during retrieval and verify the isolation",
+    "Show the originating council beside every generated answer",
+    "Provide separate sign-in pages over the existing shared index"
+  ],
+  "regional-9": [
+    "Our largest regional employer threatens to cancel unless we remove a junior consultant who raised a valid safety concern.",
+    "Safeguard our colleague and agree a remedy with the client in writing",
+    "Rotate the consultant off now and discuss the concern next quarter",
+    "Publicise the dispute to reassure staff the firm backs challenge"
+  ],
+  "regional-10": [
+    "Four regional clients want guaranteed first response in storm season, but we have two response teams and storms often hit several towns together.",
+    "Reserve vetted overflow capacity before guaranteeing simultaneous response",
+    "Use average annual call volume to justify four guarantees",
+    "Look for subcontractors once a third client calls in"
+  ],
+  "regional-11": [
+    "A supplier is closing its last regional service centre, and several small clients lack the bandwidth for the recommended cloud-only replacement.",
+    "Pilot a supported offline mode and test reconciliation after reconnecting",
+    "Negotiate better cloud availability and standardise every branch",
+    "Keep the old system running indefinitely using local spare parts"
+  ],
+  "boutique-0": [
+    "The founder wants me to help a friend with a security review tonight, but the request came by personal message with no agreed scope.",
+    "Confirm authority and agree a written scope before taking any access",
+    "Take a temporary account and write up the scope afterwards",
+    "Treat the founder’s message as the client’s permission"
+  ],
+  "boutique-1": [
+    "Our second reviewer is home sick, and a small client needs a report for its insurer today without us skipping our quality check.",
+    "Issue a factual progress record and book an independent review",
+    "Log two reviews of my report after checking it myself on separate occasions",
+    "Ask the client to endorse my conclusions instead of a review"
+  ],
+  "boutique-2": [
+    "My next assignment starts tomorrow, and the loan laptop still holds encrypted client evidence, but the founder needs it for a new starter.",
+    "Verify the archive, run the approved wipe and record the return",
+    "Delete the desktop folder and pass the device to the new starter",
+    "Keep the encrypted evidence in my user profile until month end"
+  ],
+  "boutique-3": [
+    "A client has called us three nights running, my colleague is making mistakes, and we have a live workshop in two hours.",
+    "Arrange another presenter so the responder has uninterrupted recovery time",
+    "Halve the workshop and have the same colleague present it",
+    "Invite the client to choose someone to deliver our slide deck"
+  ],
+  "boutique-4": [
+    "Our first conference talk could win new clients, but even without names the detail would identify the region’s only hospital.",
+    "Write a new scenario from scratch and screen it for details that might identify someone",
+    "Change the incident date but keep the location and system screenshots",
+    "Ask the audience not to post on social media during the talk"
+  ],
+  "boutique-5": [
+    "A free AI transcription tool would save our team a day a week, but it keeps recordings past our project deadline.",
+    "Process the material locally with approved software and log both validation and erasure",
+    "Upload the audio after renaming each recording with a reference code",
+    "Accept the longer retention and erase local copies early"
+  ],
+  "boutique-6": [
+    "An independent specialist could fill our skills gap, but she also advises a bidder in the client’s procurement, and we’re forming the evaluation panel.",
+    "Disclose the conflict and arrange a genuinely independent evaluation",
+    "Let her score every proposal except the one from her client",
+    "Add a confidentiality clause and keep the panel as planned"
+  ],
+  "boutique-7": [
+    "Our biggest invoice is overdue, and a client offers immediate payment if we call an incomplete recovery exercise successful.",
+    "Report both outcomes and invoice the finished stage separately",
+    "Record success and move reconciliation into the next engagement",
+    "Revise the original objectives to leave out the stage that failed"
+  ],
+  "boutique-8": [
+    "Our best consultant built the reporting tool and leaves next week, and it still runs under her personal account.",
+    "Appoint a new owner and check that a different consultant can recreate the report",
+    "Keep her account active until the next report is delivered",
+    "Archive the source files and ask for a recorded demonstration"
+  ],
+  "boutique-9": [
+    "A buyer wants our staff and client list before making an offer, several consultants fear job losses, and one client forbids disclosure.",
+    "Share the permitted aggregates and explain the process privately to staff",
+    "Send the full list after negotiating a tighter confidentiality clause",
+    "Announce the sale as final and promise everyone a permanent job"
+  ],
+  "boutique-10": [
+    "A larger consultancy offers steady subcontracting work but expects unlimited emergency support for a flat fee, and our existing clients need protecting.",
+    "Estimate overlapping demand and negotiate a limit on the capacity we reserve",
+    "Take unlimited work and hire after the first busy month",
+    "Prioritise the new partner whenever its monthly volume is larger"
+  ],
+  "boutique-11": [
+    "We want to sell our internal AI report writer as a subscription, but it still contains examples derived from client files.",
+    "Rebuild from permitted sources and confirm provenance across every dataset",
+    "Strip client names from the examples and keep the evaluation set",
+    "Sell only to clients who already know the firm"
+  ],
+  "vendor-0": [
+    "Sales wants me to tell a prospect our assistant prevented a major incident at another customer, but I only know it raised a warning.",
+    "Explain what triggered the alert and acknowledge the people named in the response record",
+    "Credit the assistant with prevention since it raised the first alert",
+    "Share internal customer messages to back up the stronger claim"
+  ],
+  "vendor-1": [
+    "A prospect wants to upload employee files to our demonstration space before lunch, with a sales agreement signed but no trial terms.",
+    "Demonstrate with invented data and seek separate authorisation for a trial",
+    "Let the prospect upload the records and delete them after the call",
+    "Have the prospect strip employee names before uploading"
+  ],
+  "vendor-2": [
+    "Our setup wizard requests broad administrative rights, and the customer, who bought a reporting module, wants to know why it needs to change settings.",
+    "Demonstrate the read-only integration and document the optional permissions",
+    "Accept the default rights and disable remediation in the interface",
+    "Grant the full bundle for the trial and review it at renewal"
+  ],
+  "vendor-3": [
+    "A salesperson wants us to hold off telling a customer about a recurring false alarm until their renewal is signed.",
+    "Tell the customer what we know immediately and assign somebody to keep them updated",
+    "Wait for a permanent fix before raising the false alarms",
+    "Give sales the workaround to use if the customer threatens to leave"
+  ],
+  "vendor-4": [
+    "The trial expired yesterday, the customer wants another week during procurement talks, and our support team still has access to their tenant.",
+    "Suspend access and get an authorised extension before resuming",
+    "Retain viewing rights until contract negotiations conclude",
+    "Let the account manager approve the extension for the customer"
+  ],
+  "vendor-5": [
+    "Our AI assistant now recommends a different quarantine action for the same sample case, and the release notes mention a model update.",
+    "Compare both versions in a test tenant and seek fresh approval",
+    "Adopt the newest recommendation since the service updated itself",
+    "Compare the wording for clarity and refresh the customer guide"
+  ],
+  "vendor-6": [
+    "A customer incident spans our product and a partner integration, and each support desk keeps telling the customer to call the other.",
+    "Open a joint bridge and assign one lead for customer communications",
+    "Defer the customer update until engineers isolate the faulty component",
+    "Have the customer pass each supplier’s updates to the other"
+  ],
+  "vendor-7": [
+    "Sales promised nationwide deployment by quarter close, but only one branch has finished acceptance testing and rural sites run an older integration.",
+    "Rehearse the legacy process and negotiate acceptance checks for each phase",
+    "Count licence activation as customer acceptance at every branch",
+    "Apply the pilot sign-off to every branch and add launch staff"
+  ],
+  "vendor-8": [
+    "An overseas support hub will cover nights, but the diagnostic bundle includes customer messages restricted to the local region.",
+    "Validate the reduced bundle and send restricted cases to local responders",
+    "Encrypt the complete bundle and let both regions open it",
+    "Copy the original records into a temporary offshore support folder"
+  ],
+  "vendor-9": [
+    "A reseller earns bonuses for pushing our priciest security tier, and complaints suggest smaller customers were told it was mandatory.",
+    "Review affected accounts, offer remedies and redesign the incentive",
+    "Add training but keep the same sales bonus and renewal terms",
+    "Set customer complaints aside until the reseller’s sales audit finishes"
+  ],
+  "vendor-10": [
+    "We plan to retire a security appliance used by small clinics, but our replacement can’t yet work offline.",
+    "Provide migration assistance and check service continuity at each agreed milestone",
+    "End support on schedule and discount the connected replacement",
+    "Extend the old product indefinitely without naming maintenance owners"
+  ],
+  "vendor-11": [
+    "A signing service publishes updates to every customer, the same team builds, approves and releases each package, and I’m choosing what to fund first.",
+    "Separate release duties and stage updates after independent verification",
+    "Fund faster distribution and rely on quick correction",
+    "Keep the shared approval path and publish detailed release notes"
+  ],
+  "mssp-0": [
+    "An offshore colleague says a high-priority alert is still open, my shift ends now, and the incoming analyst hasn’t acknowledged the ticket.",
+    "Escalate to the duty lead and get an acknowledged handoff",
+    "Assign it to the incoming queue and finish my shift",
+    "Message the group asking whoever is free to pick it up"
+  ],
+  "mssp-1": [
+    "A serious alert has come in, the customer’s primary contact is unreachable, and our notification deadline is ten minutes away.",
+    "Contact the approved alternate and record both attempts",
+    "Keep ringing the primary contact until the deadline passes",
+    "Send the complete alert to the customer’s general enquiries address"
+  ],
+  "mssp-2": [
+    "Our AI summary calls a customer’s sign-in alert harmless, but an original record shows a session the employee denies starting.",
+    "Keep the alert open and escalate it with the original evidence",
+    "Close the alert and tag the summary for the monthly review",
+    "Generate another summary and accept whichever view appears twice"
+  ],
+  "mssp-3": [
+    "Our top analyst closes twice as many alerts as anyone, new starters copy the method, yet complaints about reopened cases keep climbing.",
+    "Review the reopened cases and measure quality across every shift",
+    "Send every reopened case back to the newest staff for practice",
+    "Get the top analyst to teach the method at the next team meeting"
+  ],
+  "mssp-4": [
+    "A premium customer has a routine tuning request while another reports disruption to essential services, and sales wants the premium account handled first.",
+    "Handle the disruption first and acknowledge the routine request",
+    "Put the premium request first because its contract is bigger",
+    "Hold all acknowledgements until the disruption is fully resolved"
+  ],
+  "mssp-5": [
+    "One customer has shown no security events for three hours, and the dashboard stays green because it only counts open alerts.",
+    "Investigate the feed’s health and report the monitoring gap",
+    "Confirm nothing is open and send the routine shift report",
+    "Lower the alert threshold and wait for a fresh event"
+  ],
+  "mssp-6": [
+    "Our offshore team can investigate critical cases but needs a local manager to authorise containment, and overnight delays now breach our response commitment.",
+    "Arrange approved officers across shifts and rehearse their decisions",
+    "Let analysts act first and collect signatures at shift change",
+    "Require the local manager to answer every night with no end date"
+  ],
+  "mssp-7": [
+    "A new customer runs production around the clock, our standard response could interrupt a critical line, and sales wants the service live tomorrow.",
+    "Start monitoring and test an approval route built for this customer",
+    "Switch on the full standard service and record exceptions afterwards",
+    "Treat payment for the premium tier as approval for everything"
+  ],
+  "mssp-8": [
+    "A shift supervisor has spotted another customer’s details in a generated incident brief, and the assistant serves thirty customers.",
+    "Pause affected sharing, preserve the evidence and begin the incident process",
+    "Fix the visible customer name and send the rest of the brief",
+    "Send everyone a general reminder to proofread briefs before sending"
+  ],
+  "mssp-9": [
+    "Automation has cut routine alert volume, so finance wants to remove a whole night shift, but the remaining cases are complex.",
+    "Simulate the busiest shift and check that the roster can handle complicated incidents",
+    "Cut headcount in line with the fall in alert volume",
+    "Use the day shift’s average response time as the staffing target"
+  ],
+  "mssp-10": [
+    "Several customers rely on the same monitoring platform, a regional outage could hit them all at once, and our contract renewal is coming up.",
+    "Test simultaneous recovery, prioritisation and communications with every customer",
+    "Repeat the single-account test using the biggest customer",
+    "Review every contract separately and compare promised response times"
+  ],
+  "mssp-11": [
+    "Engineering wants autonomous containment across all customers, but some pre-authorise limited actions and others require a live decision.",
+    "Require explicit policy matches and send uncertain decisions to people",
+    "Default to the rule used by most clients if we cannot find a customer record",
+    "Allow every action during busy periods and audit exceptions later"
+  ],
+  "events-0": [
+    "From March our overnight monitoring moves offshore, and I can pair you with the partner team for six weeks or move you to day-shift threat hunting now.",
+    "Do the six-week paired handover working overnight hours",
+    "Take the day-shift threat hunting role straight away",
+    "Record a handover pack, then switch to days in two weeks"
+  ],
+  "events-1": [
+    "Congratulations again on the baby. Next quarter’s on-call roster is due Friday, and I need to know where you fit.",
+    "Keep my place on the full on-call rotation",
+    "Drop to four days a week with no on-call duties",
+    "Take another two months of unpaid parental leave"
+  ],
+  "events-2": [
+    "The vendor’s AI triage agent now closes most tier-one alerts itself, so the work you own is shrinking fast and I owe the board a plan.",
+    "Offer to calibrate the triage agent and monitor its decisions",
+    "Enrol in an after-hours cloud detection engineering course",
+    "Document every case the agent gets wrong and escalate it"
+  ],
+  "events-3": [
+    "Your manager presented your fraud-trend analysis to the executive committee without your name on any slide, and the CFO wants a follow-up by Friday.",
+    "Raise it privately with my manager and ask for co-authorship",
+    "Let it go and route the follow-up through my manager",
+    "Email the follow-up straight to the CFO and copy my manager"
+  ],
+  "events-4": [
+    "I’ve got one funded seat this year for a five-week classroom course with an exam, and you’re shortlisted. I could release the money for self-study.",
+    "Use the funding for instructor-led study followed by the exam",
+    "Give the seat to a colleague and build a home lab",
+    "Ask to split the budget over two shorter online modules"
+  ],
+  "events-5": [
+    "Hiring and promotions are frozen until next financial year, so your step up is on hold, though a lead title without the pay rise is possible.",
+    "Accept the lead title and take on the extra responsibility now",
+    "Turn down the title and wait for the new financial year round",
+    "Quietly refresh my CV and start taking recruiter calls"
+  ],
+  "events-6": [
+    "Dad’s scans came back and he needs weekly treatment in the city for two months, five hours each way, and I can’t do all the driving.",
+    "Take two months of leave and do all the driving",
+    "Share the driving with another relative and work remotely on treatment days",
+    "Arrange transport to appointments and spend weekends with Dad"
+  ],
+  "events-7": [
+    "Finance has knocked back every interstate trip this quarter, including your conference, and I know you’d lined up meetings there.",
+    "Pay for the trip myself and use annual leave days",
+    "Watch the livestream and share my notes with the team",
+    "Ask finance to reconsider a shorter trip with no overnight stay"
+  ],
+  "events-8": [
+    "Your talk on last year’s phishing wave was accepted, but legal and I can’t approve it because it reveals too much about our controls.",
+    "Rewrite it as a generic lessons talk that communications can approve",
+    "Withdraw the talk and keep goodwill with the communications team",
+    "Present as an individual without any company branding or examples"
+  ],
+  "events-9": [
+    "We’re three weeks into this attack surge, half the team is running on caffeine, and I need someone in the weekend war room again.",
+    "Cover the weekend war room one more time",
+    "Propose a strict rotation with compulsory days off for everyone",
+    "Decline this time and stay completely offline all weekend"
+  ],
+  "events-10": [
+    "We’re building a security team and your name keeps coming up. We offer thirty per cent more and hybrid work, but need an answer within a week.",
+    "Do the interview and accept if the offer is genuine",
+    "Use the offer to negotiate a counter-offer from my current employer",
+    "Decline politely and stay on the project I started"
+  ],
+  "events-11": [
+    "I’m sorry to tell you your role is redundant in the restructure, and I need your answer on the package or reassignment by Thursday.",
+    "Take the redundancy package and look for work elsewhere",
+    "Move across to the fraud operations team without changing grade",
+    "Negotiate a six-week transition project before making a decision"
+  ],
+  "events-12": [
+    "I’m so sorry about your grandmother, and you have five days of compassionate leave, with more unpaid time if you need it.",
+    "Take all five days plus two extra unpaid weeks",
+    "Take the five days, then come back to a lighter workload",
+    "Come back after two days and throw myself into work"
+  ],
+  "events-13": [
+    "My offshore team keeps being left off your incident calls and waiting hours for access, and we want to help but we’re working blind.",
+    "Give them ongoing viewing rights and invite them to every incident call",
+    "Arrange just-in-time access with approvals plus a shared channel",
+    "Keep access unchanged and send them a weekly written summary"
+  ],
+  "events-14": [
+    "The new AI model release changed how our assistant summarises alerts, half our playbooks now produce rubbish, and leadership wants it fixed this sprint.",
+    "Restore the previous model and pause releases for three months",
+    "Rebuild the playbooks on the new model within this sprint",
+    "Run both models side by side for a whole month"
+  ],
+  "events-15": [
+    "I’d happily mentor you this year with fortnightly 7am breakfasts in the city and real homework, or I could just introduce you around.",
+    "Commit to a year of fortnightly breakfast meetings with my mentor",
+    "Accept a few warm introductions in place of formal mentoring",
+    "Suggest a monthly group circle that includes two colleagues"
+  ],
+  "events-16": [
+    "Next year the board will fund either your identity security uplift or the CEO’s app relaunch, not both, and the CEO’s team is lobbying hard.",
+    "Brief each board member one on one before the vote",
+    "Pitch a joint plan that secures logins for the relaunched app",
+    "Concede this year in exchange for a written commitment next year"
+  ],
+  "events-17": [
+    "Glad you’re out of hospital. Your certificate says graduated return, but the audit is three weeks away and only you and one colleague know the controls.",
+    "Follow the graduated return plan exactly, beginning at three days",
+    "Resume full hours and take charge of getting ready for the audit",
+    "Work part-time and coach my colleague to front the audit"
+  ],
+  "events-18": [
+    "Revenue is down sharply, so I’m asking everyone to take a ten per cent cut for six months, or we cut roles instead.",
+    "Announce that I’ll take the cut and invite colleagues to follow my lead",
+    "Propose an optional four-day week in place of blanket cuts",
+    "Decline the cut and accept the risk to my role"
+  ],
+  "events-19": [
+    "Our opening keynote speaker just withdrew, and we’d love you to fill the slot in ten days, though it clashes with your invite-only roundtable.",
+    "Accept the keynote and spend the ten days preparing",
+    "Decline and keep my seat at the invite-only roundtable",
+    "Recommend a colleague for the slot and coach them on the talk"
+  ]
+}
